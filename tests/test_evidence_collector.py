@@ -24,7 +24,9 @@ class TestEvidenceCollector(unittest.TestCase):
         self.assertFalse(status["audio_embedding_is_perch"])
         self.assertTrue(status["audio_embedding_status"]["available"])
         self.assertEqual(status["audio_embedding_status"]["shape"], [20, 1024])
-        self.assertFalse(status["bioclip_status"]["available"])
+        self.assertTrue(status["bioclip_status"]["available"])
+        self.assertEqual(status["bioclip_status"]["shape"], [20, 768])
+        self.assertEqual(status["bioclip_status"]["model_name"], "imageomics/bioclip-2")
         self.assertEqual(status["validation_issue_count"], 0)
         for r in records:
             self.assertTrue(is_valid_observation_id(r.observation_id))

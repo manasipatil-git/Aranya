@@ -22,20 +22,20 @@
     "audio_embedding_is_perch": false,
     "bioclip_status": {
       "label": "bioclip",
-      "available": false,
+      "available": true,
       "npy_path": "outputs/images/bioclip_embeddings.npy",
-      "index_path": "outputs/images/image_embedding_index.csv",
-      "shape": null,
-      "dtype": null,
-      "all_finite": null,
-      "row_count_matches_index": null,
-      "contiguous_rows": null,
-      "is_l2_normalized": null,
-      "model_name": null,
-      "model_version": null,
-      "issues": [
-        "bioclip_embeddings_not_generated_yet"
-      ]
+      "shape": [
+        20,
+        768
+      ],
+      "dtype": "float32",
+      "all_finite": true,
+      "row_count_matches_index": true,
+      "contiguous_rows": true,
+      "is_l2_normalized": true,
+      "issues": [],
+      "model_name": "imageomics/bioclip-2",
+      "model_version": "imageomics/bioclip-2@2957b322090f9cb17ae72c71981c7218a28d81e0 (open_clip_torch 4.3.0, safetensors)"
     },
     "hdbscan_sensitivity": [
       {
@@ -2418,17 +2418,17 @@
         "processing_status": "ok"
       },
       "embedding_evidence": {
-        "embedding_file": null,
-        "embedding_row": null,
-        "embedding_model": null,
-        "embedding_model_version": null,
-        "embedding_dim": null,
+        "embedding_file": "outputs/images/bioclip_embeddings.npy",
+        "embedding_row": 0,
+        "embedding_model": "imageomics/bioclip-2",
+        "embedding_model_version": "imageomics/bioclip-2@2957b322090f9cb17ae72c71981c7218a28d81e0 (open_clip_torch 4.3.0, safetensors)",
+        "embedding_dim": 768,
         "is_perch": null,
-        "is_l2_normalized": null,
+        "is_l2_normalized": true,
         "known_species_similarity": null,
-        "nearest_neighbor_similarity": null,
-        "mean_similarity_to_others": null,
-        "nearest_neighbor_ref": null,
+        "nearest_neighbor_similarity": 0.8777,
+        "mean_similarity_to_others": 0.7452,
+        "nearest_neighbor_ref": "data/images/crops/598de77d-23d2-11e8-a6a3-ec086b02610b_det0.jpg",
         "nearest_neighbor_species": null
       },
       "clustering_and_stability": {
@@ -2452,11 +2452,9 @@
       "source_trace": {
         "megadetector_detections": "outputs/images/megadetector_detections.csv",
         "image_metadata": "outputs/images/image_metadata.csv",
-        "image_embedding_index": null
+        "image_embedding_index": "outputs/images/image_embedding_index.csv"
       },
       "missing_or_insufficient_evidence": [
-        "bioclip_embeddings_not_available",
-        "image_species_classifier_not_available",
         "missing_geolocation",
         "no_linked_audio_observation"
       ],
@@ -2524,17 +2522,17 @@
         "processing_status": "ok"
       },
       "embedding_evidence": {
-        "embedding_file": null,
-        "embedding_row": null,
-        "embedding_model": null,
-        "embedding_model_version": null,
-        "embedding_dim": null,
+        "embedding_file": "outputs/images/bioclip_embeddings.npy",
+        "embedding_row": 1,
+        "embedding_model": "imageomics/bioclip-2",
+        "embedding_model_version": "imageomics/bioclip-2@2957b322090f9cb17ae72c71981c7218a28d81e0 (open_clip_torch 4.3.0, safetensors)",
+        "embedding_dim": 768,
         "is_perch": null,
-        "is_l2_normalized": null,
+        "is_l2_normalized": true,
         "known_species_similarity": null,
-        "nearest_neighbor_similarity": null,
-        "mean_similarity_to_others": null,
-        "nearest_neighbor_ref": null,
+        "nearest_neighbor_similarity": 0.9619,
+        "mean_similarity_to_others": 0.7428,
+        "nearest_neighbor_ref": "data/images/crops/593735c1-23d2-11e8-a6a3-ec086b02610b_det1.jpg",
         "nearest_neighbor_species": null
       },
       "clustering_and_stability": {
@@ -2558,11 +2556,9 @@
       "source_trace": {
         "megadetector_detections": "outputs/images/megadetector_detections.csv",
         "image_metadata": "outputs/images/image_metadata.csv",
-        "image_embedding_index": null
+        "image_embedding_index": "outputs/images/image_embedding_index.csv"
       },
       "missing_or_insufficient_evidence": [
-        "bioclip_embeddings_not_available",
-        "image_species_classifier_not_available",
         "missing_geolocation",
         "no_linked_audio_observation"
       ],
@@ -2630,17 +2626,17 @@
         "processing_status": "ok"
       },
       "embedding_evidence": {
-        "embedding_file": null,
-        "embedding_row": null,
-        "embedding_model": null,
-        "embedding_model_version": null,
-        "embedding_dim": null,
+        "embedding_file": "outputs/images/bioclip_embeddings.npy",
+        "embedding_row": 2,
+        "embedding_model": "imageomics/bioclip-2",
+        "embedding_model_version": "imageomics/bioclip-2@2957b322090f9cb17ae72c71981c7218a28d81e0 (open_clip_torch 4.3.0, safetensors)",
+        "embedding_dim": 768,
         "is_perch": null,
-        "is_l2_normalized": null,
+        "is_l2_normalized": true,
         "known_species_similarity": null,
-        "nearest_neighbor_similarity": null,
-        "mean_similarity_to_others": null,
-        "nearest_neighbor_ref": null,
+        "nearest_neighbor_similarity": 0.9619,
+        "mean_similarity_to_others": 0.7368,
+        "nearest_neighbor_ref": "data/images/crops/593735c1-23d2-11e8-a6a3-ec086b02610b_det0.jpg",
         "nearest_neighbor_species": null
       },
       "clustering_and_stability": {
@@ -2664,11 +2660,9 @@
       "source_trace": {
         "megadetector_detections": "outputs/images/megadetector_detections.csv",
         "image_metadata": "outputs/images/image_metadata.csv",
-        "image_embedding_index": null
+        "image_embedding_index": "outputs/images/image_embedding_index.csv"
       },
       "missing_or_insufficient_evidence": [
-        "bioclip_embeddings_not_available",
-        "image_species_classifier_not_available",
         "missing_geolocation",
         "no_linked_audio_observation"
       ],
@@ -2736,17 +2730,17 @@
         "processing_status": "ok"
       },
       "embedding_evidence": {
-        "embedding_file": null,
-        "embedding_row": null,
-        "embedding_model": null,
-        "embedding_model_version": null,
-        "embedding_dim": null,
+        "embedding_file": "outputs/images/bioclip_embeddings.npy",
+        "embedding_row": 3,
+        "embedding_model": "imageomics/bioclip-2",
+        "embedding_model_version": "imageomics/bioclip-2@2957b322090f9cb17ae72c71981c7218a28d81e0 (open_clip_torch 4.3.0, safetensors)",
+        "embedding_dim": 768,
         "is_perch": null,
-        "is_l2_normalized": null,
+        "is_l2_normalized": true,
         "known_species_similarity": null,
-        "nearest_neighbor_similarity": null,
-        "mean_similarity_to_others": null,
-        "nearest_neighbor_ref": null,
+        "nearest_neighbor_similarity": 0.8473,
+        "mean_similarity_to_others": 0.7514,
+        "nearest_neighbor_ref": "data/images/crops/58910e8a-23d2-11e8-a6a3-ec086b02610b_det0.jpg",
         "nearest_neighbor_species": null
       },
       "clustering_and_stability": {
@@ -2770,11 +2764,9 @@
       "source_trace": {
         "megadetector_detections": "outputs/images/megadetector_detections.csv",
         "image_metadata": "outputs/images/image_metadata.csv",
-        "image_embedding_index": null
+        "image_embedding_index": "outputs/images/image_embedding_index.csv"
       },
       "missing_or_insufficient_evidence": [
-        "bioclip_embeddings_not_available",
-        "image_species_classifier_not_available",
         "missing_geolocation",
         "no_linked_audio_observation"
       ],
@@ -2842,17 +2834,17 @@
         "processing_status": "ok"
       },
       "embedding_evidence": {
-        "embedding_file": null,
-        "embedding_row": null,
-        "embedding_model": null,
-        "embedding_model_version": null,
-        "embedding_dim": null,
+        "embedding_file": "outputs/images/bioclip_embeddings.npy",
+        "embedding_row": 4,
+        "embedding_model": "imageomics/bioclip-2",
+        "embedding_model_version": "imageomics/bioclip-2@2957b322090f9cb17ae72c71981c7218a28d81e0 (open_clip_torch 4.3.0, safetensors)",
+        "embedding_dim": 768,
         "is_perch": null,
-        "is_l2_normalized": null,
+        "is_l2_normalized": true,
         "known_species_similarity": null,
-        "nearest_neighbor_similarity": null,
-        "mean_similarity_to_others": null,
-        "nearest_neighbor_ref": null,
+        "nearest_neighbor_similarity": 0.8928,
+        "mean_similarity_to_others": 0.776,
+        "nearest_neighbor_ref": "data/images/crops/58910e8a-23d2-11e8-a6a3-ec086b02610b_det0.jpg",
         "nearest_neighbor_species": null
       },
       "clustering_and_stability": {
@@ -2876,11 +2868,9 @@
       "source_trace": {
         "megadetector_detections": "outputs/images/megadetector_detections.csv",
         "image_metadata": "outputs/images/image_metadata.csv",
-        "image_embedding_index": null
+        "image_embedding_index": "outputs/images/image_embedding_index.csv"
       },
       "missing_or_insufficient_evidence": [
-        "bioclip_embeddings_not_available",
-        "image_species_classifier_not_available",
         "missing_geolocation",
         "no_linked_audio_observation"
       ],
@@ -2948,17 +2938,17 @@
         "processing_status": "ok"
       },
       "embedding_evidence": {
-        "embedding_file": null,
-        "embedding_row": null,
-        "embedding_model": null,
-        "embedding_model_version": null,
-        "embedding_dim": null,
+        "embedding_file": "outputs/images/bioclip_embeddings.npy",
+        "embedding_row": 5,
+        "embedding_model": "imageomics/bioclip-2",
+        "embedding_model_version": "imageomics/bioclip-2@2957b322090f9cb17ae72c71981c7218a28d81e0 (open_clip_torch 4.3.0, safetensors)",
+        "embedding_dim": 768,
         "is_perch": null,
-        "is_l2_normalized": null,
+        "is_l2_normalized": true,
         "known_species_similarity": null,
-        "nearest_neighbor_similarity": null,
-        "mean_similarity_to_others": null,
-        "nearest_neighbor_ref": null,
+        "nearest_neighbor_similarity": 0.8762,
+        "mean_similarity_to_others": 0.7379,
+        "nearest_neighbor_ref": "data/images/crops/594b5e22-23d2-11e8-a6a3-ec086b02610b_det0.jpg",
         "nearest_neighbor_species": null
       },
       "clustering_and_stability": {
@@ -2982,11 +2972,9 @@
       "source_trace": {
         "megadetector_detections": "outputs/images/megadetector_detections.csv",
         "image_metadata": "outputs/images/image_metadata.csv",
-        "image_embedding_index": null
+        "image_embedding_index": "outputs/images/image_embedding_index.csv"
       },
       "missing_or_insufficient_evidence": [
-        "bioclip_embeddings_not_available",
-        "image_species_classifier_not_available",
         "missing_geolocation",
         "no_linked_audio_observation"
       ],
@@ -3054,17 +3042,17 @@
         "processing_status": "ok"
       },
       "embedding_evidence": {
-        "embedding_file": null,
-        "embedding_row": null,
-        "embedding_model": null,
-        "embedding_model_version": null,
-        "embedding_dim": null,
+        "embedding_file": "outputs/images/bioclip_embeddings.npy",
+        "embedding_row": 6,
+        "embedding_model": "imageomics/bioclip-2",
+        "embedding_model_version": "imageomics/bioclip-2@2957b322090f9cb17ae72c71981c7218a28d81e0 (open_clip_torch 4.3.0, safetensors)",
+        "embedding_dim": 768,
         "is_perch": null,
-        "is_l2_normalized": null,
+        "is_l2_normalized": true,
         "known_species_similarity": null,
-        "nearest_neighbor_similarity": null,
-        "mean_similarity_to_others": null,
-        "nearest_neighbor_ref": null,
+        "nearest_neighbor_similarity": 0.8956,
+        "mean_similarity_to_others": 0.7123,
+        "nearest_neighbor_ref": "data/images/crops/593735c1-23d2-11e8-a6a3-ec086b02610b_det0.jpg",
         "nearest_neighbor_species": null
       },
       "clustering_and_stability": {
@@ -3088,11 +3076,9 @@
       "source_trace": {
         "megadetector_detections": "outputs/images/megadetector_detections.csv",
         "image_metadata": "outputs/images/image_metadata.csv",
-        "image_embedding_index": null
+        "image_embedding_index": "outputs/images/image_embedding_index.csv"
       },
       "missing_or_insufficient_evidence": [
-        "bioclip_embeddings_not_available",
-        "image_species_classifier_not_available",
         "missing_geolocation",
         "no_linked_audio_observation"
       ],
@@ -3160,17 +3146,17 @@
         "processing_status": "ok"
       },
       "embedding_evidence": {
-        "embedding_file": null,
-        "embedding_row": null,
-        "embedding_model": null,
-        "embedding_model_version": null,
-        "embedding_dim": null,
+        "embedding_file": "outputs/images/bioclip_embeddings.npy",
+        "embedding_row": 7,
+        "embedding_model": "imageomics/bioclip-2",
+        "embedding_model_version": "imageomics/bioclip-2@2957b322090f9cb17ae72c71981c7218a28d81e0 (open_clip_torch 4.3.0, safetensors)",
+        "embedding_dim": 768,
         "is_perch": null,
-        "is_l2_normalized": null,
+        "is_l2_normalized": true,
         "known_species_similarity": null,
-        "nearest_neighbor_similarity": null,
-        "mean_similarity_to_others": null,
-        "nearest_neighbor_ref": null,
+        "nearest_neighbor_similarity": 0.8777,
+        "mean_similarity_to_others": 0.7735,
+        "nearest_neighbor_ref": "data/images/crops/598f756c-23d2-11e8-a6a3-ec086b02610b_det0.jpg",
         "nearest_neighbor_species": null
       },
       "clustering_and_stability": {
@@ -3194,11 +3180,9 @@
       "source_trace": {
         "megadetector_detections": "outputs/images/megadetector_detections.csv",
         "image_metadata": "outputs/images/image_metadata.csv",
-        "image_embedding_index": null
+        "image_embedding_index": "outputs/images/image_embedding_index.csv"
       },
       "missing_or_insufficient_evidence": [
-        "bioclip_embeddings_not_available",
-        "image_species_classifier_not_available",
         "missing_geolocation",
         "no_linked_audio_observation"
       ],
@@ -3266,17 +3250,17 @@
         "processing_status": "ok"
       },
       "embedding_evidence": {
-        "embedding_file": null,
-        "embedding_row": null,
-        "embedding_model": null,
-        "embedding_model_version": null,
-        "embedding_dim": null,
+        "embedding_file": "outputs/images/bioclip_embeddings.npy",
+        "embedding_row": 8,
+        "embedding_model": "imageomics/bioclip-2",
+        "embedding_model_version": "imageomics/bioclip-2@2957b322090f9cb17ae72c71981c7218a28d81e0 (open_clip_torch 4.3.0, safetensors)",
+        "embedding_dim": 768,
         "is_perch": null,
-        "is_l2_normalized": null,
+        "is_l2_normalized": true,
         "known_species_similarity": null,
-        "nearest_neighbor_similarity": null,
-        "mean_similarity_to_others": null,
-        "nearest_neighbor_ref": null,
+        "nearest_neighbor_similarity": 0.8364,
+        "mean_similarity_to_others": 0.7616,
+        "nearest_neighbor_ref": "data/images/crops/58910e8a-23d2-11e8-a6a3-ec086b02610b_det0.jpg",
         "nearest_neighbor_species": null
       },
       "clustering_and_stability": {
@@ -3300,11 +3284,9 @@
       "source_trace": {
         "megadetector_detections": "outputs/images/megadetector_detections.csv",
         "image_metadata": "outputs/images/image_metadata.csv",
-        "image_embedding_index": null
+        "image_embedding_index": "outputs/images/image_embedding_index.csv"
       },
       "missing_or_insufficient_evidence": [
-        "bioclip_embeddings_not_available",
-        "image_species_classifier_not_available",
         "missing_geolocation",
         "no_linked_audio_observation"
       ],
@@ -3372,17 +3354,17 @@
         "processing_status": "ok"
       },
       "embedding_evidence": {
-        "embedding_file": null,
-        "embedding_row": null,
-        "embedding_model": null,
-        "embedding_model_version": null,
-        "embedding_dim": null,
+        "embedding_file": "outputs/images/bioclip_embeddings.npy",
+        "embedding_row": 9,
+        "embedding_model": "imageomics/bioclip-2",
+        "embedding_model_version": "imageomics/bioclip-2@2957b322090f9cb17ae72c71981c7218a28d81e0 (open_clip_torch 4.3.0, safetensors)",
+        "embedding_dim": 768,
         "is_perch": null,
-        "is_l2_normalized": null,
+        "is_l2_normalized": true,
         "known_species_similarity": null,
-        "nearest_neighbor_similarity": null,
-        "mean_similarity_to_others": null,
-        "nearest_neighbor_ref": null,
+        "nearest_neighbor_similarity": 0.8902,
+        "mean_similarity_to_others": 0.6921,
+        "nearest_neighbor_ref": "data/images/crops/59a49b78-23d2-11e8-a6a3-ec086b02610b_det0.jpg",
         "nearest_neighbor_species": null
       },
       "clustering_and_stability": {
@@ -3406,11 +3388,9 @@
       "source_trace": {
         "megadetector_detections": "outputs/images/megadetector_detections.csv",
         "image_metadata": "outputs/images/image_metadata.csv",
-        "image_embedding_index": null
+        "image_embedding_index": "outputs/images/image_embedding_index.csv"
       },
       "missing_or_insufficient_evidence": [
-        "bioclip_embeddings_not_available",
-        "image_species_classifier_not_available",
         "missing_geolocation",
         "no_linked_audio_observation"
       ],
@@ -3478,17 +3458,17 @@
         "processing_status": "ok"
       },
       "embedding_evidence": {
-        "embedding_file": null,
-        "embedding_row": null,
-        "embedding_model": null,
-        "embedding_model_version": null,
-        "embedding_dim": null,
+        "embedding_file": "outputs/images/bioclip_embeddings.npy",
+        "embedding_row": 10,
+        "embedding_model": "imageomics/bioclip-2",
+        "embedding_model_version": "imageomics/bioclip-2@2957b322090f9cb17ae72c71981c7218a28d81e0 (open_clip_torch 4.3.0, safetensors)",
+        "embedding_dim": 768,
         "is_perch": null,
-        "is_l2_normalized": null,
+        "is_l2_normalized": true,
         "known_species_similarity": null,
-        "nearest_neighbor_similarity": null,
-        "mean_similarity_to_others": null,
-        "nearest_neighbor_ref": null,
+        "nearest_neighbor_similarity": 0.8054,
+        "mean_similarity_to_others": 0.7233,
+        "nearest_neighbor_ref": "data/images/crops/594b5e22-23d2-11e8-a6a3-ec086b02610b_det0.jpg",
         "nearest_neighbor_species": null
       },
       "clustering_and_stability": {
@@ -3512,11 +3492,9 @@
       "source_trace": {
         "megadetector_detections": "outputs/images/megadetector_detections.csv",
         "image_metadata": "outputs/images/image_metadata.csv",
-        "image_embedding_index": null
+        "image_embedding_index": "outputs/images/image_embedding_index.csv"
       },
       "missing_or_insufficient_evidence": [
-        "bioclip_embeddings_not_available",
-        "image_species_classifier_not_available",
         "missing_geolocation",
         "no_linked_audio_observation"
       ],
@@ -3584,17 +3562,17 @@
         "processing_status": "ok"
       },
       "embedding_evidence": {
-        "embedding_file": null,
-        "embedding_row": null,
-        "embedding_model": null,
-        "embedding_model_version": null,
-        "embedding_dim": null,
+        "embedding_file": "outputs/images/bioclip_embeddings.npy",
+        "embedding_row": 11,
+        "embedding_model": "imageomics/bioclip-2",
+        "embedding_model_version": "imageomics/bioclip-2@2957b322090f9cb17ae72c71981c7218a28d81e0 (open_clip_torch 4.3.0, safetensors)",
+        "embedding_dim": 768,
         "is_perch": null,
-        "is_l2_normalized": null,
+        "is_l2_normalized": true,
         "known_species_similarity": null,
-        "nearest_neighbor_similarity": null,
-        "mean_similarity_to_others": null,
-        "nearest_neighbor_ref": null,
+        "nearest_neighbor_similarity": 0.759,
+        "mean_similarity_to_others": 0.6746,
+        "nearest_neighbor_ref": "data/images/crops/599fbdfa-23d2-11e8-a6a3-ec086b02610b_det0.jpg",
         "nearest_neighbor_species": null
       },
       "clustering_and_stability": {
@@ -3618,11 +3596,9 @@
       "source_trace": {
         "megadetector_detections": "outputs/images/megadetector_detections.csv",
         "image_metadata": "outputs/images/image_metadata.csv",
-        "image_embedding_index": null
+        "image_embedding_index": "outputs/images/image_embedding_index.csv"
       },
       "missing_or_insufficient_evidence": [
-        "bioclip_embeddings_not_available",
-        "image_species_classifier_not_available",
         "missing_geolocation",
         "no_linked_audio_observation"
       ],
@@ -3690,17 +3666,17 @@
         "processing_status": "ok"
       },
       "embedding_evidence": {
-        "embedding_file": null,
-        "embedding_row": null,
-        "embedding_model": null,
-        "embedding_model_version": null,
-        "embedding_dim": null,
+        "embedding_file": "outputs/images/bioclip_embeddings.npy",
+        "embedding_row": 12,
+        "embedding_model": "imageomics/bioclip-2",
+        "embedding_model_version": "imageomics/bioclip-2@2957b322090f9cb17ae72c71981c7218a28d81e0 (open_clip_torch 4.3.0, safetensors)",
+        "embedding_dim": 768,
         "is_perch": null,
-        "is_l2_normalized": null,
+        "is_l2_normalized": true,
         "known_species_similarity": null,
-        "nearest_neighbor_similarity": null,
-        "mean_similarity_to_others": null,
-        "nearest_neighbor_ref": null,
+        "nearest_neighbor_similarity": 0.8301,
+        "mean_similarity_to_others": 0.7268,
+        "nearest_neighbor_ref": "data/images/crops/598f756c-23d2-11e8-a6a3-ec086b02610b_det0.jpg",
         "nearest_neighbor_species": null
       },
       "clustering_and_stability": {
@@ -3724,11 +3700,9 @@
       "source_trace": {
         "megadetector_detections": "outputs/images/megadetector_detections.csv",
         "image_metadata": "outputs/images/image_metadata.csv",
-        "image_embedding_index": null
+        "image_embedding_index": "outputs/images/image_embedding_index.csv"
       },
       "missing_or_insufficient_evidence": [
-        "bioclip_embeddings_not_available",
-        "image_species_classifier_not_available",
         "missing_geolocation",
         "no_linked_audio_observation"
       ],
@@ -3796,17 +3770,17 @@
         "processing_status": "ok"
       },
       "embedding_evidence": {
-        "embedding_file": null,
-        "embedding_row": null,
-        "embedding_model": null,
-        "embedding_model_version": null,
-        "embedding_dim": null,
+        "embedding_file": "outputs/images/bioclip_embeddings.npy",
+        "embedding_row": 13,
+        "embedding_model": "imageomics/bioclip-2",
+        "embedding_model_version": "imageomics/bioclip-2@2957b322090f9cb17ae72c71981c7218a28d81e0 (open_clip_torch 4.3.0, safetensors)",
+        "embedding_dim": 768,
         "is_perch": null,
-        "is_l2_normalized": null,
+        "is_l2_normalized": true,
         "known_species_similarity": null,
-        "nearest_neighbor_similarity": null,
-        "mean_similarity_to_others": null,
-        "nearest_neighbor_ref": null,
+        "nearest_neighbor_similarity": 0.8233,
+        "mean_similarity_to_others": 0.7343,
+        "nearest_neighbor_ref": "data/images/crops/58910e8a-23d2-11e8-a6a3-ec086b02610b_det0.jpg",
         "nearest_neighbor_species": null
       },
       "clustering_and_stability": {
@@ -3830,11 +3804,9 @@
       "source_trace": {
         "megadetector_detections": "outputs/images/megadetector_detections.csv",
         "image_metadata": "outputs/images/image_metadata.csv",
-        "image_embedding_index": null
+        "image_embedding_index": "outputs/images/image_embedding_index.csv"
       },
       "missing_or_insufficient_evidence": [
-        "bioclip_embeddings_not_available",
-        "image_species_classifier_not_available",
         "missing_geolocation",
         "no_linked_audio_observation"
       ],
@@ -3902,17 +3874,17 @@
         "processing_status": "ok"
       },
       "embedding_evidence": {
-        "embedding_file": null,
-        "embedding_row": null,
-        "embedding_model": null,
-        "embedding_model_version": null,
-        "embedding_dim": null,
+        "embedding_file": "outputs/images/bioclip_embeddings.npy",
+        "embedding_row": 14,
+        "embedding_model": "imageomics/bioclip-2",
+        "embedding_model_version": "imageomics/bioclip-2@2957b322090f9cb17ae72c71981c7218a28d81e0 (open_clip_torch 4.3.0, safetensors)",
+        "embedding_dim": 768,
         "is_perch": null,
-        "is_l2_normalized": null,
+        "is_l2_normalized": true,
         "known_species_similarity": null,
-        "nearest_neighbor_similarity": null,
-        "mean_similarity_to_others": null,
-        "nearest_neighbor_ref": null,
+        "nearest_neighbor_similarity": 0.812,
+        "mean_similarity_to_others": 0.7103,
+        "nearest_neighbor_ref": "data/images/crops/599fbdfa-23d2-11e8-a6a3-ec086b02610b_det0.jpg",
         "nearest_neighbor_species": null
       },
       "clustering_and_stability": {
@@ -3936,11 +3908,9 @@
       "source_trace": {
         "megadetector_detections": "outputs/images/megadetector_detections.csv",
         "image_metadata": "outputs/images/image_metadata.csv",
-        "image_embedding_index": null
+        "image_embedding_index": "outputs/images/image_embedding_index.csv"
       },
       "missing_or_insufficient_evidence": [
-        "bioclip_embeddings_not_available",
-        "image_species_classifier_not_available",
         "missing_geolocation",
         "no_linked_audio_observation"
       ],
@@ -4045,7 +4015,6 @@
         "image_embedding_index": null
       },
       "missing_or_insufficient_evidence": [
-        "bioclip_embeddings_not_available",
         "missing_geolocation",
         "no_linked_audio_observation"
       ],
@@ -4113,17 +4082,17 @@
         "processing_status": "ok"
       },
       "embedding_evidence": {
-        "embedding_file": null,
-        "embedding_row": null,
-        "embedding_model": null,
-        "embedding_model_version": null,
-        "embedding_dim": null,
+        "embedding_file": "outputs/images/bioclip_embeddings.npy",
+        "embedding_row": 15,
+        "embedding_model": "imageomics/bioclip-2",
+        "embedding_model_version": "imageomics/bioclip-2@2957b322090f9cb17ae72c71981c7218a28d81e0 (open_clip_torch 4.3.0, safetensors)",
+        "embedding_dim": 768,
         "is_perch": null,
-        "is_l2_normalized": null,
+        "is_l2_normalized": true,
         "known_species_similarity": null,
-        "nearest_neighbor_similarity": null,
-        "mean_similarity_to_others": null,
-        "nearest_neighbor_ref": null,
+        "nearest_neighbor_similarity": 0.9204,
+        "mean_similarity_to_others": 0.7493,
+        "nearest_neighbor_ref": "data/images/crops/58910e8a-23d2-11e8-a6a3-ec086b02610b_det0.jpg",
         "nearest_neighbor_species": null
       },
       "clustering_and_stability": {
@@ -4147,11 +4116,9 @@
       "source_trace": {
         "megadetector_detections": "outputs/images/megadetector_detections.csv",
         "image_metadata": "outputs/images/image_metadata.csv",
-        "image_embedding_index": null
+        "image_embedding_index": "outputs/images/image_embedding_index.csv"
       },
       "missing_or_insufficient_evidence": [
-        "bioclip_embeddings_not_available",
-        "image_species_classifier_not_available",
         "missing_geolocation",
         "no_linked_audio_observation"
       ],
@@ -4219,17 +4186,17 @@
         "processing_status": "ok"
       },
       "embedding_evidence": {
-        "embedding_file": null,
-        "embedding_row": null,
-        "embedding_model": null,
-        "embedding_model_version": null,
-        "embedding_dim": null,
+        "embedding_file": "outputs/images/bioclip_embeddings.npy",
+        "embedding_row": 16,
+        "embedding_model": "imageomics/bioclip-2",
+        "embedding_model_version": "imageomics/bioclip-2@2957b322090f9cb17ae72c71981c7218a28d81e0 (open_clip_torch 4.3.0, safetensors)",
+        "embedding_dim": 768,
         "is_perch": null,
-        "is_l2_normalized": null,
+        "is_l2_normalized": true,
         "known_species_similarity": null,
-        "nearest_neighbor_similarity": null,
-        "mean_similarity_to_others": null,
-        "nearest_neighbor_ref": null,
+        "nearest_neighbor_similarity": 0.9204,
+        "mean_similarity_to_others": 0.7832,
+        "nearest_neighbor_ref": "data/images/crops/594b5e22-23d2-11e8-a6a3-ec086b02610b_det0.jpg",
         "nearest_neighbor_species": null
       },
       "clustering_and_stability": {
@@ -4253,11 +4220,9 @@
       "source_trace": {
         "megadetector_detections": "outputs/images/megadetector_detections.csv",
         "image_metadata": "outputs/images/image_metadata.csv",
-        "image_embedding_index": null
+        "image_embedding_index": "outputs/images/image_embedding_index.csv"
       },
       "missing_or_insufficient_evidence": [
-        "bioclip_embeddings_not_available",
-        "image_species_classifier_not_available",
         "missing_geolocation",
         "no_linked_audio_observation"
       ],
@@ -4362,7 +4327,6 @@
         "image_embedding_index": null
       },
       "missing_or_insufficient_evidence": [
-        "bioclip_embeddings_not_available",
         "missing_geolocation",
         "no_linked_audio_observation"
       ],
@@ -4467,7 +4431,6 @@
         "image_embedding_index": null
       },
       "missing_or_insufficient_evidence": [
-        "bioclip_embeddings_not_available",
         "missing_geolocation",
         "no_linked_audio_observation"
       ],
@@ -4535,17 +4498,17 @@
         "processing_status": "ok"
       },
       "embedding_evidence": {
-        "embedding_file": null,
-        "embedding_row": null,
-        "embedding_model": null,
-        "embedding_model_version": null,
-        "embedding_dim": null,
+        "embedding_file": "outputs/images/bioclip_embeddings.npy",
+        "embedding_row": 17,
+        "embedding_model": "imageomics/bioclip-2",
+        "embedding_model_version": "imageomics/bioclip-2@2957b322090f9cb17ae72c71981c7218a28d81e0 (open_clip_torch 4.3.0, safetensors)",
+        "embedding_dim": 768,
         "is_perch": null,
-        "is_l2_normalized": null,
+        "is_l2_normalized": true,
         "known_species_similarity": null,
-        "nearest_neighbor_similarity": null,
-        "mean_similarity_to_others": null,
-        "nearest_neighbor_ref": null,
+        "nearest_neighbor_similarity": 0.917,
+        "mean_similarity_to_others": 0.6831,
+        "nearest_neighbor_ref": "data/images/crops/58f293e9-23d2-11e8-a6a3-ec086b02610b_det0.jpg",
         "nearest_neighbor_species": null
       },
       "clustering_and_stability": {
@@ -4569,11 +4532,9 @@
       "source_trace": {
         "megadetector_detections": "outputs/images/megadetector_detections.csv",
         "image_metadata": "outputs/images/image_metadata.csv",
-        "image_embedding_index": null
+        "image_embedding_index": "outputs/images/image_embedding_index.csv"
       },
       "missing_or_insufficient_evidence": [
-        "bioclip_embeddings_not_available",
-        "image_species_classifier_not_available",
         "missing_geolocation",
         "no_linked_audio_observation"
       ],
@@ -4641,17 +4602,17 @@
         "processing_status": "ok"
       },
       "embedding_evidence": {
-        "embedding_file": null,
-        "embedding_row": null,
-        "embedding_model": null,
-        "embedding_model_version": null,
-        "embedding_dim": null,
+        "embedding_file": "outputs/images/bioclip_embeddings.npy",
+        "embedding_row": 18,
+        "embedding_model": "imageomics/bioclip-2",
+        "embedding_model_version": "imageomics/bioclip-2@2957b322090f9cb17ae72c71981c7218a28d81e0 (open_clip_torch 4.3.0, safetensors)",
+        "embedding_dim": 768,
         "is_perch": null,
-        "is_l2_normalized": null,
+        "is_l2_normalized": true,
         "known_species_similarity": null,
-        "nearest_neighbor_similarity": null,
-        "mean_similarity_to_others": null,
-        "nearest_neighbor_ref": null,
+        "nearest_neighbor_similarity": 0.917,
+        "mean_similarity_to_others": 0.6984,
+        "nearest_neighbor_ref": "data/images/crops/598de947-23d2-11e8-a6a3-ec086b02610b_det0.jpg",
         "nearest_neighbor_species": null
       },
       "clustering_and_stability": {
@@ -4675,11 +4636,9 @@
       "source_trace": {
         "megadetector_detections": "outputs/images/megadetector_detections.csv",
         "image_metadata": "outputs/images/image_metadata.csv",
-        "image_embedding_index": null
+        "image_embedding_index": "outputs/images/image_embedding_index.csv"
       },
       "missing_or_insufficient_evidence": [
-        "bioclip_embeddings_not_available",
-        "image_species_classifier_not_available",
         "missing_geolocation",
         "no_linked_audio_observation"
       ],
@@ -4784,7 +4743,6 @@
         "image_embedding_index": null
       },
       "missing_or_insufficient_evidence": [
-        "bioclip_embeddings_not_available",
         "missing_geolocation",
         "no_linked_audio_observation"
       ],
@@ -4889,7 +4847,6 @@
         "image_embedding_index": null
       },
       "missing_or_insufficient_evidence": [
-        "bioclip_embeddings_not_available",
         "missing_geolocation",
         "no_linked_audio_observation"
       ],
@@ -4994,7 +4951,6 @@
         "image_embedding_index": null
       },
       "missing_or_insufficient_evidence": [
-        "bioclip_embeddings_not_available",
         "missing_geolocation",
         "no_linked_audio_observation"
       ],
@@ -5062,17 +5018,17 @@
         "processing_status": "ok"
       },
       "embedding_evidence": {
-        "embedding_file": null,
-        "embedding_row": null,
-        "embedding_model": null,
-        "embedding_model_version": null,
-        "embedding_dim": null,
+        "embedding_file": "outputs/images/bioclip_embeddings.npy",
+        "embedding_row": 19,
+        "embedding_model": "imageomics/bioclip-2",
+        "embedding_model_version": "imageomics/bioclip-2@2957b322090f9cb17ae72c71981c7218a28d81e0 (open_clip_torch 4.3.0, safetensors)",
+        "embedding_dim": 768,
         "is_perch": null,
-        "is_l2_normalized": null,
+        "is_l2_normalized": true,
         "known_species_similarity": null,
-        "nearest_neighbor_similarity": null,
-        "mean_similarity_to_others": null,
-        "nearest_neighbor_ref": null,
+        "nearest_neighbor_similarity": 0.7911,
+        "mean_similarity_to_others": 0.681,
+        "nearest_neighbor_ref": "data/images/crops/598f756c-23d2-11e8-a6a3-ec086b02610b_det0.jpg",
         "nearest_neighbor_species": null
       },
       "clustering_and_stability": {
@@ -5096,11 +5052,9 @@
       "source_trace": {
         "megadetector_detections": "outputs/images/megadetector_detections.csv",
         "image_metadata": "outputs/images/image_metadata.csv",
-        "image_embedding_index": null
+        "image_embedding_index": "outputs/images/image_embedding_index.csv"
       },
       "missing_or_insufficient_evidence": [
-        "bioclip_embeddings_not_available",
-        "image_species_classifier_not_available",
         "missing_geolocation",
         "no_linked_audio_observation"
       ],
@@ -5205,7 +5159,6 @@
         "image_embedding_index": null
       },
       "missing_or_insufficient_evidence": [
-        "bioclip_embeddings_not_available",
         "missing_geolocation",
         "no_linked_audio_observation"
       ],
@@ -5310,7 +5263,6 @@
         "image_embedding_index": null
       },
       "missing_or_insufficient_evidence": [
-        "bioclip_embeddings_not_available",
         "missing_geolocation",
         "no_linked_audio_observation"
       ],
@@ -8627,19 +8579,18 @@
       "primary_verdict": "ambiguous_insufficient_evidence",
       "supporting_evidence": [
         "Strong MegaDetector detection ('animal', conf=0.7582) with valid bounding box.",
-        "Biological object detected ('animal') with no non-wildlife artefact flag."
+        "Biological object detected ('animal') with no non-wildlife artefact flag.",
+        "BioCLIP embeddings attached (nearest-neighbor cosine sim=0.8777)."
       ],
-      "contradicting_evidence": [
-        "BioCLIP 2 embeddings are pending (Person 3); species-level identity cannot be assessed."
-      ],
+      "contradicting_evidence": [],
       "tests_completed": [
         "signal_quality",
+        "known_species",
         "noise_and_artefact",
+        "repeatability",
         "ecological_plausibility"
       ],
       "tests_unavailable": [
-        "known_species",
-        "repeatability",
         "cluster_stability"
       ],
       "test_results": [
@@ -8664,22 +8615,22 @@
         },
         {
           "test_name": "known_species",
-          "status": "not_available",
+          "status": "inconclusive",
           "evidence_examined": {
             "detector_model": "MegaDetector-V6-MDV6-yolov9-c",
             "is_species_classifier": false,
             "detection_category": "animal",
             "dataset_label": "bobcat",
-            "bioclip_embedding_model": null,
-            "bioclip_nearest_neighbor_similarity": null,
+            "bioclip_embedding_model": "imageomics/bioclip-2",
+            "bioclip_nearest_neighbor_similarity": 0.8777,
             "bioclip_top_prediction": null,
             "bioclip_top_confidence": null
           },
-          "explanation": "BioCLIP 2 image embeddings are not available yet (Person 3 pending). MegaDetector alone cannot determine whether this animal is a known or unusual species.",
+          "explanation": "BioCLIP embeddings are available (nearest-neighbor cosine sim=0.8777), but similarity alone cannot establish or rule out species identity.",
           "data_limitations": [
             "MegaDetector detects animal/person/vehicle presence only — it cannot identify species.",
             "CCT20 dataset labels are treated as metadata context, not verified ground truth.",
-            "bioclip_embeddings_not_available"
+            "no_verified_taxonomic_reference_bank"
           ]
         },
         {
@@ -8698,7 +8649,7 @@
         },
         {
           "test_name": "repeatability",
-          "status": "not_available",
+          "status": "inconclusive",
           "evidence_examined": {
             "repeatability_status": "independent_embedding_clustering_not_available",
             "n_same_species_or_pattern_obs": 2,
@@ -8706,11 +8657,10 @@
             "n_frames_in_sequence": 1,
             "repeatable": null
           },
-          "explanation": "Cannot assess visual repeatability of an unusual pattern because BioCLIP 2 embeddings are not yet available (dataset-label image counts alone do not verify visual similarity).",
+          "explanation": "BioCLIP embeddings are present (2 images share dataset label), but independent cross-location recurrence clustering has not yet been evaluated.",
           "data_limitations": [
             "Multiple segment detections within a single recording are NOT independent repeatability.",
-            "Multiple frames from the same burst sequence (seq_id) are NOT independent encounters.",
-            "bioclip_embeddings_not_available"
+            "Multiple frames from the same burst sequence (seq_id) are NOT independent encounters."
           ]
         },
         {
@@ -8750,11 +8700,9 @@
           ]
         }
       ],
-      "explanation": "Animal detected reliably (MegaDetector conf=0.7582), but BioCLIP 2 species/embedding evidence is not yet available.",
-      "recommended_next_investigation": "Await Person 3 BioCLIP 2 embeddings to compare against known visual taxa.",
+      "explanation": "Available image evidence is incomplete or contradictory.",
+      "recommended_next_investigation": "Inspect image metadata and detector output manually.",
       "missing_evidence": [
-        "bioclip_embeddings_not_available",
-        "image_species_classifier_not_available",
         "missing_geolocation",
         "no_linked_audio_observation"
       ],
@@ -8765,7 +8713,7 @@
       "source_trace": {
         "megadetector_detections": "outputs/images/megadetector_detections.csv",
         "image_metadata": "outputs/images/image_metadata.csv",
-        "image_embedding_index": null
+        "image_embedding_index": "outputs/images/image_embedding_index.csv"
       }
     },
     {
@@ -8775,19 +8723,18 @@
       "primary_verdict": "ambiguous_insufficient_evidence",
       "supporting_evidence": [
         "Strong MegaDetector detection ('animal', conf=0.8077) with valid bounding box.",
-        "Biological object detected ('animal') with no non-wildlife artefact flag."
+        "Biological object detected ('animal') with no non-wildlife artefact flag.",
+        "BioCLIP embeddings attached (nearest-neighbor cosine sim=0.9619)."
       ],
-      "contradicting_evidence": [
-        "BioCLIP 2 embeddings are pending (Person 3); species-level identity cannot be assessed."
-      ],
+      "contradicting_evidence": [],
       "tests_completed": [
         "signal_quality",
+        "known_species",
         "noise_and_artefact",
+        "repeatability",
         "ecological_plausibility"
       ],
       "tests_unavailable": [
-        "known_species",
-        "repeatability",
         "cluster_stability"
       ],
       "test_results": [
@@ -8812,22 +8759,22 @@
         },
         {
           "test_name": "known_species",
-          "status": "not_available",
+          "status": "inconclusive",
           "evidence_examined": {
             "detector_model": "MegaDetector-V6-MDV6-yolov9-c",
             "is_species_classifier": false,
             "detection_category": "animal",
             "dataset_label": "bobcat",
-            "bioclip_embedding_model": null,
-            "bioclip_nearest_neighbor_similarity": null,
+            "bioclip_embedding_model": "imageomics/bioclip-2",
+            "bioclip_nearest_neighbor_similarity": 0.9619,
             "bioclip_top_prediction": null,
             "bioclip_top_confidence": null
           },
-          "explanation": "BioCLIP 2 image embeddings are not available yet (Person 3 pending). MegaDetector alone cannot determine whether this animal is a known or unusual species.",
+          "explanation": "BioCLIP embeddings are available (nearest-neighbor cosine sim=0.9619), but similarity alone cannot establish or rule out species identity.",
           "data_limitations": [
             "MegaDetector detects animal/person/vehicle presence only — it cannot identify species.",
             "CCT20 dataset labels are treated as metadata context, not verified ground truth.",
-            "bioclip_embeddings_not_available"
+            "no_verified_taxonomic_reference_bank"
           ]
         },
         {
@@ -8846,7 +8793,7 @@
         },
         {
           "test_name": "repeatability",
-          "status": "not_available",
+          "status": "inconclusive",
           "evidence_examined": {
             "repeatability_status": "independent_embedding_clustering_not_available",
             "n_same_species_or_pattern_obs": 2,
@@ -8854,11 +8801,10 @@
             "n_frames_in_sequence": 1,
             "repeatable": null
           },
-          "explanation": "Cannot assess visual repeatability of an unusual pattern because BioCLIP 2 embeddings are not yet available (dataset-label image counts alone do not verify visual similarity).",
+          "explanation": "BioCLIP embeddings are present (2 images share dataset label), but independent cross-location recurrence clustering has not yet been evaluated.",
           "data_limitations": [
             "Multiple segment detections within a single recording are NOT independent repeatability.",
-            "Multiple frames from the same burst sequence (seq_id) are NOT independent encounters.",
-            "bioclip_embeddings_not_available"
+            "Multiple frames from the same burst sequence (seq_id) are NOT independent encounters."
           ]
         },
         {
@@ -8898,11 +8844,9 @@
           ]
         }
       ],
-      "explanation": "Animal detected reliably (MegaDetector conf=0.8077), but BioCLIP 2 species/embedding evidence is not yet available.",
-      "recommended_next_investigation": "Await Person 3 BioCLIP 2 embeddings to compare against known visual taxa.",
+      "explanation": "Available image evidence is incomplete or contradictory.",
+      "recommended_next_investigation": "Inspect image metadata and detector output manually.",
       "missing_evidence": [
-        "bioclip_embeddings_not_available",
-        "image_species_classifier_not_available",
         "missing_geolocation",
         "no_linked_audio_observation"
       ],
@@ -8913,7 +8857,7 @@
       "source_trace": {
         "megadetector_detections": "outputs/images/megadetector_detections.csv",
         "image_metadata": "outputs/images/image_metadata.csv",
-        "image_embedding_index": null
+        "image_embedding_index": "outputs/images/image_embedding_index.csv"
       }
     },
     {
@@ -8921,20 +8865,21 @@
       "modality": "image",
       "source_filename": "data/images/crops/593735c1-23d2-11e8-a6a3-ec086b02610b_det1.jpg",
       "primary_verdict": "ambiguous_insufficient_evidence",
-      "supporting_evidence": [],
+      "supporting_evidence": [
+        "BioCLIP embeddings attached (nearest-neighbor cosine sim=0.9619)."
+      ],
       "contradicting_evidence": [
         "Low MegaDetector detection confidence (0.3758 < 0.40); object presence needs visual check.",
-        "Low-confidence animal detection (0.3758); false-positive trigger cannot be ruled out without visual inspection.",
-        "BioCLIP 2 embeddings are pending (Person 3); species-level identity cannot be assessed."
+        "Low-confidence animal detection (0.3758); false-positive trigger cannot be ruled out without visual inspection."
       ],
       "tests_completed": [
         "signal_quality",
+        "known_species",
         "noise_and_artefact",
+        "repeatability",
         "ecological_plausibility"
       ],
       "tests_unavailable": [
-        "known_species",
-        "repeatability",
         "cluster_stability"
       ],
       "test_results": [
@@ -8959,22 +8904,22 @@
         },
         {
           "test_name": "known_species",
-          "status": "not_available",
+          "status": "inconclusive",
           "evidence_examined": {
             "detector_model": "MegaDetector-V6-MDV6-yolov9-c",
             "is_species_classifier": false,
             "detection_category": "animal",
             "dataset_label": "bobcat",
-            "bioclip_embedding_model": null,
-            "bioclip_nearest_neighbor_similarity": null,
+            "bioclip_embedding_model": "imageomics/bioclip-2",
+            "bioclip_nearest_neighbor_similarity": 0.9619,
             "bioclip_top_prediction": null,
             "bioclip_top_confidence": null
           },
-          "explanation": "BioCLIP 2 image embeddings are not available yet (Person 3 pending). MegaDetector alone cannot determine whether this animal is a known or unusual species.",
+          "explanation": "BioCLIP embeddings are available (nearest-neighbor cosine sim=0.9619), but similarity alone cannot establish or rule out species identity.",
           "data_limitations": [
             "MegaDetector detects animal/person/vehicle presence only — it cannot identify species.",
             "CCT20 dataset labels are treated as metadata context, not verified ground truth.",
-            "bioclip_embeddings_not_available"
+            "no_verified_taxonomic_reference_bank"
           ]
         },
         {
@@ -8993,7 +8938,7 @@
         },
         {
           "test_name": "repeatability",
-          "status": "not_available",
+          "status": "inconclusive",
           "evidence_examined": {
             "repeatability_status": "independent_embedding_clustering_not_available",
             "n_same_species_or_pattern_obs": 2,
@@ -9001,11 +8946,10 @@
             "n_frames_in_sequence": 1,
             "repeatable": null
           },
-          "explanation": "Cannot assess visual repeatability of an unusual pattern because BioCLIP 2 embeddings are not yet available (dataset-label image counts alone do not verify visual similarity).",
+          "explanation": "BioCLIP embeddings are present (2 images share dataset label), but independent cross-location recurrence clustering has not yet been evaluated.",
           "data_limitations": [
             "Multiple segment detections within a single recording are NOT independent repeatability.",
-            "Multiple frames from the same burst sequence (seq_id) are NOT independent encounters.",
-            "bioclip_embeddings_not_available"
+            "Multiple frames from the same burst sequence (seq_id) are NOT independent encounters."
           ]
         },
         {
@@ -9048,8 +8992,6 @@
       "explanation": "Low-confidence animal detection (conf=0.3758); BioCLIP 2 embeddings pending (Person 3).",
       "recommended_next_investigation": "Visually verify crop before downstream BioCLIP 2 similarity analysis.",
       "missing_evidence": [
-        "bioclip_embeddings_not_available",
-        "image_species_classifier_not_available",
         "missing_geolocation",
         "no_linked_audio_observation"
       ],
@@ -9060,7 +9002,7 @@
       "source_trace": {
         "megadetector_detections": "outputs/images/megadetector_detections.csv",
         "image_metadata": "outputs/images/image_metadata.csv",
-        "image_embedding_index": null
+        "image_embedding_index": "outputs/images/image_embedding_index.csv"
       }
     },
     {
@@ -9068,20 +9010,21 @@
       "modality": "image",
       "source_filename": "data/images/crops/593735c1-23d2-11e8-a6a3-ec086b02610b_det2.jpg",
       "primary_verdict": "ambiguous_insufficient_evidence",
-      "supporting_evidence": [],
+      "supporting_evidence": [
+        "BioCLIP embeddings attached (nearest-neighbor cosine sim=0.8473)."
+      ],
       "contradicting_evidence": [
         "Low MegaDetector detection confidence (0.3413 < 0.40); object presence needs visual check.",
-        "Low-confidence animal detection (0.3413); false-positive trigger cannot be ruled out without visual inspection.",
-        "BioCLIP 2 embeddings are pending (Person 3); species-level identity cannot be assessed."
+        "Low-confidence animal detection (0.3413); false-positive trigger cannot be ruled out without visual inspection."
       ],
       "tests_completed": [
         "signal_quality",
+        "known_species",
         "noise_and_artefact",
+        "repeatability",
         "ecological_plausibility"
       ],
       "tests_unavailable": [
-        "known_species",
-        "repeatability",
         "cluster_stability"
       ],
       "test_results": [
@@ -9106,22 +9049,22 @@
         },
         {
           "test_name": "known_species",
-          "status": "not_available",
+          "status": "inconclusive",
           "evidence_examined": {
             "detector_model": "MegaDetector-V6-MDV6-yolov9-c",
             "is_species_classifier": false,
             "detection_category": "animal",
             "dataset_label": "bobcat",
-            "bioclip_embedding_model": null,
-            "bioclip_nearest_neighbor_similarity": null,
+            "bioclip_embedding_model": "imageomics/bioclip-2",
+            "bioclip_nearest_neighbor_similarity": 0.8473,
             "bioclip_top_prediction": null,
             "bioclip_top_confidence": null
           },
-          "explanation": "BioCLIP 2 image embeddings are not available yet (Person 3 pending). MegaDetector alone cannot determine whether this animal is a known or unusual species.",
+          "explanation": "BioCLIP embeddings are available (nearest-neighbor cosine sim=0.8473), but similarity alone cannot establish or rule out species identity.",
           "data_limitations": [
             "MegaDetector detects animal/person/vehicle presence only — it cannot identify species.",
             "CCT20 dataset labels are treated as metadata context, not verified ground truth.",
-            "bioclip_embeddings_not_available"
+            "no_verified_taxonomic_reference_bank"
           ]
         },
         {
@@ -9140,7 +9083,7 @@
         },
         {
           "test_name": "repeatability",
-          "status": "not_available",
+          "status": "inconclusive",
           "evidence_examined": {
             "repeatability_status": "independent_embedding_clustering_not_available",
             "n_same_species_or_pattern_obs": 2,
@@ -9148,11 +9091,10 @@
             "n_frames_in_sequence": 1,
             "repeatable": null
           },
-          "explanation": "Cannot assess visual repeatability of an unusual pattern because BioCLIP 2 embeddings are not yet available (dataset-label image counts alone do not verify visual similarity).",
+          "explanation": "BioCLIP embeddings are present (2 images share dataset label), but independent cross-location recurrence clustering has not yet been evaluated.",
           "data_limitations": [
             "Multiple segment detections within a single recording are NOT independent repeatability.",
-            "Multiple frames from the same burst sequence (seq_id) are NOT independent encounters.",
-            "bioclip_embeddings_not_available"
+            "Multiple frames from the same burst sequence (seq_id) are NOT independent encounters."
           ]
         },
         {
@@ -9195,8 +9137,6 @@
       "explanation": "Low-confidence animal detection (conf=0.3413); BioCLIP 2 embeddings pending (Person 3).",
       "recommended_next_investigation": "Visually verify crop before downstream BioCLIP 2 similarity analysis.",
       "missing_evidence": [
-        "bioclip_embeddings_not_available",
-        "image_species_classifier_not_available",
         "missing_geolocation",
         "no_linked_audio_observation"
       ],
@@ -9207,7 +9147,7 @@
       "source_trace": {
         "megadetector_detections": "outputs/images/megadetector_detections.csv",
         "image_metadata": "outputs/images/image_metadata.csv",
-        "image_embedding_index": null
+        "image_embedding_index": "outputs/images/image_embedding_index.csv"
       }
     },
     {
@@ -9217,19 +9157,18 @@
       "primary_verdict": "ambiguous_insufficient_evidence",
       "supporting_evidence": [
         "Strong MegaDetector detection ('animal', conf=0.9129) with valid bounding box.",
-        "Biological object detected ('animal') with no non-wildlife artefact flag."
+        "Biological object detected ('animal') with no non-wildlife artefact flag.",
+        "BioCLIP embeddings attached (nearest-neighbor cosine sim=0.8928)."
       ],
-      "contradicting_evidence": [
-        "BioCLIP 2 embeddings are pending (Person 3); species-level identity cannot be assessed."
-      ],
+      "contradicting_evidence": [],
       "tests_completed": [
         "signal_quality",
+        "known_species",
         "noise_and_artefact",
+        "repeatability",
         "ecological_plausibility"
       ],
       "tests_unavailable": [
-        "known_species",
-        "repeatability",
         "cluster_stability"
       ],
       "test_results": [
@@ -9254,22 +9193,22 @@
         },
         {
           "test_name": "known_species",
-          "status": "not_available",
+          "status": "inconclusive",
           "evidence_examined": {
             "detector_model": "MegaDetector-V6-MDV6-yolov9-c",
             "is_species_classifier": false,
             "detection_category": "animal",
             "dataset_label": "coyote",
-            "bioclip_embedding_model": null,
-            "bioclip_nearest_neighbor_similarity": null,
+            "bioclip_embedding_model": "imageomics/bioclip-2",
+            "bioclip_nearest_neighbor_similarity": 0.8928,
             "bioclip_top_prediction": null,
             "bioclip_top_confidence": null
           },
-          "explanation": "BioCLIP 2 image embeddings are not available yet (Person 3 pending). MegaDetector alone cannot determine whether this animal is a known or unusual species.",
+          "explanation": "BioCLIP embeddings are available (nearest-neighbor cosine sim=0.8928), but similarity alone cannot establish or rule out species identity.",
           "data_limitations": [
             "MegaDetector detects animal/person/vehicle presence only — it cannot identify species.",
             "CCT20 dataset labels are treated as metadata context, not verified ground truth.",
-            "bioclip_embeddings_not_available"
+            "no_verified_taxonomic_reference_bank"
           ]
         },
         {
@@ -9288,7 +9227,7 @@
         },
         {
           "test_name": "repeatability",
-          "status": "not_available",
+          "status": "inconclusive",
           "evidence_examined": {
             "repeatability_status": "independent_embedding_clustering_not_available",
             "n_same_species_or_pattern_obs": 2,
@@ -9296,11 +9235,10 @@
             "n_frames_in_sequence": 1,
             "repeatable": null
           },
-          "explanation": "Cannot assess visual repeatability of an unusual pattern because BioCLIP 2 embeddings are not yet available (dataset-label image counts alone do not verify visual similarity).",
+          "explanation": "BioCLIP embeddings are present (2 images share dataset label), but independent cross-location recurrence clustering has not yet been evaluated.",
           "data_limitations": [
             "Multiple segment detections within a single recording are NOT independent repeatability.",
-            "Multiple frames from the same burst sequence (seq_id) are NOT independent encounters.",
-            "bioclip_embeddings_not_available"
+            "Multiple frames from the same burst sequence (seq_id) are NOT independent encounters."
           ]
         },
         {
@@ -9340,11 +9278,9 @@
           ]
         }
       ],
-      "explanation": "Animal detected reliably (MegaDetector conf=0.9129), but BioCLIP 2 species/embedding evidence is not yet available.",
-      "recommended_next_investigation": "Await Person 3 BioCLIP 2 embeddings to compare against known visual taxa.",
+      "explanation": "Available image evidence is incomplete or contradictory.",
+      "recommended_next_investigation": "Inspect image metadata and detector output manually.",
       "missing_evidence": [
-        "bioclip_embeddings_not_available",
-        "image_species_classifier_not_available",
         "missing_geolocation",
         "no_linked_audio_observation"
       ],
@@ -9355,7 +9291,7 @@
       "source_trace": {
         "megadetector_detections": "outputs/images/megadetector_detections.csv",
         "image_metadata": "outputs/images/image_metadata.csv",
-        "image_embedding_index": null
+        "image_embedding_index": "outputs/images/image_embedding_index.csv"
       }
     },
     {
@@ -9365,19 +9301,18 @@
       "primary_verdict": "ambiguous_insufficient_evidence",
       "supporting_evidence": [
         "Strong MegaDetector detection ('animal', conf=0.8667) with valid bounding box.",
-        "Biological object detected ('animal') with no non-wildlife artefact flag."
+        "Biological object detected ('animal') with no non-wildlife artefact flag.",
+        "BioCLIP embeddings attached (nearest-neighbor cosine sim=0.8762)."
       ],
-      "contradicting_evidence": [
-        "BioCLIP 2 embeddings are pending (Person 3); species-level identity cannot be assessed."
-      ],
+      "contradicting_evidence": [],
       "tests_completed": [
         "signal_quality",
+        "known_species",
         "noise_and_artefact",
+        "repeatability",
         "ecological_plausibility"
       ],
       "tests_unavailable": [
-        "known_species",
-        "repeatability",
         "cluster_stability"
       ],
       "test_results": [
@@ -9402,22 +9337,22 @@
         },
         {
           "test_name": "known_species",
-          "status": "not_available",
+          "status": "inconclusive",
           "evidence_examined": {
             "detector_model": "MegaDetector-V6-MDV6-yolov9-c",
             "is_species_classifier": false,
             "detection_category": "animal",
             "dataset_label": "coyote",
-            "bioclip_embedding_model": null,
-            "bioclip_nearest_neighbor_similarity": null,
+            "bioclip_embedding_model": "imageomics/bioclip-2",
+            "bioclip_nearest_neighbor_similarity": 0.8762,
             "bioclip_top_prediction": null,
             "bioclip_top_confidence": null
           },
-          "explanation": "BioCLIP 2 image embeddings are not available yet (Person 3 pending). MegaDetector alone cannot determine whether this animal is a known or unusual species.",
+          "explanation": "BioCLIP embeddings are available (nearest-neighbor cosine sim=0.8762), but similarity alone cannot establish or rule out species identity.",
           "data_limitations": [
             "MegaDetector detects animal/person/vehicle presence only — it cannot identify species.",
             "CCT20 dataset labels are treated as metadata context, not verified ground truth.",
-            "bioclip_embeddings_not_available"
+            "no_verified_taxonomic_reference_bank"
           ]
         },
         {
@@ -9436,7 +9371,7 @@
         },
         {
           "test_name": "repeatability",
-          "status": "not_available",
+          "status": "inconclusive",
           "evidence_examined": {
             "repeatability_status": "independent_embedding_clustering_not_available",
             "n_same_species_or_pattern_obs": 2,
@@ -9444,11 +9379,10 @@
             "n_frames_in_sequence": 1,
             "repeatable": null
           },
-          "explanation": "Cannot assess visual repeatability of an unusual pattern because BioCLIP 2 embeddings are not yet available (dataset-label image counts alone do not verify visual similarity).",
+          "explanation": "BioCLIP embeddings are present (2 images share dataset label), but independent cross-location recurrence clustering has not yet been evaluated.",
           "data_limitations": [
             "Multiple segment detections within a single recording are NOT independent repeatability.",
-            "Multiple frames from the same burst sequence (seq_id) are NOT independent encounters.",
-            "bioclip_embeddings_not_available"
+            "Multiple frames from the same burst sequence (seq_id) are NOT independent encounters."
           ]
         },
         {
@@ -9488,11 +9422,9 @@
           ]
         }
       ],
-      "explanation": "Animal detected reliably (MegaDetector conf=0.8667), but BioCLIP 2 species/embedding evidence is not yet available.",
-      "recommended_next_investigation": "Await Person 3 BioCLIP 2 embeddings to compare against known visual taxa.",
+      "explanation": "Available image evidence is incomplete or contradictory.",
+      "recommended_next_investigation": "Inspect image metadata and detector output manually.",
       "missing_evidence": [
-        "bioclip_embeddings_not_available",
-        "image_species_classifier_not_available",
         "missing_geolocation",
         "no_linked_audio_observation"
       ],
@@ -9503,7 +9435,7 @@
       "source_trace": {
         "megadetector_detections": "outputs/images/megadetector_detections.csv",
         "image_metadata": "outputs/images/image_metadata.csv",
-        "image_embedding_index": null
+        "image_embedding_index": "outputs/images/image_embedding_index.csv"
       }
     },
     {
@@ -9512,20 +9444,20 @@
       "source_filename": "data/images/crops/59a49b78-23d2-11e8-a6a3-ec086b02610b_det0.jpg",
       "primary_verdict": "ambiguous_insufficient_evidence",
       "supporting_evidence": [
-        "Biological object detected ('animal') with no non-wildlife artefact flag."
+        "Biological object detected ('animal') with no non-wildlife artefact flag.",
+        "BioCLIP embeddings attached (nearest-neighbor cosine sim=0.8956)."
       ],
       "contradicting_evidence": [
-        "Moderate MegaDetector detection confidence (0.6333); reliable enough for screening but verify crop visually.",
-        "BioCLIP 2 embeddings are pending (Person 3); species-level identity cannot be assessed."
+        "Moderate MegaDetector detection confidence (0.6333); reliable enough for screening but verify crop visually."
       ],
       "tests_completed": [
         "signal_quality",
+        "known_species",
         "noise_and_artefact",
+        "repeatability",
         "ecological_plausibility"
       ],
       "tests_unavailable": [
-        "known_species",
-        "repeatability",
         "cluster_stability"
       ],
       "test_results": [
@@ -9550,22 +9482,22 @@
         },
         {
           "test_name": "known_species",
-          "status": "not_available",
+          "status": "inconclusive",
           "evidence_examined": {
             "detector_model": "MegaDetector-V6-MDV6-yolov9-c",
             "is_species_classifier": false,
             "detection_category": "animal",
             "dataset_label": "raccoon",
-            "bioclip_embedding_model": null,
-            "bioclip_nearest_neighbor_similarity": null,
+            "bioclip_embedding_model": "imageomics/bioclip-2",
+            "bioclip_nearest_neighbor_similarity": 0.8956,
             "bioclip_top_prediction": null,
             "bioclip_top_confidence": null
           },
-          "explanation": "BioCLIP 2 image embeddings are not available yet (Person 3 pending). MegaDetector alone cannot determine whether this animal is a known or unusual species.",
+          "explanation": "BioCLIP embeddings are available (nearest-neighbor cosine sim=0.8956), but similarity alone cannot establish or rule out species identity.",
           "data_limitations": [
             "MegaDetector detects animal/person/vehicle presence only — it cannot identify species.",
             "CCT20 dataset labels are treated as metadata context, not verified ground truth.",
-            "bioclip_embeddings_not_available"
+            "no_verified_taxonomic_reference_bank"
           ]
         },
         {
@@ -9584,7 +9516,7 @@
         },
         {
           "test_name": "repeatability",
-          "status": "not_available",
+          "status": "inconclusive",
           "evidence_examined": {
             "repeatability_status": "independent_embedding_clustering_not_available",
             "n_same_species_or_pattern_obs": 2,
@@ -9592,11 +9524,10 @@
             "n_frames_in_sequence": 1,
             "repeatable": null
           },
-          "explanation": "Cannot assess visual repeatability of an unusual pattern because BioCLIP 2 embeddings are not yet available (dataset-label image counts alone do not verify visual similarity).",
+          "explanation": "BioCLIP embeddings are present (2 images share dataset label), but independent cross-location recurrence clustering has not yet been evaluated.",
           "data_limitations": [
             "Multiple segment detections within a single recording are NOT independent repeatability.",
-            "Multiple frames from the same burst sequence (seq_id) are NOT independent encounters.",
-            "bioclip_embeddings_not_available"
+            "Multiple frames from the same burst sequence (seq_id) are NOT independent encounters."
           ]
         },
         {
@@ -9636,11 +9567,9 @@
           ]
         }
       ],
-      "explanation": "Animal detected reliably (MegaDetector conf=0.6333), but BioCLIP 2 species/embedding evidence is not yet available.",
-      "recommended_next_investigation": "Await Person 3 BioCLIP 2 embeddings to compare against known visual taxa.",
+      "explanation": "Available image evidence is incomplete or contradictory.",
+      "recommended_next_investigation": "Inspect image metadata and detector output manually.",
       "missing_evidence": [
-        "bioclip_embeddings_not_available",
-        "image_species_classifier_not_available",
         "missing_geolocation",
         "no_linked_audio_observation"
       ],
@@ -9651,7 +9580,7 @@
       "source_trace": {
         "megadetector_detections": "outputs/images/megadetector_detections.csv",
         "image_metadata": "outputs/images/image_metadata.csv",
-        "image_embedding_index": null
+        "image_embedding_index": "outputs/images/image_embedding_index.csv"
       }
     },
     {
@@ -9661,19 +9590,18 @@
       "primary_verdict": "ambiguous_insufficient_evidence",
       "supporting_evidence": [
         "Strong MegaDetector detection ('animal', conf=0.7016) with valid bounding box.",
-        "Biological object detected ('animal') with no non-wildlife artefact flag."
+        "Biological object detected ('animal') with no non-wildlife artefact flag.",
+        "BioCLIP embeddings attached (nearest-neighbor cosine sim=0.8777)."
       ],
-      "contradicting_evidence": [
-        "BioCLIP 2 embeddings are pending (Person 3); species-level identity cannot be assessed."
-      ],
+      "contradicting_evidence": [],
       "tests_completed": [
         "signal_quality",
+        "known_species",
         "noise_and_artefact",
+        "repeatability",
         "ecological_plausibility"
       ],
       "tests_unavailable": [
-        "known_species",
-        "repeatability",
         "cluster_stability"
       ],
       "test_results": [
@@ -9698,22 +9626,22 @@
         },
         {
           "test_name": "known_species",
-          "status": "not_available",
+          "status": "inconclusive",
           "evidence_examined": {
             "detector_model": "MegaDetector-V6-MDV6-yolov9-c",
             "is_species_classifier": false,
             "detection_category": "animal",
             "dataset_label": "raccoon",
-            "bioclip_embedding_model": null,
-            "bioclip_nearest_neighbor_similarity": null,
+            "bioclip_embedding_model": "imageomics/bioclip-2",
+            "bioclip_nearest_neighbor_similarity": 0.8777,
             "bioclip_top_prediction": null,
             "bioclip_top_confidence": null
           },
-          "explanation": "BioCLIP 2 image embeddings are not available yet (Person 3 pending). MegaDetector alone cannot determine whether this animal is a known or unusual species.",
+          "explanation": "BioCLIP embeddings are available (nearest-neighbor cosine sim=0.8777), but similarity alone cannot establish or rule out species identity.",
           "data_limitations": [
             "MegaDetector detects animal/person/vehicle presence only — it cannot identify species.",
             "CCT20 dataset labels are treated as metadata context, not verified ground truth.",
-            "bioclip_embeddings_not_available"
+            "no_verified_taxonomic_reference_bank"
           ]
         },
         {
@@ -9732,7 +9660,7 @@
         },
         {
           "test_name": "repeatability",
-          "status": "not_available",
+          "status": "inconclusive",
           "evidence_examined": {
             "repeatability_status": "independent_embedding_clustering_not_available",
             "n_same_species_or_pattern_obs": 2,
@@ -9740,11 +9668,10 @@
             "n_frames_in_sequence": 1,
             "repeatable": null
           },
-          "explanation": "Cannot assess visual repeatability of an unusual pattern because BioCLIP 2 embeddings are not yet available (dataset-label image counts alone do not verify visual similarity).",
+          "explanation": "BioCLIP embeddings are present (2 images share dataset label), but independent cross-location recurrence clustering has not yet been evaluated.",
           "data_limitations": [
             "Multiple segment detections within a single recording are NOT independent repeatability.",
-            "Multiple frames from the same burst sequence (seq_id) are NOT independent encounters.",
-            "bioclip_embeddings_not_available"
+            "Multiple frames from the same burst sequence (seq_id) are NOT independent encounters."
           ]
         },
         {
@@ -9784,11 +9711,9 @@
           ]
         }
       ],
-      "explanation": "Animal detected reliably (MegaDetector conf=0.7016), but BioCLIP 2 species/embedding evidence is not yet available.",
-      "recommended_next_investigation": "Await Person 3 BioCLIP 2 embeddings to compare against known visual taxa.",
+      "explanation": "Available image evidence is incomplete or contradictory.",
+      "recommended_next_investigation": "Inspect image metadata and detector output manually.",
       "missing_evidence": [
-        "bioclip_embeddings_not_available",
-        "image_species_classifier_not_available",
         "missing_geolocation",
         "no_linked_audio_observation"
       ],
@@ -9799,7 +9724,7 @@
       "source_trace": {
         "megadetector_detections": "outputs/images/megadetector_detections.csv",
         "image_metadata": "outputs/images/image_metadata.csv",
-        "image_embedding_index": null
+        "image_embedding_index": "outputs/images/image_embedding_index.csv"
       }
     },
     {
@@ -9809,19 +9734,18 @@
       "primary_verdict": "ambiguous_insufficient_evidence",
       "supporting_evidence": [
         "Strong MegaDetector detection ('animal', conf=0.7337) with valid bounding box.",
-        "Biological object detected ('animal') with no non-wildlife artefact flag."
+        "Biological object detected ('animal') with no non-wildlife artefact flag.",
+        "BioCLIP embeddings attached (nearest-neighbor cosine sim=0.8364)."
       ],
-      "contradicting_evidence": [
-        "BioCLIP 2 embeddings are pending (Person 3); species-level identity cannot be assessed."
-      ],
+      "contradicting_evidence": [],
       "tests_completed": [
         "signal_quality",
+        "known_species",
         "noise_and_artefact",
+        "repeatability",
         "ecological_plausibility"
       ],
       "tests_unavailable": [
-        "known_species",
-        "repeatability",
         "cluster_stability"
       ],
       "test_results": [
@@ -9846,22 +9770,22 @@
         },
         {
           "test_name": "known_species",
-          "status": "not_available",
+          "status": "inconclusive",
           "evidence_examined": {
             "detector_model": "MegaDetector-V6-MDV6-yolov9-c",
             "is_species_classifier": false,
             "detection_category": "animal",
             "dataset_label": "opossum",
-            "bioclip_embedding_model": null,
-            "bioclip_nearest_neighbor_similarity": null,
+            "bioclip_embedding_model": "imageomics/bioclip-2",
+            "bioclip_nearest_neighbor_similarity": 0.8364,
             "bioclip_top_prediction": null,
             "bioclip_top_confidence": null
           },
-          "explanation": "BioCLIP 2 image embeddings are not available yet (Person 3 pending). MegaDetector alone cannot determine whether this animal is a known or unusual species.",
+          "explanation": "BioCLIP embeddings are available (nearest-neighbor cosine sim=0.8364), but similarity alone cannot establish or rule out species identity.",
           "data_limitations": [
             "MegaDetector detects animal/person/vehicle presence only — it cannot identify species.",
             "CCT20 dataset labels are treated as metadata context, not verified ground truth.",
-            "bioclip_embeddings_not_available"
+            "no_verified_taxonomic_reference_bank"
           ]
         },
         {
@@ -9880,7 +9804,7 @@
         },
         {
           "test_name": "repeatability",
-          "status": "not_available",
+          "status": "inconclusive",
           "evidence_examined": {
             "repeatability_status": "independent_embedding_clustering_not_available",
             "n_same_species_or_pattern_obs": 2,
@@ -9888,11 +9812,10 @@
             "n_frames_in_sequence": 1,
             "repeatable": null
           },
-          "explanation": "Cannot assess visual repeatability of an unusual pattern because BioCLIP 2 embeddings are not yet available (dataset-label image counts alone do not verify visual similarity).",
+          "explanation": "BioCLIP embeddings are present (2 images share dataset label), but independent cross-location recurrence clustering has not yet been evaluated.",
           "data_limitations": [
             "Multiple segment detections within a single recording are NOT independent repeatability.",
-            "Multiple frames from the same burst sequence (seq_id) are NOT independent encounters.",
-            "bioclip_embeddings_not_available"
+            "Multiple frames from the same burst sequence (seq_id) are NOT independent encounters."
           ]
         },
         {
@@ -9932,11 +9855,9 @@
           ]
         }
       ],
-      "explanation": "Animal detected reliably (MegaDetector conf=0.7337), but BioCLIP 2 species/embedding evidence is not yet available.",
-      "recommended_next_investigation": "Await Person 3 BioCLIP 2 embeddings to compare against known visual taxa.",
+      "explanation": "Available image evidence is incomplete or contradictory.",
+      "recommended_next_investigation": "Inspect image metadata and detector output manually.",
       "missing_evidence": [
-        "bioclip_embeddings_not_available",
-        "image_species_classifier_not_available",
         "missing_geolocation",
         "no_linked_audio_observation"
       ],
@@ -9947,7 +9868,7 @@
       "source_trace": {
         "megadetector_detections": "outputs/images/megadetector_detections.csv",
         "image_metadata": "outputs/images/image_metadata.csv",
-        "image_embedding_index": null
+        "image_embedding_index": "outputs/images/image_embedding_index.csv"
       }
     },
     {
@@ -9956,20 +9877,20 @@
       "source_filename": "data/images/crops/58732d5a-23d2-11e8-a6a3-ec086b02610b_det0.jpg",
       "primary_verdict": "ambiguous_insufficient_evidence",
       "supporting_evidence": [
-        "Biological object detected ('animal') with no non-wildlife artefact flag."
+        "Biological object detected ('animal') with no non-wildlife artefact flag.",
+        "BioCLIP embeddings attached (nearest-neighbor cosine sim=0.8902)."
       ],
       "contradicting_evidence": [
-        "Moderate MegaDetector detection confidence (0.4828); reliable enough for screening but verify crop visually.",
-        "BioCLIP 2 embeddings are pending (Person 3); species-level identity cannot be assessed."
+        "Moderate MegaDetector detection confidence (0.4828); reliable enough for screening but verify crop visually."
       ],
       "tests_completed": [
         "signal_quality",
+        "known_species",
         "noise_and_artefact",
+        "repeatability",
         "ecological_plausibility"
       ],
       "tests_unavailable": [
-        "known_species",
-        "repeatability",
         "cluster_stability"
       ],
       "test_results": [
@@ -9994,22 +9915,22 @@
         },
         {
           "test_name": "known_species",
-          "status": "not_available",
+          "status": "inconclusive",
           "evidence_examined": {
             "detector_model": "MegaDetector-V6-MDV6-yolov9-c",
             "is_species_classifier": false,
             "detection_category": "animal",
             "dataset_label": "opossum",
-            "bioclip_embedding_model": null,
-            "bioclip_nearest_neighbor_similarity": null,
+            "bioclip_embedding_model": "imageomics/bioclip-2",
+            "bioclip_nearest_neighbor_similarity": 0.8902,
             "bioclip_top_prediction": null,
             "bioclip_top_confidence": null
           },
-          "explanation": "BioCLIP 2 image embeddings are not available yet (Person 3 pending). MegaDetector alone cannot determine whether this animal is a known or unusual species.",
+          "explanation": "BioCLIP embeddings are available (nearest-neighbor cosine sim=0.8902), but similarity alone cannot establish or rule out species identity.",
           "data_limitations": [
             "MegaDetector detects animal/person/vehicle presence only — it cannot identify species.",
             "CCT20 dataset labels are treated as metadata context, not verified ground truth.",
-            "bioclip_embeddings_not_available"
+            "no_verified_taxonomic_reference_bank"
           ]
         },
         {
@@ -10028,7 +9949,7 @@
         },
         {
           "test_name": "repeatability",
-          "status": "not_available",
+          "status": "inconclusive",
           "evidence_examined": {
             "repeatability_status": "independent_embedding_clustering_not_available",
             "n_same_species_or_pattern_obs": 2,
@@ -10036,11 +9957,10 @@
             "n_frames_in_sequence": 1,
             "repeatable": null
           },
-          "explanation": "Cannot assess visual repeatability of an unusual pattern because BioCLIP 2 embeddings are not yet available (dataset-label image counts alone do not verify visual similarity).",
+          "explanation": "BioCLIP embeddings are present (2 images share dataset label), but independent cross-location recurrence clustering has not yet been evaluated.",
           "data_limitations": [
             "Multiple segment detections within a single recording are NOT independent repeatability.",
-            "Multiple frames from the same burst sequence (seq_id) are NOT independent encounters.",
-            "bioclip_embeddings_not_available"
+            "Multiple frames from the same burst sequence (seq_id) are NOT independent encounters."
           ]
         },
         {
@@ -10080,11 +10000,9 @@
           ]
         }
       ],
-      "explanation": "Animal detected reliably (MegaDetector conf=0.4828), but BioCLIP 2 species/embedding evidence is not yet available.",
-      "recommended_next_investigation": "Await Person 3 BioCLIP 2 embeddings to compare against known visual taxa.",
+      "explanation": "Available image evidence is incomplete or contradictory.",
+      "recommended_next_investigation": "Inspect image metadata and detector output manually.",
       "missing_evidence": [
-        "bioclip_embeddings_not_available",
-        "image_species_classifier_not_available",
         "missing_geolocation",
         "no_linked_audio_observation"
       ],
@@ -10095,7 +10013,7 @@
       "source_trace": {
         "megadetector_detections": "outputs/images/megadetector_detections.csv",
         "image_metadata": "outputs/images/image_metadata.csv",
-        "image_embedding_index": null
+        "image_embedding_index": "outputs/images/image_embedding_index.csv"
       }
     },
     {
@@ -10105,19 +10023,18 @@
       "primary_verdict": "ambiguous_insufficient_evidence",
       "supporting_evidence": [
         "Strong MegaDetector detection ('animal', conf=0.8569) with valid bounding box.",
-        "Biological object detected ('animal') with no non-wildlife artefact flag."
+        "Biological object detected ('animal') with no non-wildlife artefact flag.",
+        "BioCLIP embeddings attached (nearest-neighbor cosine sim=0.8054)."
       ],
-      "contradicting_evidence": [
-        "BioCLIP 2 embeddings are pending (Person 3); species-level identity cannot be assessed."
-      ],
+      "contradicting_evidence": [],
       "tests_completed": [
         "signal_quality",
+        "known_species",
         "noise_and_artefact",
+        "repeatability",
         "ecological_plausibility"
       ],
       "tests_unavailable": [
-        "known_species",
-        "repeatability",
         "cluster_stability"
       ],
       "test_results": [
@@ -10142,22 +10059,22 @@
         },
         {
           "test_name": "known_species",
-          "status": "not_available",
+          "status": "inconclusive",
           "evidence_examined": {
             "detector_model": "MegaDetector-V6-MDV6-yolov9-c",
             "is_species_classifier": false,
             "detection_category": "animal",
             "dataset_label": "squirrel",
-            "bioclip_embedding_model": null,
-            "bioclip_nearest_neighbor_similarity": null,
+            "bioclip_embedding_model": "imageomics/bioclip-2",
+            "bioclip_nearest_neighbor_similarity": 0.8054,
             "bioclip_top_prediction": null,
             "bioclip_top_confidence": null
           },
-          "explanation": "BioCLIP 2 image embeddings are not available yet (Person 3 pending). MegaDetector alone cannot determine whether this animal is a known or unusual species.",
+          "explanation": "BioCLIP embeddings are available (nearest-neighbor cosine sim=0.8054), but similarity alone cannot establish or rule out species identity.",
           "data_limitations": [
             "MegaDetector detects animal/person/vehicle presence only — it cannot identify species.",
             "CCT20 dataset labels are treated as metadata context, not verified ground truth.",
-            "bioclip_embeddings_not_available"
+            "no_verified_taxonomic_reference_bank"
           ]
         },
         {
@@ -10176,7 +10093,7 @@
         },
         {
           "test_name": "repeatability",
-          "status": "not_available",
+          "status": "inconclusive",
           "evidence_examined": {
             "repeatability_status": "independent_embedding_clustering_not_available",
             "n_same_species_or_pattern_obs": 2,
@@ -10184,11 +10101,10 @@
             "n_frames_in_sequence": 1,
             "repeatable": null
           },
-          "explanation": "Cannot assess visual repeatability of an unusual pattern because BioCLIP 2 embeddings are not yet available (dataset-label image counts alone do not verify visual similarity).",
+          "explanation": "BioCLIP embeddings are present (2 images share dataset label), but independent cross-location recurrence clustering has not yet been evaluated.",
           "data_limitations": [
             "Multiple segment detections within a single recording are NOT independent repeatability.",
-            "Multiple frames from the same burst sequence (seq_id) are NOT independent encounters.",
-            "bioclip_embeddings_not_available"
+            "Multiple frames from the same burst sequence (seq_id) are NOT independent encounters."
           ]
         },
         {
@@ -10228,11 +10144,9 @@
           ]
         }
       ],
-      "explanation": "Animal detected reliably (MegaDetector conf=0.8569), but BioCLIP 2 species/embedding evidence is not yet available.",
-      "recommended_next_investigation": "Await Person 3 BioCLIP 2 embeddings to compare against known visual taxa.",
+      "explanation": "Available image evidence is incomplete or contradictory.",
+      "recommended_next_investigation": "Inspect image metadata and detector output manually.",
       "missing_evidence": [
-        "bioclip_embeddings_not_available",
-        "image_species_classifier_not_available",
         "missing_geolocation",
         "no_linked_audio_observation"
       ],
@@ -10243,7 +10157,7 @@
       "source_trace": {
         "megadetector_detections": "outputs/images/megadetector_detections.csv",
         "image_metadata": "outputs/images/image_metadata.csv",
-        "image_embedding_index": null
+        "image_embedding_index": "outputs/images/image_embedding_index.csv"
       }
     },
     {
@@ -10253,19 +10167,18 @@
       "primary_verdict": "ambiguous_insufficient_evidence",
       "supporting_evidence": [
         "Strong MegaDetector detection ('animal', conf=0.8131) with valid bounding box.",
-        "Biological object detected ('animal') with no non-wildlife artefact flag."
+        "Biological object detected ('animal') with no non-wildlife artefact flag.",
+        "BioCLIP embeddings attached (nearest-neighbor cosine sim=0.759)."
       ],
-      "contradicting_evidence": [
-        "BioCLIP 2 embeddings are pending (Person 3); species-level identity cannot be assessed."
-      ],
+      "contradicting_evidence": [],
       "tests_completed": [
         "signal_quality",
+        "known_species",
         "noise_and_artefact",
+        "repeatability",
         "ecological_plausibility"
       ],
       "tests_unavailable": [
-        "known_species",
-        "repeatability",
         "cluster_stability"
       ],
       "test_results": [
@@ -10290,22 +10203,22 @@
         },
         {
           "test_name": "known_species",
-          "status": "not_available",
+          "status": "inconclusive",
           "evidence_examined": {
             "detector_model": "MegaDetector-V6-MDV6-yolov9-c",
             "is_species_classifier": false,
             "detection_category": "animal",
             "dataset_label": "squirrel",
-            "bioclip_embedding_model": null,
-            "bioclip_nearest_neighbor_similarity": null,
+            "bioclip_embedding_model": "imageomics/bioclip-2",
+            "bioclip_nearest_neighbor_similarity": 0.759,
             "bioclip_top_prediction": null,
             "bioclip_top_confidence": null
           },
-          "explanation": "BioCLIP 2 image embeddings are not available yet (Person 3 pending). MegaDetector alone cannot determine whether this animal is a known or unusual species.",
+          "explanation": "BioCLIP embeddings are available (nearest-neighbor cosine sim=0.759), but similarity alone cannot establish or rule out species identity.",
           "data_limitations": [
             "MegaDetector detects animal/person/vehicle presence only — it cannot identify species.",
             "CCT20 dataset labels are treated as metadata context, not verified ground truth.",
-            "bioclip_embeddings_not_available"
+            "no_verified_taxonomic_reference_bank"
           ]
         },
         {
@@ -10324,7 +10237,7 @@
         },
         {
           "test_name": "repeatability",
-          "status": "not_available",
+          "status": "inconclusive",
           "evidence_examined": {
             "repeatability_status": "independent_embedding_clustering_not_available",
             "n_same_species_or_pattern_obs": 2,
@@ -10332,11 +10245,10 @@
             "n_frames_in_sequence": 1,
             "repeatable": null
           },
-          "explanation": "Cannot assess visual repeatability of an unusual pattern because BioCLIP 2 embeddings are not yet available (dataset-label image counts alone do not verify visual similarity).",
+          "explanation": "BioCLIP embeddings are present (2 images share dataset label), but independent cross-location recurrence clustering has not yet been evaluated.",
           "data_limitations": [
             "Multiple segment detections within a single recording are NOT independent repeatability.",
-            "Multiple frames from the same burst sequence (seq_id) are NOT independent encounters.",
-            "bioclip_embeddings_not_available"
+            "Multiple frames from the same burst sequence (seq_id) are NOT independent encounters."
           ]
         },
         {
@@ -10376,11 +10288,9 @@
           ]
         }
       ],
-      "explanation": "Animal detected reliably (MegaDetector conf=0.8131), but BioCLIP 2 species/embedding evidence is not yet available.",
-      "recommended_next_investigation": "Await Person 3 BioCLIP 2 embeddings to compare against known visual taxa.",
+      "explanation": "Available image evidence is incomplete or contradictory.",
+      "recommended_next_investigation": "Inspect image metadata and detector output manually.",
       "missing_evidence": [
-        "bioclip_embeddings_not_available",
-        "image_species_classifier_not_available",
         "missing_geolocation",
         "no_linked_audio_observation"
       ],
@@ -10391,7 +10301,7 @@
       "source_trace": {
         "megadetector_detections": "outputs/images/megadetector_detections.csv",
         "image_metadata": "outputs/images/image_metadata.csv",
-        "image_embedding_index": null
+        "image_embedding_index": "outputs/images/image_embedding_index.csv"
       }
     },
     {
@@ -10401,19 +10311,18 @@
       "primary_verdict": "ambiguous_insufficient_evidence",
       "supporting_evidence": [
         "Strong MegaDetector detection ('animal', conf=0.9043) with valid bounding box.",
-        "Biological object detected ('animal') with no non-wildlife artefact flag."
+        "Biological object detected ('animal') with no non-wildlife artefact flag.",
+        "BioCLIP embeddings attached (nearest-neighbor cosine sim=0.8301)."
       ],
-      "contradicting_evidence": [
-        "BioCLIP 2 embeddings are pending (Person 3); species-level identity cannot be assessed."
-      ],
+      "contradicting_evidence": [],
       "tests_completed": [
         "signal_quality",
+        "known_species",
         "noise_and_artefact",
+        "repeatability",
         "ecological_plausibility"
       ],
       "tests_unavailable": [
-        "known_species",
-        "repeatability",
         "cluster_stability"
       ],
       "test_results": [
@@ -10438,22 +10347,22 @@
         },
         {
           "test_name": "known_species",
-          "status": "not_available",
+          "status": "inconclusive",
           "evidence_examined": {
             "detector_model": "MegaDetector-V6-MDV6-yolov9-c",
             "is_species_classifier": false,
             "detection_category": "animal",
             "dataset_label": "rabbit",
-            "bioclip_embedding_model": null,
-            "bioclip_nearest_neighbor_similarity": null,
+            "bioclip_embedding_model": "imageomics/bioclip-2",
+            "bioclip_nearest_neighbor_similarity": 0.8301,
             "bioclip_top_prediction": null,
             "bioclip_top_confidence": null
           },
-          "explanation": "BioCLIP 2 image embeddings are not available yet (Person 3 pending). MegaDetector alone cannot determine whether this animal is a known or unusual species.",
+          "explanation": "BioCLIP embeddings are available (nearest-neighbor cosine sim=0.8301), but similarity alone cannot establish or rule out species identity.",
           "data_limitations": [
             "MegaDetector detects animal/person/vehicle presence only — it cannot identify species.",
             "CCT20 dataset labels are treated as metadata context, not verified ground truth.",
-            "bioclip_embeddings_not_available"
+            "no_verified_taxonomic_reference_bank"
           ]
         },
         {
@@ -10472,7 +10381,7 @@
         },
         {
           "test_name": "repeatability",
-          "status": "not_available",
+          "status": "inconclusive",
           "evidence_examined": {
             "repeatability_status": "independent_embedding_clustering_not_available",
             "n_same_species_or_pattern_obs": 2,
@@ -10480,11 +10389,10 @@
             "n_frames_in_sequence": 1,
             "repeatable": null
           },
-          "explanation": "Cannot assess visual repeatability of an unusual pattern because BioCLIP 2 embeddings are not yet available (dataset-label image counts alone do not verify visual similarity).",
+          "explanation": "BioCLIP embeddings are present (2 images share dataset label), but independent cross-location recurrence clustering has not yet been evaluated.",
           "data_limitations": [
             "Multiple segment detections within a single recording are NOT independent repeatability.",
-            "Multiple frames from the same burst sequence (seq_id) are NOT independent encounters.",
-            "bioclip_embeddings_not_available"
+            "Multiple frames from the same burst sequence (seq_id) are NOT independent encounters."
           ]
         },
         {
@@ -10524,11 +10432,9 @@
           ]
         }
       ],
-      "explanation": "Animal detected reliably (MegaDetector conf=0.9043), but BioCLIP 2 species/embedding evidence is not yet available.",
-      "recommended_next_investigation": "Await Person 3 BioCLIP 2 embeddings to compare against known visual taxa.",
+      "explanation": "Available image evidence is incomplete or contradictory.",
+      "recommended_next_investigation": "Inspect image metadata and detector output manually.",
       "missing_evidence": [
-        "bioclip_embeddings_not_available",
-        "image_species_classifier_not_available",
         "missing_geolocation",
         "no_linked_audio_observation"
       ],
@@ -10539,7 +10445,7 @@
       "source_trace": {
         "megadetector_detections": "outputs/images/megadetector_detections.csv",
         "image_metadata": "outputs/images/image_metadata.csv",
-        "image_embedding_index": null
+        "image_embedding_index": "outputs/images/image_embedding_index.csv"
       }
     },
     {
@@ -10549,19 +10455,18 @@
       "primary_verdict": "ambiguous_insufficient_evidence",
       "supporting_evidence": [
         "Strong MegaDetector detection ('animal', conf=0.9094) with valid bounding box.",
-        "Biological object detected ('animal') with no non-wildlife artefact flag."
+        "Biological object detected ('animal') with no non-wildlife artefact flag.",
+        "BioCLIP embeddings attached (nearest-neighbor cosine sim=0.8233)."
       ],
-      "contradicting_evidence": [
-        "BioCLIP 2 embeddings are pending (Person 3); species-level identity cannot be assessed."
-      ],
+      "contradicting_evidence": [],
       "tests_completed": [
         "signal_quality",
+        "known_species",
         "noise_and_artefact",
+        "repeatability",
         "ecological_plausibility"
       ],
       "tests_unavailable": [
-        "known_species",
-        "repeatability",
         "cluster_stability"
       ],
       "test_results": [
@@ -10586,22 +10491,22 @@
         },
         {
           "test_name": "known_species",
-          "status": "not_available",
+          "status": "inconclusive",
           "evidence_examined": {
             "detector_model": "MegaDetector-V6-MDV6-yolov9-c",
             "is_species_classifier": false,
             "detection_category": "animal",
             "dataset_label": "rabbit",
-            "bioclip_embedding_model": null,
-            "bioclip_nearest_neighbor_similarity": null,
+            "bioclip_embedding_model": "imageomics/bioclip-2",
+            "bioclip_nearest_neighbor_similarity": 0.8233,
             "bioclip_top_prediction": null,
             "bioclip_top_confidence": null
           },
-          "explanation": "BioCLIP 2 image embeddings are not available yet (Person 3 pending). MegaDetector alone cannot determine whether this animal is a known or unusual species.",
+          "explanation": "BioCLIP embeddings are available (nearest-neighbor cosine sim=0.8233), but similarity alone cannot establish or rule out species identity.",
           "data_limitations": [
             "MegaDetector detects animal/person/vehicle presence only — it cannot identify species.",
             "CCT20 dataset labels are treated as metadata context, not verified ground truth.",
-            "bioclip_embeddings_not_available"
+            "no_verified_taxonomic_reference_bank"
           ]
         },
         {
@@ -10620,7 +10525,7 @@
         },
         {
           "test_name": "repeatability",
-          "status": "not_available",
+          "status": "inconclusive",
           "evidence_examined": {
             "repeatability_status": "independent_embedding_clustering_not_available",
             "n_same_species_or_pattern_obs": 2,
@@ -10628,11 +10533,10 @@
             "n_frames_in_sequence": 1,
             "repeatable": null
           },
-          "explanation": "Cannot assess visual repeatability of an unusual pattern because BioCLIP 2 embeddings are not yet available (dataset-label image counts alone do not verify visual similarity).",
+          "explanation": "BioCLIP embeddings are present (2 images share dataset label), but independent cross-location recurrence clustering has not yet been evaluated.",
           "data_limitations": [
             "Multiple segment detections within a single recording are NOT independent repeatability.",
-            "Multiple frames from the same burst sequence (seq_id) are NOT independent encounters.",
-            "bioclip_embeddings_not_available"
+            "Multiple frames from the same burst sequence (seq_id) are NOT independent encounters."
           ]
         },
         {
@@ -10672,11 +10576,9 @@
           ]
         }
       ],
-      "explanation": "Animal detected reliably (MegaDetector conf=0.9094), but BioCLIP 2 species/embedding evidence is not yet available.",
-      "recommended_next_investigation": "Await Person 3 BioCLIP 2 embeddings to compare against known visual taxa.",
+      "explanation": "Available image evidence is incomplete or contradictory.",
+      "recommended_next_investigation": "Inspect image metadata and detector output manually.",
       "missing_evidence": [
-        "bioclip_embeddings_not_available",
-        "image_species_classifier_not_available",
         "missing_geolocation",
         "no_linked_audio_observation"
       ],
@@ -10687,7 +10589,7 @@
       "source_trace": {
         "megadetector_detections": "outputs/images/megadetector_detections.csv",
         "image_metadata": "outputs/images/image_metadata.csv",
-        "image_embedding_index": null
+        "image_embedding_index": "outputs/images/image_embedding_index.csv"
       }
     },
     {
@@ -10697,19 +10599,18 @@
       "primary_verdict": "ambiguous_insufficient_evidence",
       "supporting_evidence": [
         "Strong MegaDetector detection ('animal', conf=0.9522) with valid bounding box.",
-        "Biological object detected ('animal') with no non-wildlife artefact flag."
+        "Biological object detected ('animal') with no non-wildlife artefact flag.",
+        "BioCLIP embeddings attached (nearest-neighbor cosine sim=0.812)."
       ],
-      "contradicting_evidence": [
-        "BioCLIP 2 embeddings are pending (Person 3); species-level identity cannot be assessed."
-      ],
+      "contradicting_evidence": [],
       "tests_completed": [
         "signal_quality",
+        "known_species",
         "noise_and_artefact",
+        "repeatability",
         "ecological_plausibility"
       ],
       "tests_unavailable": [
-        "known_species",
-        "repeatability",
         "cluster_stability"
       ],
       "test_results": [
@@ -10734,22 +10635,22 @@
         },
         {
           "test_name": "known_species",
-          "status": "not_available",
+          "status": "inconclusive",
           "evidence_examined": {
             "detector_model": "MegaDetector-V6-MDV6-yolov9-c",
             "is_species_classifier": false,
             "detection_category": "animal",
             "dataset_label": "deer",
-            "bioclip_embedding_model": null,
-            "bioclip_nearest_neighbor_similarity": null,
+            "bioclip_embedding_model": "imageomics/bioclip-2",
+            "bioclip_nearest_neighbor_similarity": 0.812,
             "bioclip_top_prediction": null,
             "bioclip_top_confidence": null
           },
-          "explanation": "BioCLIP 2 image embeddings are not available yet (Person 3 pending). MegaDetector alone cannot determine whether this animal is a known or unusual species.",
+          "explanation": "BioCLIP embeddings are available (nearest-neighbor cosine sim=0.812), but similarity alone cannot establish or rule out species identity.",
           "data_limitations": [
             "MegaDetector detects animal/person/vehicle presence only — it cannot identify species.",
             "CCT20 dataset labels are treated as metadata context, not verified ground truth.",
-            "bioclip_embeddings_not_available"
+            "no_verified_taxonomic_reference_bank"
           ]
         },
         {
@@ -10768,7 +10669,7 @@
         },
         {
           "test_name": "repeatability",
-          "status": "not_available",
+          "status": "inconclusive",
           "evidence_examined": {
             "repeatability_status": "independent_embedding_clustering_not_available",
             "n_same_species_or_pattern_obs": 2,
@@ -10776,11 +10677,10 @@
             "n_frames_in_sequence": 1,
             "repeatable": null
           },
-          "explanation": "Cannot assess visual repeatability of an unusual pattern because BioCLIP 2 embeddings are not yet available (dataset-label image counts alone do not verify visual similarity).",
+          "explanation": "BioCLIP embeddings are present (2 images share dataset label), but independent cross-location recurrence clustering has not yet been evaluated.",
           "data_limitations": [
             "Multiple segment detections within a single recording are NOT independent repeatability.",
-            "Multiple frames from the same burst sequence (seq_id) are NOT independent encounters.",
-            "bioclip_embeddings_not_available"
+            "Multiple frames from the same burst sequence (seq_id) are NOT independent encounters."
           ]
         },
         {
@@ -10820,11 +10720,9 @@
           ]
         }
       ],
-      "explanation": "Animal detected reliably (MegaDetector conf=0.9522), but BioCLIP 2 species/embedding evidence is not yet available.",
-      "recommended_next_investigation": "Await Person 3 BioCLIP 2 embeddings to compare against known visual taxa.",
+      "explanation": "Available image evidence is incomplete or contradictory.",
+      "recommended_next_investigation": "Inspect image metadata and detector output manually.",
       "missing_evidence": [
-        "bioclip_embeddings_not_available",
-        "image_species_classifier_not_available",
         "missing_geolocation",
         "no_linked_audio_observation"
       ],
@@ -10835,7 +10733,7 @@
       "source_trace": {
         "megadetector_detections": "outputs/images/megadetector_detections.csv",
         "image_metadata": "outputs/images/image_metadata.csv",
-        "image_embedding_index": null
+        "image_embedding_index": "outputs/images/image_embedding_index.csv"
       }
     },
     {
@@ -10970,7 +10868,6 @@
       "explanation": "MegaDetector returned 'no_detection' on an image labeled 'deer'. Possible missed animal due to lighting, distance, or threshold (conf=0.20).",
       "recommended_next_investigation": "Visually inspect original image and consider testing MegaDetector at conf=0.10.",
       "missing_evidence": [
-        "bioclip_embeddings_not_available",
         "missing_geolocation",
         "no_linked_audio_observation"
       ],
@@ -10991,19 +10888,18 @@
       "primary_verdict": "ambiguous_insufficient_evidence",
       "supporting_evidence": [
         "Strong MegaDetector detection ('animal', conf=0.9347) with valid bounding box.",
-        "Biological object detected ('animal') with no non-wildlife artefact flag."
+        "Biological object detected ('animal') with no non-wildlife artefact flag.",
+        "BioCLIP embeddings attached (nearest-neighbor cosine sim=0.9204)."
       ],
-      "contradicting_evidence": [
-        "BioCLIP 2 embeddings are pending (Person 3); species-level identity cannot be assessed."
-      ],
+      "contradicting_evidence": [],
       "tests_completed": [
         "signal_quality",
+        "known_species",
         "noise_and_artefact",
+        "repeatability",
         "ecological_plausibility"
       ],
       "tests_unavailable": [
-        "known_species",
-        "repeatability",
         "cluster_stability"
       ],
       "test_results": [
@@ -11028,22 +10924,22 @@
         },
         {
           "test_name": "known_species",
-          "status": "not_available",
+          "status": "inconclusive",
           "evidence_examined": {
             "detector_model": "MegaDetector-V6-MDV6-yolov9-c",
             "is_species_classifier": false,
             "detection_category": "animal",
             "dataset_label": "fox",
-            "bioclip_embedding_model": null,
-            "bioclip_nearest_neighbor_similarity": null,
+            "bioclip_embedding_model": "imageomics/bioclip-2",
+            "bioclip_nearest_neighbor_similarity": 0.9204,
             "bioclip_top_prediction": null,
             "bioclip_top_confidence": null
           },
-          "explanation": "BioCLIP 2 image embeddings are not available yet (Person 3 pending). MegaDetector alone cannot determine whether this animal is a known or unusual species.",
+          "explanation": "BioCLIP embeddings are available (nearest-neighbor cosine sim=0.9204), but similarity alone cannot establish or rule out species identity.",
           "data_limitations": [
             "MegaDetector detects animal/person/vehicle presence only — it cannot identify species.",
             "CCT20 dataset labels are treated as metadata context, not verified ground truth.",
-            "bioclip_embeddings_not_available"
+            "no_verified_taxonomic_reference_bank"
           ]
         },
         {
@@ -11062,7 +10958,7 @@
         },
         {
           "test_name": "repeatability",
-          "status": "not_available",
+          "status": "inconclusive",
           "evidence_examined": {
             "repeatability_status": "independent_embedding_clustering_not_available",
             "n_same_species_or_pattern_obs": 2,
@@ -11070,11 +10966,10 @@
             "n_frames_in_sequence": 1,
             "repeatable": null
           },
-          "explanation": "Cannot assess visual repeatability of an unusual pattern because BioCLIP 2 embeddings are not yet available (dataset-label image counts alone do not verify visual similarity).",
+          "explanation": "BioCLIP embeddings are present (2 images share dataset label), but independent cross-location recurrence clustering has not yet been evaluated.",
           "data_limitations": [
             "Multiple segment detections within a single recording are NOT independent repeatability.",
-            "Multiple frames from the same burst sequence (seq_id) are NOT independent encounters.",
-            "bioclip_embeddings_not_available"
+            "Multiple frames from the same burst sequence (seq_id) are NOT independent encounters."
           ]
         },
         {
@@ -11114,11 +11009,9 @@
           ]
         }
       ],
-      "explanation": "Animal detected reliably (MegaDetector conf=0.9347), but BioCLIP 2 species/embedding evidence is not yet available.",
-      "recommended_next_investigation": "Await Person 3 BioCLIP 2 embeddings to compare against known visual taxa.",
+      "explanation": "Available image evidence is incomplete or contradictory.",
+      "recommended_next_investigation": "Inspect image metadata and detector output manually.",
       "missing_evidence": [
-        "bioclip_embeddings_not_available",
-        "image_species_classifier_not_available",
         "missing_geolocation",
         "no_linked_audio_observation"
       ],
@@ -11129,7 +11022,7 @@
       "source_trace": {
         "megadetector_detections": "outputs/images/megadetector_detections.csv",
         "image_metadata": "outputs/images/image_metadata.csv",
-        "image_embedding_index": null
+        "image_embedding_index": "outputs/images/image_embedding_index.csv"
       }
     },
     {
@@ -11139,19 +11032,18 @@
       "primary_verdict": "ambiguous_insufficient_evidence",
       "supporting_evidence": [
         "Strong MegaDetector detection ('animal', conf=0.9126) with valid bounding box.",
-        "Biological object detected ('animal') with no non-wildlife artefact flag."
+        "Biological object detected ('animal') with no non-wildlife artefact flag.",
+        "BioCLIP embeddings attached (nearest-neighbor cosine sim=0.9204)."
       ],
-      "contradicting_evidence": [
-        "BioCLIP 2 embeddings are pending (Person 3); species-level identity cannot be assessed."
-      ],
+      "contradicting_evidence": [],
       "tests_completed": [
         "signal_quality",
+        "known_species",
         "noise_and_artefact",
+        "repeatability",
         "ecological_plausibility"
       ],
       "tests_unavailable": [
-        "known_species",
-        "repeatability",
         "cluster_stability"
       ],
       "test_results": [
@@ -11176,22 +11068,22 @@
         },
         {
           "test_name": "known_species",
-          "status": "not_available",
+          "status": "inconclusive",
           "evidence_examined": {
             "detector_model": "MegaDetector-V6-MDV6-yolov9-c",
             "is_species_classifier": false,
             "detection_category": "animal",
             "dataset_label": "fox",
-            "bioclip_embedding_model": null,
-            "bioclip_nearest_neighbor_similarity": null,
+            "bioclip_embedding_model": "imageomics/bioclip-2",
+            "bioclip_nearest_neighbor_similarity": 0.9204,
             "bioclip_top_prediction": null,
             "bioclip_top_confidence": null
           },
-          "explanation": "BioCLIP 2 image embeddings are not available yet (Person 3 pending). MegaDetector alone cannot determine whether this animal is a known or unusual species.",
+          "explanation": "BioCLIP embeddings are available (nearest-neighbor cosine sim=0.9204), but similarity alone cannot establish or rule out species identity.",
           "data_limitations": [
             "MegaDetector detects animal/person/vehicle presence only — it cannot identify species.",
             "CCT20 dataset labels are treated as metadata context, not verified ground truth.",
-            "bioclip_embeddings_not_available"
+            "no_verified_taxonomic_reference_bank"
           ]
         },
         {
@@ -11210,7 +11102,7 @@
         },
         {
           "test_name": "repeatability",
-          "status": "not_available",
+          "status": "inconclusive",
           "evidence_examined": {
             "repeatability_status": "independent_embedding_clustering_not_available",
             "n_same_species_or_pattern_obs": 2,
@@ -11218,11 +11110,10 @@
             "n_frames_in_sequence": 1,
             "repeatable": null
           },
-          "explanation": "Cannot assess visual repeatability of an unusual pattern because BioCLIP 2 embeddings are not yet available (dataset-label image counts alone do not verify visual similarity).",
+          "explanation": "BioCLIP embeddings are present (2 images share dataset label), but independent cross-location recurrence clustering has not yet been evaluated.",
           "data_limitations": [
             "Multiple segment detections within a single recording are NOT independent repeatability.",
-            "Multiple frames from the same burst sequence (seq_id) are NOT independent encounters.",
-            "bioclip_embeddings_not_available"
+            "Multiple frames from the same burst sequence (seq_id) are NOT independent encounters."
           ]
         },
         {
@@ -11262,11 +11153,9 @@
           ]
         }
       ],
-      "explanation": "Animal detected reliably (MegaDetector conf=0.9126), but BioCLIP 2 species/embedding evidence is not yet available.",
-      "recommended_next_investigation": "Await Person 3 BioCLIP 2 embeddings to compare against known visual taxa.",
+      "explanation": "Available image evidence is incomplete or contradictory.",
+      "recommended_next_investigation": "Inspect image metadata and detector output manually.",
       "missing_evidence": [
-        "bioclip_embeddings_not_available",
-        "image_species_classifier_not_available",
         "missing_geolocation",
         "no_linked_audio_observation"
       ],
@@ -11277,7 +11166,7 @@
       "source_trace": {
         "megadetector_detections": "outputs/images/megadetector_detections.csv",
         "image_metadata": "outputs/images/image_metadata.csv",
-        "image_embedding_index": null
+        "image_embedding_index": "outputs/images/image_embedding_index.csv"
       }
     },
     {
@@ -11412,7 +11301,6 @@
       "explanation": "MegaDetector returned 'no_detection' on an image labeled 'skunk'. Possible missed animal due to lighting, distance, or threshold (conf=0.20).",
       "recommended_next_investigation": "Visually inspect original image and consider testing MegaDetector at conf=0.10.",
       "missing_evidence": [
-        "bioclip_embeddings_not_available",
         "missing_geolocation",
         "no_linked_audio_observation"
       ],
@@ -11558,7 +11446,6 @@
       "explanation": "MegaDetector returned 'no_detection' on an image labeled 'skunk'. Possible missed animal due to lighting, distance, or threshold (conf=0.20).",
       "recommended_next_investigation": "Visually inspect original image and consider testing MegaDetector at conf=0.10.",
       "missing_evidence": [
-        "bioclip_embeddings_not_available",
         "missing_geolocation",
         "no_linked_audio_observation"
       ],
@@ -11579,19 +11466,18 @@
       "primary_verdict": "ambiguous_insufficient_evidence",
       "supporting_evidence": [
         "Strong MegaDetector detection ('animal', conf=0.9389) with valid bounding box.",
-        "Biological object detected ('animal') with no non-wildlife artefact flag."
+        "Biological object detected ('animal') with no non-wildlife artefact flag.",
+        "BioCLIP embeddings attached (nearest-neighbor cosine sim=0.917)."
       ],
-      "contradicting_evidence": [
-        "BioCLIP 2 embeddings are pending (Person 3); species-level identity cannot be assessed."
-      ],
+      "contradicting_evidence": [],
       "tests_completed": [
         "signal_quality",
+        "known_species",
         "noise_and_artefact",
+        "repeatability",
         "ecological_plausibility"
       ],
       "tests_unavailable": [
-        "known_species",
-        "repeatability",
         "cluster_stability"
       ],
       "test_results": [
@@ -11616,22 +11502,22 @@
         },
         {
           "test_name": "known_species",
-          "status": "not_available",
+          "status": "inconclusive",
           "evidence_examined": {
             "detector_model": "MegaDetector-V6-MDV6-yolov9-c",
             "is_species_classifier": false,
             "detection_category": "animal",
             "dataset_label": "bird",
-            "bioclip_embedding_model": null,
-            "bioclip_nearest_neighbor_similarity": null,
+            "bioclip_embedding_model": "imageomics/bioclip-2",
+            "bioclip_nearest_neighbor_similarity": 0.917,
             "bioclip_top_prediction": null,
             "bioclip_top_confidence": null
           },
-          "explanation": "BioCLIP 2 image embeddings are not available yet (Person 3 pending). MegaDetector alone cannot determine whether this animal is a known or unusual species.",
+          "explanation": "BioCLIP embeddings are available (nearest-neighbor cosine sim=0.917), but similarity alone cannot establish or rule out species identity.",
           "data_limitations": [
             "MegaDetector detects animal/person/vehicle presence only — it cannot identify species.",
             "CCT20 dataset labels are treated as metadata context, not verified ground truth.",
-            "bioclip_embeddings_not_available"
+            "no_verified_taxonomic_reference_bank"
           ]
         },
         {
@@ -11650,7 +11536,7 @@
         },
         {
           "test_name": "repeatability",
-          "status": "not_available",
+          "status": "inconclusive",
           "evidence_examined": {
             "repeatability_status": "independent_embedding_clustering_not_available",
             "n_same_species_or_pattern_obs": 2,
@@ -11658,11 +11544,10 @@
             "n_frames_in_sequence": 1,
             "repeatable": null
           },
-          "explanation": "Cannot assess visual repeatability of an unusual pattern because BioCLIP 2 embeddings are not yet available (dataset-label image counts alone do not verify visual similarity).",
+          "explanation": "BioCLIP embeddings are present (2 images share dataset label), but independent cross-location recurrence clustering has not yet been evaluated.",
           "data_limitations": [
             "Multiple segment detections within a single recording are NOT independent repeatability.",
-            "Multiple frames from the same burst sequence (seq_id) are NOT independent encounters.",
-            "bioclip_embeddings_not_available"
+            "Multiple frames from the same burst sequence (seq_id) are NOT independent encounters."
           ]
         },
         {
@@ -11702,11 +11587,9 @@
           ]
         }
       ],
-      "explanation": "Animal detected reliably (MegaDetector conf=0.9389), but BioCLIP 2 species/embedding evidence is not yet available.",
-      "recommended_next_investigation": "Await Person 3 BioCLIP 2 embeddings to compare against known visual taxa.",
+      "explanation": "Available image evidence is incomplete or contradictory.",
+      "recommended_next_investigation": "Inspect image metadata and detector output manually.",
       "missing_evidence": [
-        "bioclip_embeddings_not_available",
-        "image_species_classifier_not_available",
         "missing_geolocation",
         "no_linked_audio_observation"
       ],
@@ -11717,7 +11600,7 @@
       "source_trace": {
         "megadetector_detections": "outputs/images/megadetector_detections.csv",
         "image_metadata": "outputs/images/image_metadata.csv",
-        "image_embedding_index": null
+        "image_embedding_index": "outputs/images/image_embedding_index.csv"
       }
     },
     {
@@ -11726,20 +11609,20 @@
       "source_filename": "data/images/crops/58f293e9-23d2-11e8-a6a3-ec086b02610b_det0.jpg",
       "primary_verdict": "ambiguous_insufficient_evidence",
       "supporting_evidence": [
-        "Biological object detected ('animal') with no non-wildlife artefact flag."
+        "Biological object detected ('animal') with no non-wildlife artefact flag.",
+        "BioCLIP embeddings attached (nearest-neighbor cosine sim=0.917)."
       ],
       "contradicting_evidence": [
-        "Moderate MegaDetector detection confidence (0.6122); reliable enough for screening but verify crop visually.",
-        "BioCLIP 2 embeddings are pending (Person 3); species-level identity cannot be assessed."
+        "Moderate MegaDetector detection confidence (0.6122); reliable enough for screening but verify crop visually."
       ],
       "tests_completed": [
         "signal_quality",
+        "known_species",
         "noise_and_artefact",
+        "repeatability",
         "ecological_plausibility"
       ],
       "tests_unavailable": [
-        "known_species",
-        "repeatability",
         "cluster_stability"
       ],
       "test_results": [
@@ -11764,22 +11647,22 @@
         },
         {
           "test_name": "known_species",
-          "status": "not_available",
+          "status": "inconclusive",
           "evidence_examined": {
             "detector_model": "MegaDetector-V6-MDV6-yolov9-c",
             "is_species_classifier": false,
             "detection_category": "animal",
             "dataset_label": "bird",
-            "bioclip_embedding_model": null,
-            "bioclip_nearest_neighbor_similarity": null,
+            "bioclip_embedding_model": "imageomics/bioclip-2",
+            "bioclip_nearest_neighbor_similarity": 0.917,
             "bioclip_top_prediction": null,
             "bioclip_top_confidence": null
           },
-          "explanation": "BioCLIP 2 image embeddings are not available yet (Person 3 pending). MegaDetector alone cannot determine whether this animal is a known or unusual species.",
+          "explanation": "BioCLIP embeddings are available (nearest-neighbor cosine sim=0.917), but similarity alone cannot establish or rule out species identity.",
           "data_limitations": [
             "MegaDetector detects animal/person/vehicle presence only — it cannot identify species.",
             "CCT20 dataset labels are treated as metadata context, not verified ground truth.",
-            "bioclip_embeddings_not_available"
+            "no_verified_taxonomic_reference_bank"
           ]
         },
         {
@@ -11798,7 +11681,7 @@
         },
         {
           "test_name": "repeatability",
-          "status": "not_available",
+          "status": "inconclusive",
           "evidence_examined": {
             "repeatability_status": "independent_embedding_clustering_not_available",
             "n_same_species_or_pattern_obs": 2,
@@ -11806,11 +11689,10 @@
             "n_frames_in_sequence": 1,
             "repeatable": null
           },
-          "explanation": "Cannot assess visual repeatability of an unusual pattern because BioCLIP 2 embeddings are not yet available (dataset-label image counts alone do not verify visual similarity).",
+          "explanation": "BioCLIP embeddings are present (2 images share dataset label), but independent cross-location recurrence clustering has not yet been evaluated.",
           "data_limitations": [
             "Multiple segment detections within a single recording are NOT independent repeatability.",
-            "Multiple frames from the same burst sequence (seq_id) are NOT independent encounters.",
-            "bioclip_embeddings_not_available"
+            "Multiple frames from the same burst sequence (seq_id) are NOT independent encounters."
           ]
         },
         {
@@ -11850,11 +11732,9 @@
           ]
         }
       ],
-      "explanation": "Animal detected reliably (MegaDetector conf=0.6122), but BioCLIP 2 species/embedding evidence is not yet available.",
-      "recommended_next_investigation": "Await Person 3 BioCLIP 2 embeddings to compare against known visual taxa.",
+      "explanation": "Available image evidence is incomplete or contradictory.",
+      "recommended_next_investigation": "Inspect image metadata and detector output manually.",
       "missing_evidence": [
-        "bioclip_embeddings_not_available",
-        "image_species_classifier_not_available",
         "missing_geolocation",
         "no_linked_audio_observation"
       ],
@@ -11865,7 +11745,7 @@
       "source_trace": {
         "megadetector_detections": "outputs/images/megadetector_detections.csv",
         "image_metadata": "outputs/images/image_metadata.csv",
-        "image_embedding_index": null
+        "image_embedding_index": "outputs/images/image_embedding_index.csv"
       }
     },
     {
@@ -11998,7 +11878,6 @@
       "explanation": "Camera-trap frame is explained by a non-wildlife or confirmed empty trigger (category='vehicle').",
       "recommended_next_investigation": "Archive as non-target trigger; no species investigation required unless spot-checking detector errors.",
       "missing_evidence": [
-        "bioclip_embeddings_not_available",
         "missing_geolocation",
         "no_linked_audio_observation"
       ],
@@ -12143,7 +12022,6 @@
       "explanation": "Camera-trap frame is explained by a non-wildlife or confirmed empty trigger (category='vehicle').",
       "recommended_next_investigation": "Archive as non-target trigger; no species investigation required unless spot-checking detector errors.",
       "missing_evidence": [
-        "bioclip_embeddings_not_available",
         "missing_geolocation",
         "no_linked_audio_observation"
       ],
@@ -12287,7 +12165,6 @@
       "explanation": "Camera-trap frame is explained by a non-wildlife or confirmed empty trigger (category='vehicle').",
       "recommended_next_investigation": "Archive as non-target trigger; no species investigation required unless spot-checking detector errors.",
       "missing_evidence": [
-        "bioclip_embeddings_not_available",
         "missing_geolocation",
         "no_linked_audio_observation"
       ],
@@ -12307,21 +12184,21 @@
       "source_filename": "data/images/crops/5911d8c4-23d2-11e8-a6a3-ec086b02610b_det0.jpg",
       "primary_verdict": "ambiguous_insufficient_evidence",
       "supporting_evidence": [
+        "BioCLIP embeddings attached (nearest-neighbor cosine sim=0.7911).",
         "MegaDetector flagged a potential animal (conf=0.3051) missed by the 'empty' label."
       ],
       "contradicting_evidence": [
         "Low MegaDetector detection confidence (0.3051 < 0.40); object presence needs visual check.",
-        "Contradiction: MegaDetector detected 'animal' (conf=0.3051) in an image labeled 'empty'. Could be a false positive (vegetation/shadow) OR an animal missed by the original labeler.",
-        "BioCLIP 2 embeddings are pending (Person 3); species-level identity cannot be assessed."
+        "Contradiction: MegaDetector detected 'animal' (conf=0.3051) in an image labeled 'empty'. Could be a false positive (vegetation/shadow) OR an animal missed by the original labeler."
       ],
       "tests_completed": [
         "signal_quality",
+        "known_species",
         "noise_and_artefact",
+        "repeatability",
         "ecological_plausibility"
       ],
       "tests_unavailable": [
-        "known_species",
-        "repeatability",
         "cluster_stability"
       ],
       "test_results": [
@@ -12346,22 +12223,22 @@
         },
         {
           "test_name": "known_species",
-          "status": "not_available",
+          "status": "inconclusive",
           "evidence_examined": {
             "detector_model": "MegaDetector-V6-MDV6-yolov9-c",
             "is_species_classifier": false,
             "detection_category": "animal",
             "dataset_label": "empty",
-            "bioclip_embedding_model": null,
-            "bioclip_nearest_neighbor_similarity": null,
+            "bioclip_embedding_model": "imageomics/bioclip-2",
+            "bioclip_nearest_neighbor_similarity": 0.7911,
             "bioclip_top_prediction": null,
             "bioclip_top_confidence": null
           },
-          "explanation": "BioCLIP 2 image embeddings are not available yet (Person 3 pending). MegaDetector alone cannot determine whether this animal is a known or unusual species.",
+          "explanation": "BioCLIP embeddings are available (nearest-neighbor cosine sim=0.7911), but similarity alone cannot establish or rule out species identity.",
           "data_limitations": [
             "MegaDetector detects animal/person/vehicle presence only — it cannot identify species.",
             "CCT20 dataset labels are treated as metadata context, not verified ground truth.",
-            "bioclip_embeddings_not_available"
+            "no_verified_taxonomic_reference_bank"
           ]
         },
         {
@@ -12380,7 +12257,7 @@
         },
         {
           "test_name": "repeatability",
-          "status": "not_available",
+          "status": "inconclusive",
           "evidence_examined": {
             "repeatability_status": "independent_embedding_clustering_not_available",
             "n_same_species_or_pattern_obs": 2,
@@ -12388,11 +12265,10 @@
             "n_frames_in_sequence": 1,
             "repeatable": null
           },
-          "explanation": "Cannot assess visual repeatability of an unusual pattern because BioCLIP 2 embeddings are not yet available (dataset-label image counts alone do not verify visual similarity).",
+          "explanation": "BioCLIP embeddings are present (2 images share dataset label), but independent cross-location recurrence clustering has not yet been evaluated.",
           "data_limitations": [
             "Multiple segment detections within a single recording are NOT independent repeatability.",
-            "Multiple frames from the same burst sequence (seq_id) are NOT independent encounters.",
-            "bioclip_embeddings_not_available"
+            "Multiple frames from the same burst sequence (seq_id) are NOT independent encounters."
           ]
         },
         {
@@ -12435,8 +12311,6 @@
       "explanation": "MegaDetector detected an 'animal' (conf=0.3051) in an image labeled 'empty'. Requires visual verification to separate a false positive from a missed animal.",
       "recommended_next_investigation": "Inspect crop visually and run BioCLIP 2 once available.",
       "missing_evidence": [
-        "bioclip_embeddings_not_available",
-        "image_species_classifier_not_available",
         "missing_geolocation",
         "no_linked_audio_observation"
       ],
@@ -12447,7 +12321,7 @@
       "source_trace": {
         "megadetector_detections": "outputs/images/megadetector_detections.csv",
         "image_metadata": "outputs/images/image_metadata.csv",
-        "image_embedding_index": null
+        "image_embedding_index": "outputs/images/image_embedding_index.csv"
       }
     },
     {
@@ -12580,7 +12454,6 @@
       "explanation": "Camera-trap frame is explained by a non-wildlife or confirmed empty trigger (category='person').",
       "recommended_next_investigation": "Archive as non-target trigger; no species investigation required unless spot-checking detector errors.",
       "missing_evidence": [
-        "bioclip_embeddings_not_available",
         "missing_geolocation",
         "no_linked_audio_observation"
       ],
@@ -12724,7 +12597,6 @@
       "explanation": "Camera-trap frame is explained by a non-wildlife or confirmed empty trigger (category='person').",
       "recommended_next_investigation": "Archive as non-target trigger; no species investigation required unless spot-checking detector errors.",
       "missing_evidence": [
-        "bioclip_embeddings_not_available",
         "missing_geolocation",
         "no_linked_audio_observation"
       ],

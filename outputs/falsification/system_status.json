@@ -21,20 +21,20 @@
   "audio_embedding_is_perch": false,
   "bioclip_status": {
     "label": "bioclip",
-    "available": false,
+    "available": true,
     "npy_path": "outputs/images/bioclip_embeddings.npy",
-    "index_path": "outputs/images/image_embedding_index.csv",
-    "shape": null,
-    "dtype": null,
-    "all_finite": null,
-    "row_count_matches_index": null,
-    "contiguous_rows": null,
-    "is_l2_normalized": null,
-    "model_name": null,
-    "model_version": null,
-    "issues": [
-      "bioclip_embeddings_not_generated_yet"
-    ]
+    "shape": [
+      20,
+      768
+    ],
+    "dtype": "float32",
+    "all_finite": true,
+    "row_count_matches_index": true,
+    "contiguous_rows": true,
+    "is_l2_normalized": true,
+    "issues": [],
+    "model_name": "imageomics/bioclip-2",
+    "model_version": "imageomics/bioclip-2@2957b322090f9cb17ae72c71981c7218a28d81e0 (open_clip_torch 4.3.0, safetensors)"
   },
   "hdbscan_sensitivity": [
     {
