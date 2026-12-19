@@ -91,7 +91,7 @@ Embedding matrix row alignment uses **`embedding_row`** (contiguous `0..19`).
 
 | Column | Pandas dtype | Nulls | Unique | Description / Example |
 |---|---|---:|---:|---|
-| `input` | `object` (str) | 0 | 19 | Absolute path as returned by BirdNET (**do not use as join key**; use `filename`) |
+| `input` | `object` (str) | 0 | 19 | Relative filename (sanitized from BirdNET's absolute path for repository privacy; matches `filename`) |
 | `start_time` | `float64` | 0 | 25 | Segment start in seconds (e.g., `0.0`) |
 | `end_time` | `float64` | 0 | 40 | Segment end in seconds (e.g., `3.0`) |
 | `species_name` | `object` (str) | 0 | 125 | Raw `'Scientific_Common'` label |

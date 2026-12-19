@@ -9,7 +9,7 @@ b342de1758c37d72e3f404d5713b450324ac683d370f9e86f1f7e77a024353e3        3568  ou
 5e54b34d078bd6d57f56c75230fd24de5424544716da100ff47612dd85832c62        7952  outputs/audio/audio_smoke_test.md
 91002cd7694d1fb6d0ef5b11eddf3c35718e73f917dec8afa8bf072902ede345       82048  outputs/audio/birdnet_embeddings.npy
 d80334bc2c699b3f12f3935963769539829bf5f0d3c4edb93bc3200ce223da1b        6302  outputs/audio/birdnet_results.csv
-67fcc548a45eebff15db8668c7a4a26444110aeb31d3a5a26c6b84159a21820a       75066  outputs/audio/birdnet_segments.csv
+460e04cfe84f9ed99ff0bd5d288a8aa165e46f8e304a53af624b5c34fdcbd385       53463  outputs/audio/birdnet_segments.csv
 2189c997bf6e599449708559e91364d1a171b9b0d12026cd05142d91dde3b864        2600  outputs/audio/download_log.csv
 00d18541521d52cbe6a31af07085a2c773b09201e9681850f88d7d038b081a4b        3813  README.md
 87b3f37d9b08adcc1aa5117655bfc63fffdaea433f38e1810e140579da842cf1         371  requirements.txt

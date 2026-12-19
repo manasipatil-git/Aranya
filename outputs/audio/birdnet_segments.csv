@@ -1,380 +1,380 @@
 input,start_time,end_time,species_name,confidence,scientific_name,common_name,filename
-C:\Users\Mahesh\Downloads\Aranya\data\audio\sample_audio\bkskit1\XC762276.ogg,0.0,3.0,Pyrrhula pyrrhula_Eurasian Bullfinch,0.0806604,Pyrrhula pyrrhula,Eurasian Bullfinch,bkskit1/XC762276.ogg
-C:\Users\Mahesh\Downloads\Aranya\data\audio\sample_audio\bkskit1\XC762276.ogg,0.0,3.0,Rallus aquaticus_Water Rail,0.060404263,Rallus aquaticus,Water Rail,bkskit1/XC762276.ogg
-C:\Users\Mahesh\Downloads\Aranya\data\audio\sample_audio\bkskit1\XC762276.ogg,6.0,8.472,Rallus aquaticus_Water Rail,0.70995015,Rallus aquaticus,Water Rail,bkskit1/XC762276.ogg
-C:\Users\Mahesh\Downloads\Aranya\data\audio\sample_audio\bkskit1\XC762276.ogg,6.0,8.472,Rallus indicus_Brown-cheeked Rail,0.14941569,Rallus indicus,Brown-cheeked Rail,bkskit1/XC762276.ogg
-C:\Users\Mahesh\Downloads\Aranya\data\audio\sample_audio\cohcuc1\XC382501.ogg,0.0,3.0,Hierococcyx varius_Common Hawk-Cuckoo,0.9984805,Hierococcyx varius,Common Hawk-Cuckoo,cohcuc1/XC382501.ogg
-C:\Users\Mahesh\Downloads\Aranya\data\audio\sample_audio\cohcuc1\XC382501.ogg,0.0,3.0,Hierococcyx sparverioides_Large Hawk-Cuckoo,0.104496926,Hierococcyx sparverioides,Large Hawk-Cuckoo,cohcuc1/XC382501.ogg
-C:\Users\Mahesh\Downloads\Aranya\data\audio\sample_audio\cohcuc1\XC382501.ogg,3.0,6.0,Hierococcyx varius_Common Hawk-Cuckoo,0.98062974,Hierococcyx varius,Common Hawk-Cuckoo,cohcuc1/XC382501.ogg
-C:\Users\Mahesh\Downloads\Aranya\data\audio\sample_audio\cohcuc1\XC382501.ogg,3.0,6.0,Hierococcyx bocki_Dark Hawk-Cuckoo,0.11692075,Hierococcyx bocki,Dark Hawk-Cuckoo,cohcuc1/XC382501.ogg
-C:\Users\Mahesh\Downloads\Aranya\data\audio\sample_audio\cohcuc1\XC382501.ogg,3.0,6.0,Cacomantis sonneratii_Banded Bay Cuckoo,0.1088985,Cacomantis sonneratii,Banded Bay Cuckoo,cohcuc1/XC382501.ogg
-C:\Users\Mahesh\Downloads\Aranya\data\audio\sample_audio\cohcuc1\XC382501.ogg,3.0,6.0,Hierococcyx sparverioides_Large Hawk-Cuckoo,0.05577075,Hierococcyx sparverioides,Large Hawk-Cuckoo,cohcuc1/XC382501.ogg
-C:\Users\Mahesh\Downloads\Aranya\data\audio\sample_audio\cohcuc1\XC382501.ogg,6.0,9.0,Hierococcyx varius_Common Hawk-Cuckoo,0.99311054,Hierococcyx varius,Common Hawk-Cuckoo,cohcuc1/XC382501.ogg
-C:\Users\Mahesh\Downloads\Aranya\data\audio\sample_audio\cohcuc1\XC382501.ogg,9.0,12.0,Hierococcyx varius_Common Hawk-Cuckoo,0.98372597,Hierococcyx varius,Common Hawk-Cuckoo,cohcuc1/XC382501.ogg
-C:\Users\Mahesh\Downloads\Aranya\data\audio\sample_audio\cohcuc1\XC382501.ogg,12.0,15.0,Hierococcyx varius_Common Hawk-Cuckoo,0.9965348,Hierococcyx varius,Common Hawk-Cuckoo,cohcuc1/XC382501.ogg
-C:\Users\Mahesh\Downloads\Aranya\data\audio\sample_audio\cohcuc1\XC382501.ogg,15.0,18.0,Hierococcyx varius_Common Hawk-Cuckoo,0.99775225,Hierococcyx varius,Common Hawk-Cuckoo,cohcuc1/XC382501.ogg
-C:\Users\Mahesh\Downloads\Aranya\data\audio\sample_audio\cohcuc1\XC382501.ogg,18.0,21.0,Hierococcyx varius_Common Hawk-Cuckoo,0.699352,Hierococcyx varius,Common Hawk-Cuckoo,cohcuc1/XC382501.ogg
-C:\Users\Mahesh\Downloads\Aranya\data\audio\sample_audio\cohcuc1\XC382501.ogg,18.0,21.0,Hierococcyx bocki_Dark Hawk-Cuckoo,0.1959242,Hierococcyx bocki,Dark Hawk-Cuckoo,cohcuc1/XC382501.ogg
-C:\Users\Mahesh\Downloads\Aranya\data\audio\sample_audio\cohcuc1\XC382501.ogg,18.0,21.0,Dactylortyx thoracicus_Singing Quail,0.053380344,Dactylortyx thoracicus,Singing Quail,cohcuc1/XC382501.ogg
-C:\Users\Mahesh\Downloads\Aranya\data\audio\sample_audio\cohcuc1\XC382501.ogg,21.0,24.0,Hierococcyx varius_Common Hawk-Cuckoo,0.9834478,Hierococcyx varius,Common Hawk-Cuckoo,cohcuc1/XC382501.ogg
-C:\Users\Mahesh\Downloads\Aranya\data\audio\sample_audio\cohcuc1\XC382501.ogg,24.0,27.0,Hierococcyx varius_Common Hawk-Cuckoo,0.18940236,Hierococcyx varius,Common Hawk-Cuckoo,cohcuc1/XC382501.ogg
-C:\Users\Mahesh\Downloads\Aranya\data\audio\sample_audio\cohcuc1\XC382501.ogg,24.0,27.0,Hierococcyx sparverioides_Large Hawk-Cuckoo,0.15113704,Hierococcyx sparverioides,Large Hawk-Cuckoo,cohcuc1/XC382501.ogg
-C:\Users\Mahesh\Downloads\Aranya\data\audio\sample_audio\cohcuc1\XC382501.ogg,27.0,30.0,Hierococcyx varius_Common Hawk-Cuckoo,0.8808493,Hierococcyx varius,Common Hawk-Cuckoo,cohcuc1/XC382501.ogg
-C:\Users\Mahesh\Downloads\Aranya\data\audio\sample_audio\cohcuc1\XC382501.ogg,27.0,30.0,Garrulax leucolophus_White-crested Laughingthrush,0.16657142,Garrulax leucolophus,White-crested Laughingthrush,cohcuc1/XC382501.ogg
-C:\Users\Mahesh\Downloads\Aranya\data\audio\sample_audio\cohcuc1\XC382501.ogg,27.0,30.0,Garrulax monileger_Lesser Necklaced Laughingthrush,0.1356217,Garrulax monileger,Lesser Necklaced Laughingthrush,cohcuc1/XC382501.ogg
-C:\Users\Mahesh\Downloads\Aranya\data\audio\sample_audio\cohcuc1\XC382501.ogg,27.0,30.0,Myophonus horsfieldii_Malabar Whistling-Thrush,0.11372583,Myophonus horsfieldii,Malabar Whistling-Thrush,cohcuc1/XC382501.ogg
-C:\Users\Mahesh\Downloads\Aranya\data\audio\sample_audio\cohcuc1\XC382501.ogg,27.0,30.0,Dicrurus paradiseus_Greater Racket-tailed Drongo,0.05728657,Dicrurus paradiseus,Greater Racket-tailed Drongo,cohcuc1/XC382501.ogg
-C:\Users\Mahesh\Downloads\Aranya\data\audio\sample_audio\cohcuc1\XC382501.ogg,30.0,33.0,Hierococcyx varius_Common Hawk-Cuckoo,0.9993456,Hierococcyx varius,Common Hawk-Cuckoo,cohcuc1/XC382501.ogg
-C:\Users\Mahesh\Downloads\Aranya\data\audio\sample_audio\cohcuc1\XC382501.ogg,33.0,36.0,Hierococcyx varius_Common Hawk-Cuckoo,0.5098558,Hierococcyx varius,Common Hawk-Cuckoo,cohcuc1/XC382501.ogg
-C:\Users\Mahesh\Downloads\Aranya\data\audio\sample_audio\cohcuc1\XC382501.ogg,33.0,36.0,Copsychus luzoniensis_White-browed Shama,0.14906515,Copsychus luzoniensis,White-browed Shama,cohcuc1/XC382501.ogg
-C:\Users\Mahesh\Downloads\Aranya\data\audio\sample_audio\cohcuc1\XC382501.ogg,33.0,36.0,Turdus merula_Eurasian Blackbird,0.056607485,Turdus merula,Eurasian Blackbird,cohcuc1/XC382501.ogg
-C:\Users\Mahesh\Downloads\Aranya\data\audio\sample_audio\cohcuc1\XC382501.ogg,36.0,39.0,Hierococcyx varius_Common Hawk-Cuckoo,0.9919377,Hierococcyx varius,Common Hawk-Cuckoo,cohcuc1/XC382501.ogg
-C:\Users\Mahesh\Downloads\Aranya\data\audio\sample_audio\cohcuc1\XC382501.ogg,39.0,42.0,Hierococcyx varius_Common Hawk-Cuckoo,0.9816613,Hierococcyx varius,Common Hawk-Cuckoo,cohcuc1/XC382501.ogg
-C:\Users\Mahesh\Downloads\Aranya\data\audio\sample_audio\cohcuc1\XC382501.ogg,42.0,45.0,Hierococcyx varius_Common Hawk-Cuckoo,0.9995161,Hierococcyx varius,Common Hawk-Cuckoo,cohcuc1/XC382501.ogg
-C:\Users\Mahesh\Downloads\Aranya\data\audio\sample_audio\cohcuc1\XC382501.ogg,45.0,48.0,Hierococcyx varius_Common Hawk-Cuckoo,0.4710773,Hierococcyx varius,Common Hawk-Cuckoo,cohcuc1/XC382501.ogg
-C:\Users\Mahesh\Downloads\Aranya\data\audio\sample_audio\cohcuc1\XC382501.ogg,45.0,48.0,Hierococcyx sparverioides_Large Hawk-Cuckoo,0.05917095,Hierococcyx sparverioides,Large Hawk-Cuckoo,cohcuc1/XC382501.ogg
-C:\Users\Mahesh\Downloads\Aranya\data\audio\sample_audio\cohcuc1\XC382501.ogg,48.0,51.0,Hierococcyx varius_Common Hawk-Cuckoo,0.8850331,Hierococcyx varius,Common Hawk-Cuckoo,cohcuc1/XC382501.ogg
-C:\Users\Mahesh\Downloads\Aranya\data\audio\sample_audio\cohcuc1\XC382501.ogg,51.0,54.0,Hierococcyx varius_Common Hawk-Cuckoo,0.96122843,Hierococcyx varius,Common Hawk-Cuckoo,cohcuc1/XC382501.ogg
-C:\Users\Mahesh\Downloads\Aranya\data\audio\sample_audio\cohcuc1\XC382501.ogg,51.0,54.0,Hierococcyx sparverioides_Large Hawk-Cuckoo,0.08271281,Hierococcyx sparverioides,Large Hawk-Cuckoo,cohcuc1/XC382501.ogg
-C:\Users\Mahesh\Downloads\Aranya\data\audio\sample_audio\cohcuc1\XC382501.ogg,51.0,54.0,Geokichla citrina_Orange-headed Thrush,0.06890106,Geokichla citrina,Orange-headed Thrush,cohcuc1/XC382501.ogg
-C:\Users\Mahesh\Downloads\Aranya\data\audio\sample_audio\cohcuc1\XC382501.ogg,54.0,57.0,Hierococcyx varius_Common Hawk-Cuckoo,0.9777479,Hierococcyx varius,Common Hawk-Cuckoo,cohcuc1/XC382501.ogg
-C:\Users\Mahesh\Downloads\Aranya\data\audio\sample_audio\cohcuc1\XC382501.ogg,54.0,57.0,Hierococcyx sparverioides_Large Hawk-Cuckoo,0.051139485,Hierococcyx sparverioides,Large Hawk-Cuckoo,cohcuc1/XC382501.ogg
-C:\Users\Mahesh\Downloads\Aranya\data\audio\sample_audio\cohcuc1\XC382501.ogg,57.0,60.0,Hierococcyx varius_Common Hawk-Cuckoo,0.90827745,Hierococcyx varius,Common Hawk-Cuckoo,cohcuc1/XC382501.ogg
-C:\Users\Mahesh\Downloads\Aranya\data\audio\sample_audio\cohcuc1\XC382501.ogg,57.0,60.0,Garrulax leucolophus_White-crested Laughingthrush,0.0870322,Garrulax leucolophus,White-crested Laughingthrush,cohcuc1/XC382501.ogg
-C:\Users\Mahesh\Downloads\Aranya\data\audio\sample_audio\cohcuc1\XC382501.ogg,57.0,60.0,Hierococcyx sparverioides_Large Hawk-Cuckoo,0.06214674,Hierococcyx sparverioides,Large Hawk-Cuckoo,cohcuc1/XC382501.ogg
-C:\Users\Mahesh\Downloads\Aranya\data\audio\sample_audio\cohcuc1\XC382501.ogg,60.0,63.0,Hierococcyx varius_Common Hawk-Cuckoo,0.96708137,Hierococcyx varius,Common Hawk-Cuckoo,cohcuc1/XC382501.ogg
-C:\Users\Mahesh\Downloads\Aranya\data\audio\sample_audio\cohcuc1\XC382501.ogg,60.0,63.0,Geokichla citrina_Orange-headed Thrush,0.053914398,Geokichla citrina,Orange-headed Thrush,cohcuc1/XC382501.ogg
-C:\Users\Mahesh\Downloads\Aranya\data\audio\sample_audio\cohcuc1\XC382501.ogg,63.0,66.0,Hierococcyx varius_Common Hawk-Cuckoo,0.99881506,Hierococcyx varius,Common Hawk-Cuckoo,cohcuc1/XC382501.ogg
-C:\Users\Mahesh\Downloads\Aranya\data\audio\sample_audio\cohcuc1\XC382501.ogg,66.0,69.0,Hierococcyx varius_Common Hawk-Cuckoo,0.79743916,Hierococcyx varius,Common Hawk-Cuckoo,cohcuc1/XC382501.ogg
-C:\Users\Mahesh\Downloads\Aranya\data\audio\sample_audio\cohcuc1\XC382501.ogg,66.0,69.0,Hierococcyx sparverioides_Large Hawk-Cuckoo,0.3465172,Hierococcyx sparverioides,Large Hawk-Cuckoo,cohcuc1/XC382501.ogg
-C:\Users\Mahesh\Downloads\Aranya\data\audio\sample_audio\cohcuc1\XC382501.ogg,69.0,72.0,Cacomantis sonneratii_Banded Bay Cuckoo,0.09871812,Cacomantis sonneratii,Banded Bay Cuckoo,cohcuc1/XC382501.ogg
-C:\Users\Mahesh\Downloads\Aranya\data\audio\sample_audio\cohcuc1\XC382501.ogg,72.0,73.168,Cyphorhinus arada_Musician Wren,0.077545844,Cyphorhinus arada,Musician Wren,cohcuc1/XC382501.ogg
-C:\Users\Mahesh\Downloads\Aranya\data\audio\sample_audio\crseag1\XC762275.ogg,0.0,3.0,Spilornis cheela_Crested Serpent-Eagle,0.79008037,Spilornis cheela,Crested Serpent-Eagle,crseag1/XC762275.ogg
-C:\Users\Mahesh\Downloads\Aranya\data\audio\sample_audio\crseag1\XC762275.ogg,0.0,3.0,Spizaetus tyrannus_Black Hawk-Eagle,0.12294646,Spizaetus tyrannus,Black Hawk-Eagle,crseag1/XC762275.ogg
-C:\Users\Mahesh\Downloads\Aranya\data\audio\sample_audio\crseag1\XC762275.ogg,3.0,6.0,Spilornis cheela_Crested Serpent-Eagle,0.99067885,Spilornis cheela,Crested Serpent-Eagle,crseag1/XC762275.ogg
-C:\Users\Mahesh\Downloads\Aranya\data\audio\sample_audio\crseag1\XC762275.ogg,6.0,9.0,Allonemobius walkeri_Walker's Ground Cricket,0.91409045,Allonemobius walkeri,Walker's Ground Cricket,crseag1/XC762275.ogg
-C:\Users\Mahesh\Downloads\Aranya\data\audio\sample_audio\crseag1\XC762275.ogg,9.0,12.0,Spilornis cheela_Crested Serpent-Eagle,0.98134667,Spilornis cheela,Crested Serpent-Eagle,crseag1/XC762275.ogg
-C:\Users\Mahesh\Downloads\Aranya\data\audio\sample_audio\crseag1\XC762275.ogg,9.0,12.0,Allonemobius walkeri_Walker's Ground Cricket,0.46758687,Allonemobius walkeri,Walker's Ground Cricket,crseag1/XC762275.ogg
-C:\Users\Mahesh\Downloads\Aranya\data\audio\sample_audio\crseag1\XC762275.ogg,9.0,12.0,Spizaetus tyrannus_Black Hawk-Eagle,0.19531988,Spizaetus tyrannus,Black Hawk-Eagle,crseag1/XC762275.ogg
-C:\Users\Mahesh\Downloads\Aranya\data\audio\sample_audio\crseag1\XC762275.ogg,9.0,12.0,Spizaetus ornatus_Ornate Hawk-Eagle,0.07674003,Spizaetus ornatus,Ornate Hawk-Eagle,crseag1/XC762275.ogg
-C:\Users\Mahesh\Downloads\Aranya\data\audio\sample_audio\crseag1\XC762275.ogg,9.0,12.0,Geranoaetus melanoleucus_Black-chested Buzzard-Eagle,0.07569728,Geranoaetus melanoleucus,Black-chested Buzzard-Eagle,crseag1/XC762275.ogg
-C:\Users\Mahesh\Downloads\Aranya\data\audio\sample_audio\crseag1\XC762275.ogg,12.0,15.0,Spilornis cheela_Crested Serpent-Eagle,0.9424303,Spilornis cheela,Crested Serpent-Eagle,crseag1/XC762275.ogg
-C:\Users\Mahesh\Downloads\Aranya\data\audio\sample_audio\crseag1\XC762275.ogg,12.0,15.0,Allonemobius walkeri_Walker's Ground Cricket,0.3889666,Allonemobius walkeri,Walker's Ground Cricket,crseag1/XC762275.ogg
-C:\Users\Mahesh\Downloads\Aranya\data\audio\sample_audio\crseag1\XC762275.ogg,12.0,15.0,Spizaetus ornatus_Ornate Hawk-Eagle,0.056686684,Spizaetus ornatus,Ornate Hawk-Eagle,crseag1/XC762275.ogg
-C:\Users\Mahesh\Downloads\Aranya\data\audio\sample_audio\crseag1\XC762275.ogg,15.0,18.0,Spilornis cheela_Crested Serpent-Eagle,0.58544767,Spilornis cheela,Crested Serpent-Eagle,crseag1/XC762275.ogg
-C:\Users\Mahesh\Downloads\Aranya\data\audio\sample_audio\crseag1\XC762275.ogg,15.0,18.0,Spizaetus tyrannus_Black Hawk-Eagle,0.5494825,Spizaetus tyrannus,Black Hawk-Eagle,crseag1/XC762275.ogg
-C:\Users\Mahesh\Downloads\Aranya\data\audio\sample_audio\crseag1\XC762275.ogg,15.0,18.0,Nisaetus cirrhatus_Changeable Hawk-Eagle,0.38227928,Nisaetus cirrhatus,Changeable Hawk-Eagle,crseag1/XC762275.ogg
-C:\Users\Mahesh\Downloads\Aranya\data\audio\sample_audio\crseag1\XC762275.ogg,18.0,21.0,Spilornis cheela_Crested Serpent-Eagle,0.8532002,Spilornis cheela,Crested Serpent-Eagle,crseag1/XC762275.ogg
-C:\Users\Mahesh\Downloads\Aranya\data\audio\sample_audio\crseag1\XC762275.ogg,18.0,21.0,Spizaetus ornatus_Ornate Hawk-Eagle,0.057220593,Spizaetus ornatus,Ornate Hawk-Eagle,crseag1/XC762275.ogg
-C:\Users\Mahesh\Downloads\Aranya\data\audio\sample_audio\crseag1\XC762275.ogg,18.0,21.0,Burhinus capensis_Spotted Thick-knee,0.050668437,Burhinus capensis,Spotted Thick-knee,crseag1/XC762275.ogg
-C:\Users\Mahesh\Downloads\Aranya\data\audio\sample_audio\crseag1\XC762275.ogg,21.0,24.0,Allonemobius walkeri_Walker's Ground Cricket,0.40116125,Allonemobius walkeri,Walker's Ground Cricket,crseag1/XC762275.ogg
-C:\Users\Mahesh\Downloads\Aranya\data\audio\sample_audio\crseag1\XC762275.ogg,21.0,24.0,Spilornis cheela_Crested Serpent-Eagle,0.06479208,Spilornis cheela,Crested Serpent-Eagle,crseag1/XC762275.ogg
-C:\Users\Mahesh\Downloads\Aranya\data\audio\sample_audio\crseag1\XC762275.ogg,21.0,24.0,Myiarchus swainsoni_Swainson's Flycatcher,0.054834023,Myiarchus swainsoni,Swainson's Flycatcher,crseag1/XC762275.ogg
-C:\Users\Mahesh\Downloads\Aranya\data\audio\sample_audio\crseag1\XC762275.ogg,24.0,27.0,Spilornis cheela_Crested Serpent-Eagle,0.87293196,Spilornis cheela,Crested Serpent-Eagle,crseag1/XC762275.ogg
-C:\Users\Mahesh\Downloads\Aranya\data\audio\sample_audio\crseag1\XC762275.ogg,24.0,27.0,Spizaetus ornatus_Ornate Hawk-Eagle,0.06093596,Spizaetus ornatus,Ornate Hawk-Eagle,crseag1/XC762275.ogg
-C:\Users\Mahesh\Downloads\Aranya\data\audio\sample_audio\crseag1\XC762275.ogg,27.0,30.0,Spilornis cheela_Crested Serpent-Eagle,0.91929525,Spilornis cheela,Crested Serpent-Eagle,crseag1/XC762275.ogg
-C:\Users\Mahesh\Downloads\Aranya\data\audio\sample_audio\crseag1\XC762275.ogg,27.0,30.0,Allonemobius walkeri_Walker's Ground Cricket,0.3481001,Allonemobius walkeri,Walker's Ground Cricket,crseag1/XC762275.ogg
-C:\Users\Mahesh\Downloads\Aranya\data\audio\sample_audio\crseag1\XC762275.ogg,30.0,33.0,Allonemobius walkeri_Walker's Ground Cricket,0.87646407,Allonemobius walkeri,Walker's Ground Cricket,crseag1/XC762275.ogg
-C:\Users\Mahesh\Downloads\Aranya\data\audio\sample_audio\crseag1\XC762275.ogg,33.0,35.352,Spilornis cheela_Crested Serpent-Eagle,0.98567975,Spilornis cheela,Crested Serpent-Eagle,crseag1/XC762275.ogg
-C:\Users\Mahesh\Downloads\Aranya\data\audio\sample_audio\crseag1\XC762275.ogg,33.0,35.352,Spizaetus tyrannus_Black Hawk-Eagle,0.20773907,Spizaetus tyrannus,Black Hawk-Eagle,crseag1/XC762275.ogg
-C:\Users\Mahesh\Downloads\Aranya\data\audio\sample_audio\emedov2\XC743683.ogg,0.0,3.0,Bubo bubo_Eurasian Eagle-Owl,0.13601598,Bubo bubo,Eurasian Eagle-Owl,emedov2/XC743683.ogg
-C:\Users\Mahesh\Downloads\Aranya\data\audio\sample_audio\emedov2\XC743683.ogg,0.0,3.0,Strix uralensis_Ural Owl,0.07977334,Strix uralensis,Ural Owl,emedov2/XC743683.ogg
-C:\Users\Mahesh\Downloads\Aranya\data\audio\sample_audio\emedov2\XC743683.ogg,0.0,3.0,Aegolius acadicus_Northern Saw-whet Owl,0.057509143,Aegolius acadicus,Northern Saw-whet Owl,emedov2/XC743683.ogg
-C:\Users\Mahesh\Downloads\Aranya\data\audio\sample_audio\emedov2\XC743683.ogg,3.0,6.0,Chalcophaps indica_Asian Emerald Dove,0.63022923,Chalcophaps indica,Asian Emerald Dove,emedov2/XC743683.ogg
-C:\Users\Mahesh\Downloads\Aranya\data\audio\sample_audio\emedov2\XC743683.ogg,3.0,6.0,Patagioenas speciosa_Scaled Pigeon,0.0660906,Patagioenas speciosa,Scaled Pigeon,emedov2/XC743683.ogg
-C:\Users\Mahesh\Downloads\Aranya\data\audio\sample_audio\emedov2\XC743683.ogg,6.0,9.0,Chalcophaps indica_Asian Emerald Dove,0.79850626,Chalcophaps indica,Asian Emerald Dove,emedov2/XC743683.ogg
-C:\Users\Mahesh\Downloads\Aranya\data\audio\sample_audio\emedov2\XC743683.ogg,6.0,9.0,Asio otus_Long-eared Owl,0.12150125,Asio otus,Long-eared Owl,emedov2/XC743683.ogg
-C:\Users\Mahesh\Downloads\Aranya\data\audio\sample_audio\emedov2\XC743683.ogg,6.0,9.0,Geotrygon montana_Ruddy Quail-Dove,0.08899596,Geotrygon montana,Ruddy Quail-Dove,emedov2/XC743683.ogg
-C:\Users\Mahesh\Downloads\Aranya\data\audio\sample_audio\emedov2\XC743683.ogg,6.0,9.0,Patagioenas speciosa_Scaled Pigeon,0.08394145,Patagioenas speciosa,Scaled Pigeon,emedov2/XC743683.ogg
-C:\Users\Mahesh\Downloads\Aranya\data\audio\sample_audio\emedov2\XC743683.ogg,6.0,9.0,Leptotila verreauxi_White-tipped Dove,0.07740896,Leptotila verreauxi,White-tipped Dove,emedov2/XC743683.ogg
-C:\Users\Mahesh\Downloads\Aranya\data\audio\sample_audio\emedov2\XC743683.ogg,9.0,12.0,Chalcophaps indica_Asian Emerald Dove,0.9210881,Chalcophaps indica,Asian Emerald Dove,emedov2/XC743683.ogg
-C:\Users\Mahesh\Downloads\Aranya\data\audio\sample_audio\emedov2\XC743683.ogg,9.0,12.0,Patagioenas speciosa_Scaled Pigeon,0.11244785,Patagioenas speciosa,Scaled Pigeon,emedov2/XC743683.ogg
-C:\Users\Mahesh\Downloads\Aranya\data\audio\sample_audio\emedov2\XC743683.ogg,9.0,12.0,Geotrygon montana_Ruddy Quail-Dove,0.07860119,Geotrygon montana,Ruddy Quail-Dove,emedov2/XC743683.ogg
-C:\Users\Mahesh\Downloads\Aranya\data\audio\sample_audio\emedov2\XC743683.ogg,9.0,12.0,Leptotila verreauxi_White-tipped Dove,0.060106255,Leptotila verreauxi,White-tipped Dove,emedov2/XC743683.ogg
-C:\Users\Mahesh\Downloads\Aranya\data\audio\sample_audio\emedov2\XC743683.ogg,12.0,15.0,Chalcophaps indica_Asian Emerald Dove,0.21819842,Chalcophaps indica,Asian Emerald Dove,emedov2/XC743683.ogg
-C:\Users\Mahesh\Downloads\Aranya\data\audio\sample_audio\emedov2\XC743683.ogg,12.0,15.0,Geotrygon montana_Ruddy Quail-Dove,0.17694163,Geotrygon montana,Ruddy Quail-Dove,emedov2/XC743683.ogg
-C:\Users\Mahesh\Downloads\Aranya\data\audio\sample_audio\emedov2\XC743683.ogg,12.0,15.0,Strix leptogrammica_Brown Wood-Owl,0.1707579,Strix leptogrammica,Brown Wood-Owl,emedov2/XC743683.ogg
-C:\Users\Mahesh\Downloads\Aranya\data\audio\sample_audio\emedov2\XC743683.ogg,12.0,15.0,Bubo africanus_Spotted Eagle-Owl,0.10373058,Bubo africanus,Spotted Eagle-Owl,emedov2/XC743683.ogg
-C:\Users\Mahesh\Downloads\Aranya\data\audio\sample_audio\emedov2\XC743683.ogg,12.0,15.0,Bubo bubo_Eurasian Eagle-Owl,0.072854824,Bubo bubo,Eurasian Eagle-Owl,emedov2/XC743683.ogg
-C:\Users\Mahesh\Downloads\Aranya\data\audio\sample_audio\emedov2\XC743683.ogg,15.0,18.0,Chalcophaps indica_Asian Emerald Dove,0.53519535,Chalcophaps indica,Asian Emerald Dove,emedov2/XC743683.ogg
-C:\Users\Mahesh\Downloads\Aranya\data\audio\sample_audio\emedov2\XC743683.ogg,15.0,18.0,Bubo bubo_Eurasian Eagle-Owl,0.15318318,Bubo bubo,Eurasian Eagle-Owl,emedov2/XC743683.ogg
-C:\Users\Mahesh\Downloads\Aranya\data\audio\sample_audio\emedov2\XC743683.ogg,15.0,18.0,Asio otus_Long-eared Owl,0.120977975,Asio otus,Long-eared Owl,emedov2/XC743683.ogg
-C:\Users\Mahesh\Downloads\Aranya\data\audio\sample_audio\emedov2\XC743683.ogg,15.0,18.0,Leptotila verreauxi_White-tipped Dove,0.10882454,Leptotila verreauxi,White-tipped Dove,emedov2/XC743683.ogg
-C:\Users\Mahesh\Downloads\Aranya\data\audio\sample_audio\emedov2\XC743683.ogg,15.0,18.0,Geotrygon montana_Ruddy Quail-Dove,0.09795389,Geotrygon montana,Ruddy Quail-Dove,emedov2/XC743683.ogg
-C:\Users\Mahesh\Downloads\Aranya\data\audio\sample_audio\emedov2\XC743683.ogg,18.0,21.0,Chalcophaps indica_Asian Emerald Dove,0.6927725,Chalcophaps indica,Asian Emerald Dove,emedov2/XC743683.ogg
-C:\Users\Mahesh\Downloads\Aranya\data\audio\sample_audio\emedov2\XC743683.ogg,18.0,21.0,Asio otus_Long-eared Owl,0.1652768,Asio otus,Long-eared Owl,emedov2/XC743683.ogg
-C:\Users\Mahesh\Downloads\Aranya\data\audio\sample_audio\emedov2\XC743683.ogg,18.0,21.0,Leptotila verreauxi_White-tipped Dove,0.073479936,Leptotila verreauxi,White-tipped Dove,emedov2/XC743683.ogg
-C:\Users\Mahesh\Downloads\Aranya\data\audio\sample_audio\emedov2\XC743683.ogg,18.0,21.0,Bubo bubo_Eurasian Eagle-Owl,0.06281689,Bubo bubo,Eurasian Eagle-Owl,emedov2/XC743683.ogg
-C:\Users\Mahesh\Downloads\Aranya\data\audio\sample_audio\emedov2\XC743683.ogg,21.0,24.0,Chalcophaps indica_Asian Emerald Dove,0.8589314,Chalcophaps indica,Asian Emerald Dove,emedov2/XC743683.ogg
-C:\Users\Mahesh\Downloads\Aranya\data\audio\sample_audio\emedov2\XC743683.ogg,21.0,24.0,Patagioenas speciosa_Scaled Pigeon,0.105327345,Patagioenas speciosa,Scaled Pigeon,emedov2/XC743683.ogg
-C:\Users\Mahesh\Downloads\Aranya\data\audio\sample_audio\emedov2\XC743683.ogg,21.0,24.0,Asio otus_Long-eared Owl,0.087190695,Asio otus,Long-eared Owl,emedov2/XC743683.ogg
-C:\Users\Mahesh\Downloads\Aranya\data\audio\sample_audio\emedov2\XC743683.ogg,21.0,24.0,Patagioenas araucana_Chilean Pigeon,0.06194842,Patagioenas araucana,Chilean Pigeon,emedov2/XC743683.ogg
-C:\Users\Mahesh\Downloads\Aranya\data\audio\sample_audio\emedov2\XC743683.ogg,21.0,24.0,Leptotila verreauxi_White-tipped Dove,0.060441528,Leptotila verreauxi,White-tipped Dove,emedov2/XC743683.ogg
-C:\Users\Mahesh\Downloads\Aranya\data\audio\sample_audio\emedov2\XC743683.ogg,24.0,27.0,Chalcophaps indica_Asian Emerald Dove,0.9122326,Chalcophaps indica,Asian Emerald Dove,emedov2/XC743683.ogg
-C:\Users\Mahesh\Downloads\Aranya\data\audio\sample_audio\emedov2\XC743683.ogg,24.0,27.0,Patagioenas speciosa_Scaled Pigeon,0.08252324,Patagioenas speciosa,Scaled Pigeon,emedov2/XC743683.ogg
-C:\Users\Mahesh\Downloads\Aranya\data\audio\sample_audio\emedov2\XC743683.ogg,24.0,27.0,Asio otus_Long-eared Owl,0.07566392,Asio otus,Long-eared Owl,emedov2/XC743683.ogg
-C:\Users\Mahesh\Downloads\Aranya\data\audio\sample_audio\emedov2\XC743683.ogg,24.0,27.0,Geotrygon montana_Ruddy Quail-Dove,0.07520882,Geotrygon montana,Ruddy Quail-Dove,emedov2/XC743683.ogg
-C:\Users\Mahesh\Downloads\Aranya\data\audio\sample_audio\emedov2\XC743683.ogg,24.0,27.0,Leptotila verreauxi_White-tipped Dove,0.053774677,Leptotila verreauxi,White-tipped Dove,emedov2/XC743683.ogg
-C:\Users\Mahesh\Downloads\Aranya\data\audio\sample_audio\emedov2\XC743683.ogg,27.0,28.008,Ducula aenea_Green Imperial-Pigeon,0.053223923,Ducula aenea,Green Imperial-Pigeon,emedov2/XC743683.ogg
-C:\Users\Mahesh\Downloads\Aranya\data\audio\sample_audio\goflea1\XC537761.ogg,0.0,3.0,Chloropsis aurifrons_Golden-fronted Leafbird,0.16383436,Chloropsis aurifrons,Golden-fronted Leafbird,goflea1/XC537761.ogg
-C:\Users\Mahesh\Downloads\Aranya\data\audio\sample_audio\goflea1\XC537761.ogg,3.0,6.0,Dicrurus leucophaeus_Ashy Drongo,0.48522374,Dicrurus leucophaeus,Ashy Drongo,goflea1/XC537761.ogg
-C:\Users\Mahesh\Downloads\Aranya\data\audio\sample_audio\goflea1\XC537761.ogg,9.0,12.0,Orthotomus sutorius_Common Tailorbird,0.2884005,Orthotomus sutorius,Common Tailorbird,goflea1/XC537761.ogg
-C:\Users\Mahesh\Downloads\Aranya\data\audio\sample_audio\goflea1\XC537761.ogg,9.0,12.0,Vireo huttoni_Hutton's Vireo,0.12783013,Vireo huttoni,Hutton's Vireo,goflea1/XC537761.ogg
-C:\Users\Mahesh\Downloads\Aranya\data\audio\sample_audio\goflea1\XC537761.ogg,12.0,15.0,Copsychus saularis_Oriental Magpie-Robin,0.1943137,Copsychus saularis,Oriental Magpie-Robin,goflea1/XC537761.ogg
-C:\Users\Mahesh\Downloads\Aranya\data\audio\sample_audio\goflea1\XC537761.ogg,12.0,15.0,Phoenicurus leucocephalus_White-capped Redstart,0.10205626,Phoenicurus leucocephalus,White-capped Redstart,goflea1/XC537761.ogg
-C:\Users\Mahesh\Downloads\Aranya\data\audio\sample_audio\goflea1\XC537761.ogg,15.0,18.0,Dicrurus caerulescens_White-bellied Drongo,0.565571,Dicrurus caerulescens,White-bellied Drongo,goflea1/XC537761.ogg
-C:\Users\Mahesh\Downloads\Aranya\data\audio\sample_audio\goflea1\XC537761.ogg,15.0,18.0,Dicrurus adsimilis_Fork-tailed Drongo,0.16534543,Dicrurus adsimilis,Fork-tailed Drongo,goflea1/XC537761.ogg
-C:\Users\Mahesh\Downloads\Aranya\data\audio\sample_audio\goflea1\XC537761.ogg,15.0,18.0,Dicrurus leucophaeus_Ashy Drongo,0.12190089,Dicrurus leucophaeus,Ashy Drongo,goflea1/XC537761.ogg
-C:\Users\Mahesh\Downloads\Aranya\data\audio\sample_audio\goflea1\XC537761.ogg,15.0,18.0,Chloropsis aurifrons_Golden-fronted Leafbird,0.10720025,Chloropsis aurifrons,Golden-fronted Leafbird,goflea1/XC537761.ogg
-C:\Users\Mahesh\Downloads\Aranya\data\audio\sample_audio\goflea1\XC537761.ogg,15.0,18.0,Chloropsis jerdoni_Jerdon's Leafbird,0.09865732,Chloropsis jerdoni,Jerdon's Leafbird,goflea1/XC537761.ogg
-C:\Users\Mahesh\Downloads\Aranya\data\audio\sample_audio\goflea1\XC537761.ogg,18.0,21.0,Chloropsis aurifrons_Golden-fronted Leafbird,0.18981056,Chloropsis aurifrons,Golden-fronted Leafbird,goflea1/XC537761.ogg
-C:\Users\Mahesh\Downloads\Aranya\data\audio\sample_audio\goflea1\XC537761.ogg,18.0,21.0,Dicrurus leucophaeus_Ashy Drongo,0.1175592,Dicrurus leucophaeus,Ashy Drongo,goflea1/XC537761.ogg
-C:\Users\Mahesh\Downloads\Aranya\data\audio\sample_audio\goflea1\XC537761.ogg,18.0,21.0,Chloropsis jerdoni_Jerdon's Leafbird,0.06576542,Chloropsis jerdoni,Jerdon's Leafbird,goflea1/XC537761.ogg
-C:\Users\Mahesh\Downloads\Aranya\data\audio\sample_audio\goflea1\XC537761.ogg,24.0,27.0,Phylloscopus sindianus_Mountain Chiffchaff,0.11097825,Phylloscopus sindianus,Mountain Chiffchaff,goflea1/XC537761.ogg
-C:\Users\Mahesh\Downloads\Aranya\data\audio\sample_audio\goflea1\XC537761.ogg,24.0,27.0,Phylloscopus collybita_Common Chiffchaff,0.09638355,Phylloscopus collybita,Common Chiffchaff,goflea1/XC537761.ogg
-C:\Users\Mahesh\Downloads\Aranya\data\audio\sample_audio\goflea1\XC537761.ogg,24.0,27.0,Luscinia luscinia_Thrush Nightingale,0.075378194,Luscinia luscinia,Thrush Nightingale,goflea1/XC537761.ogg
-C:\Users\Mahesh\Downloads\Aranya\data\audio\sample_audio\goflea1\XC537761.ogg,24.0,27.0,Camptostoma imberbe_Northern Beardless-Tyrannulet,0.051674303,Camptostoma imberbe,Northern Beardless-Tyrannulet,goflea1/XC537761.ogg
-C:\Users\Mahesh\Downloads\Aranya\data\audio\sample_audio\goflea1\XC537761.ogg,27.0,30.0,Chloropsis aurifrons_Golden-fronted Leafbird,0.64534396,Chloropsis aurifrons,Golden-fronted Leafbird,goflea1/XC537761.ogg
-C:\Users\Mahesh\Downloads\Aranya\data\audio\sample_audio\goflea1\XC537761.ogg,27.0,30.0,Chloropsis jerdoni_Jerdon's Leafbird,0.12143806,Chloropsis jerdoni,Jerdon's Leafbird,goflea1/XC537761.ogg
-C:\Users\Mahesh\Downloads\Aranya\data\audio\sample_audio\goflea1\XC537761.ogg,27.0,30.0,Dicrurus leucophaeus_Ashy Drongo,0.085169844,Dicrurus leucophaeus,Ashy Drongo,goflea1/XC537761.ogg
-C:\Users\Mahesh\Downloads\Aranya\data\audio\sample_audio\goflea1\XC537761.ogg,30.0,33.0,Dicrurus leucophaeus_Ashy Drongo,0.33870035,Dicrurus leucophaeus,Ashy Drongo,goflea1/XC537761.ogg
-C:\Users\Mahesh\Downloads\Aranya\data\audio\sample_audio\goflea1\XC537761.ogg,30.0,33.0,Chloropsis aurifrons_Golden-fronted Leafbird,0.25930533,Chloropsis aurifrons,Golden-fronted Leafbird,goflea1/XC537761.ogg
-C:\Users\Mahesh\Downloads\Aranya\data\audio\sample_audio\goflea1\XC537761.ogg,33.0,36.0,Vireo vicinior_Gray Vireo,0.21575986,Vireo vicinior,Gray Vireo,goflea1/XC537761.ogg
-C:\Users\Mahesh\Downloads\Aranya\data\audio\sample_audio\goflea1\XC537761.ogg,33.0,36.0,Melaniparus rufiventris_Rufous-bellied Tit,0.17713816,Melaniparus rufiventris,Rufous-bellied Tit,goflea1/XC537761.ogg
-C:\Users\Mahesh\Downloads\Aranya\data\audio\sample_audio\goflea1\XC537761.ogg,33.0,36.0,Vireo plumbeus_Plumbeous Vireo,0.11348448,Vireo plumbeus,Plumbeous Vireo,goflea1/XC537761.ogg
-C:\Users\Mahesh\Downloads\Aranya\data\audio\sample_audio\goflea1\XC537761.ogg,33.0,36.0,Chloropsis aurifrons_Golden-fronted Leafbird,0.05920982,Chloropsis aurifrons,Golden-fronted Leafbird,goflea1/XC537761.ogg
-C:\Users\Mahesh\Downloads\Aranya\data\audio\sample_audio\goflea1\XC537761.ogg,39.0,42.0,Dicrurus leucophaeus_Ashy Drongo,0.59027135,Dicrurus leucophaeus,Ashy Drongo,goflea1/XC537761.ogg
-C:\Users\Mahesh\Downloads\Aranya\data\audio\sample_audio\goflea1\XC537761.ogg,39.0,42.0,Chloropsis aurifrons_Golden-fronted Leafbird,0.17811762,Chloropsis aurifrons,Golden-fronted Leafbird,goflea1/XC537761.ogg
-C:\Users\Mahesh\Downloads\Aranya\data\audio\sample_audio\goflea1\XC537761.ogg,39.0,42.0,Dicrurus macrocercus_Black Drongo,0.07746139,Dicrurus macrocercus,Black Drongo,goflea1/XC537761.ogg
-C:\Users\Mahesh\Downloads\Aranya\data\audio\sample_audio\goflea1\XC537761.ogg,39.0,42.0,Chloropsis jerdoni_Jerdon's Leafbird,0.0663751,Chloropsis jerdoni,Jerdon's Leafbird,goflea1/XC537761.ogg
-C:\Users\Mahesh\Downloads\Aranya\data\audio\sample_audio\goflea1\XC537761.ogg,39.0,42.0,Dicrurus caerulescens_White-bellied Drongo,0.065872,Dicrurus caerulescens,White-bellied Drongo,goflea1/XC537761.ogg
-C:\Users\Mahesh\Downloads\Aranya\data\audio\sample_audio\goflea1\XC537761.ogg,42.0,43.68,Toxostoma lecontei_LeConte's Thrasher,0.52790314,Toxostoma lecontei,LeConte's Thrasher,goflea1/XC537761.ogg
-C:\Users\Mahesh\Downloads\Aranya\data\audio\sample_audio\goflea1\XC537761.ogg,42.0,43.68,Paroaria coronata_Red-crested Cardinal,0.09196409,Paroaria coronata,Red-crested Cardinal,goflea1/XC537761.ogg
-C:\Users\Mahesh\Downloads\Aranya\data\audio\sample_audio\grefla1\XC665712.ogg,0.0,3.0,Chrysocolaptes guttacristatus_Greater Flameback,0.9995147,Chrysocolaptes guttacristatus,Greater Flameback,grefla1/XC665712.ogg
-C:\Users\Mahesh\Downloads\Aranya\data\audio\sample_audio\grefla1\XC665712.ogg,3.0,6.0,Chrysocolaptes guttacristatus_Greater Flameback,0.52380943,Chrysocolaptes guttacristatus,Greater Flameback,grefla1/XC665712.ogg
-C:\Users\Mahesh\Downloads\Aranya\data\audio\sample_audio\grefla1\XC665712.ogg,3.0,6.0,Gracula indica_Southern Hill Myna,0.12787569,Gracula indica,Southern Hill Myna,grefla1/XC665712.ogg
-C:\Users\Mahesh\Downloads\Aranya\data\audio\sample_audio\grefla1\XC665712.ogg,3.0,6.0,Psilopogon viridis_White-cheeked Barbet,0.08825223,Psilopogon viridis,White-cheeked Barbet,grefla1/XC665712.ogg
-C:\Users\Mahesh\Downloads\Aranya\data\audio\sample_audio\grefla1\XC665712.ogg,3.0,6.0,Dendrocitta leucogastra_White-bellied Treepie,0.055390205,Dendrocitta leucogastra,White-bellied Treepie,grefla1/XC665712.ogg
-C:\Users\Mahesh\Downloads\Aranya\data\audio\sample_audio\grefla1\XC665712.ogg,6.0,9.0,Psilopogon viridis_White-cheeked Barbet,0.29328638,Psilopogon viridis,White-cheeked Barbet,grefla1/XC665712.ogg
-C:\Users\Mahesh\Downloads\Aranya\data\audio\sample_audio\grefla1\XC665712.ogg,9.0,12.0,Ducula badia_Mountain Imperial-Pigeon,0.083019555,Ducula badia,Mountain Imperial-Pigeon,grefla1/XC665712.ogg
-C:\Users\Mahesh\Downloads\Aranya\data\audio\sample_audio\grefla1\XC665712.ogg,9.0,12.0,Ducula aenea_Green Imperial-Pigeon,0.058820207,Ducula aenea,Green Imperial-Pigeon,grefla1/XC665712.ogg
-C:\Users\Mahesh\Downloads\Aranya\data\audio\sample_audio\grefla1\XC665712.ogg,12.0,15.0,Euptilotis neoxenus_Eared Quetzal,0.1052984,Euptilotis neoxenus,Eared Quetzal,grefla1/XC665712.ogg
-C:\Users\Mahesh\Downloads\Aranya\data\audio\sample_audio\grefla1\XC665712.ogg,12.0,15.0,Glaucidium castanotum_Chestnut-backed Owlet,0.05205437,Glaucidium castanotum,Chestnut-backed Owlet,grefla1/XC665712.ogg
-C:\Users\Mahesh\Downloads\Aranya\data\audio\sample_audio\grefla1\XC665712.ogg,15.0,18.0,Chrysocolaptes guttacristatus_Greater Flameback,0.99977046,Chrysocolaptes guttacristatus,Greater Flameback,grefla1/XC665712.ogg
-C:\Users\Mahesh\Downloads\Aranya\data\audio\sample_audio\grefla1\XC665712.ogg,18.0,20.64,Chrysocolaptes guttacristatus_Greater Flameback,0.9951965,Chrysocolaptes guttacristatus,Greater Flameback,grefla1/XC665712.ogg
-C:\Users\Mahesh\Downloads\Aranya\data\audio\sample_audio\grejun2\XC603117.ogg,0.0,3.0,Gallus sonneratii_Gray Junglefowl,0.9955041,Gallus sonneratii,Gray Junglefowl,grejun2/XC603117.ogg
-C:\Users\Mahesh\Downloads\Aranya\data\audio\sample_audio\grejun2\XC603117.ogg,3.0,5.7208123,Otus pamelae_Arabian Scops-Owl,0.08950378,Otus pamelae,Arabian Scops-Owl,grejun2/XC603117.ogg
-C:\Users\Mahesh\Downloads\Aranya\data\audio\sample_audio\gryfra\XC406118.ogg,0.0,3.0,Ortygornis pondicerianus_Gray Francolin,0.98072046,Ortygornis pondicerianus,Gray Francolin,gryfra/XC406118.ogg
-C:\Users\Mahesh\Downloads\Aranya\data\audio\sample_audio\gryfra\XC406118.ogg,3.0,5.642,Ortygornis pondicerianus_Gray Francolin,0.96293265,Ortygornis pondicerianus,Gray Francolin,gryfra/XC406118.ogg
-C:\Users\Mahesh\Downloads\Aranya\data\audio\sample_audio\gryfra\XC406118.ogg,3.0,5.642,Pavo cristatus_Indian Peafowl,0.7296741,Pavo cristatus,Indian Peafowl,gryfra/XC406118.ogg
-C:\Users\Mahesh\Downloads\Aranya\data\audio\sample_audio\gyhcaf1\XC177113.ogg,0.0,3.0,Culicicapa ceylonensis_Gray-headed Canary-Flycatcher,0.9941215,Culicicapa ceylonensis,Gray-headed Canary-Flycatcher,gyhcaf1/XC177113.ogg
-C:\Users\Mahesh\Downloads\Aranya\data\audio\sample_audio\gyhcaf1\XC177113.ogg,3.0,6.0,Culicicapa ceylonensis_Gray-headed Canary-Flycatcher,0.98752135,Culicicapa ceylonensis,Gray-headed Canary-Flycatcher,gyhcaf1/XC177113.ogg
-C:\Users\Mahesh\Downloads\Aranya\data\audio\sample_audio\gyhcaf1\XC177113.ogg,6.0,6.936,Culicicapa ceylonensis_Gray-headed Canary-Flycatcher,0.32783273,Culicicapa ceylonensis,Gray-headed Canary-Flycatcher,gyhcaf1/XC177113.ogg
-C:\Users\Mahesh\Downloads\Aranya\data\audio\sample_audio\insbab1\XC188851.ogg,0.0,3.0,Pomatorhinus horsfieldii_Indian Scimitar-Babbler,0.97186625,Pomatorhinus horsfieldii,Indian Scimitar-Babbler,insbab1/XC188851.ogg
-C:\Users\Mahesh\Downloads\Aranya\data\audio\sample_audio\insbab1\XC188851.ogg,3.0,6.0,Pomatorhinus horsfieldii_Indian Scimitar-Babbler,0.96561617,Pomatorhinus horsfieldii,Indian Scimitar-Babbler,insbab1/XC188851.ogg
-C:\Users\Mahesh\Downloads\Aranya\data\audio\sample_audio\insbab1\XC188851.ogg,6.0,9.0,Pomatorhinus horsfieldii_Indian Scimitar-Babbler,0.99024254,Pomatorhinus horsfieldii,Indian Scimitar-Babbler,insbab1/XC188851.ogg
-C:\Users\Mahesh\Downloads\Aranya\data\audio\sample_audio\insbab1\XC188851.ogg,9.0,12.0,Pomatorhinus horsfieldii_Indian Scimitar-Babbler,0.9727597,Pomatorhinus horsfieldii,Indian Scimitar-Babbler,insbab1/XC188851.ogg
-C:\Users\Mahesh\Downloads\Aranya\data\audio\sample_audio\insbab1\XC188851.ogg,12.0,12.329782,Psilopogon pulcherrimus_Golden-naped Barbet,0.062296066,Psilopogon pulcherrimus,Golden-naped Barbet,insbab1/XC188851.ogg
-C:\Users\Mahesh\Downloads\Aranya\data\audio\sample_audio\insbab1\XC188851.ogg,12.0,12.329782,Gallus sonneratii_Gray Junglefowl,0.057468,Gallus sonneratii,Gray Junglefowl,insbab1/XC188851.ogg
-C:\Users\Mahesh\Downloads\Aranya\data\audio\sample_audio\insowl1\XC546881.ogg,0.0,3.0,Glaucidium radiatum_Jungle Owlet,0.13701425,Glaucidium radiatum,Jungle Owlet,insowl1/XC546881.ogg
-C:\Users\Mahesh\Downloads\Aranya\data\audio\sample_audio\insowl1\XC546881.ogg,0.0,3.0,Otus bakkamoena_Indian Scops-Owl,0.07581476,Otus bakkamoena,Indian Scops-Owl,insowl1/XC546881.ogg
-C:\Users\Mahesh\Downloads\Aranya\data\audio\sample_audio\insowl1\XC546881.ogg,3.0,6.0,Caprimulgus atripennis_Jerdon's Nightjar,0.22774312,Caprimulgus atripennis,Jerdon's Nightjar,insowl1/XC546881.ogg
-C:\Users\Mahesh\Downloads\Aranya\data\audio\sample_audio\insowl1\XC546881.ogg,3.0,6.0,Glaucidium radiatum_Jungle Owlet,0.09509716,Glaucidium radiatum,Jungle Owlet,insowl1/XC546881.ogg
-C:\Users\Mahesh\Downloads\Aranya\data\audio\sample_audio\insowl1\XC546881.ogg,3.0,6.0,Otus bakkamoena_Indian Scops-Owl,0.0512004,Otus bakkamoena,Indian Scops-Owl,insowl1/XC546881.ogg
-C:\Users\Mahesh\Downloads\Aranya\data\audio\sample_audio\insowl1\XC546881.ogg,6.0,9.0,Otus bakkamoena_Indian Scops-Owl,0.8492228,Otus bakkamoena,Indian Scops-Owl,insowl1/XC546881.ogg
-C:\Users\Mahesh\Downloads\Aranya\data\audio\sample_audio\insowl1\XC546881.ogg,9.0,12.0,Otus bakkamoena_Indian Scops-Owl,0.9847039,Otus bakkamoena,Indian Scops-Owl,insowl1/XC546881.ogg
-C:\Users\Mahesh\Downloads\Aranya\data\audio\sample_audio\insowl1\XC546881.ogg,12.0,15.0,Caprimulgus atripennis_Jerdon's Nightjar,0.051509812,Caprimulgus atripennis,Jerdon's Nightjar,insowl1/XC546881.ogg
-C:\Users\Mahesh\Downloads\Aranya\data\audio\sample_audio\insowl1\XC546881.ogg,15.0,18.0,Otus bakkamoena_Indian Scops-Owl,0.56512034,Otus bakkamoena,Indian Scops-Owl,insowl1/XC546881.ogg
-C:\Users\Mahesh\Downloads\Aranya\data\audio\sample_audio\insowl1\XC546881.ogg,15.0,18.0,Glaucidium cuculoides_Asian Barred Owlet,0.06654058,Glaucidium cuculoides,Asian Barred Owlet,insowl1/XC546881.ogg
-C:\Users\Mahesh\Downloads\Aranya\data\audio\sample_audio\insowl1\XC546881.ogg,15.0,18.0,Otus lettia_Collared Scops-Owl,0.052601784,Otus lettia,Collared Scops-Owl,insowl1/XC546881.ogg
-C:\Users\Mahesh\Downloads\Aranya\data\audio\sample_audio\insowl1\XC546881.ogg,18.0,21.0,Otus bakkamoena_Indian Scops-Owl,0.9973569,Otus bakkamoena,Indian Scops-Owl,insowl1/XC546881.ogg
-C:\Users\Mahesh\Downloads\Aranya\data\audio\sample_audio\insowl1\XC546881.ogg,24.0,25.573,Otus bakkamoena_Indian Scops-Owl,0.07850096,Otus bakkamoena,Indian Scops-Owl,insowl1/XC546881.ogg
-C:\Users\Mahesh\Downloads\Aranya\data\audio\sample_audio\insowl1\XC546881.ogg,24.0,25.573,Glaucidium radiatum_Jungle Owlet,0.061187528,Glaucidium radiatum,Jungle Owlet,insowl1/XC546881.ogg
-C:\Users\Mahesh\Downloads\Aranya\data\audio\sample_audio\malpar1\XC414770.ogg,0.0,3.0,Psittacula columboides_Malabar Parakeet,0.87154514,Psittacula columboides,Malabar Parakeet,malpar1/XC414770.ogg
-C:\Users\Mahesh\Downloads\Aranya\data\audio\sample_audio\malpar1\XC414770.ogg,0.0,3.0,Quiscalus lugubris_Carib Grackle,0.08156979,Quiscalus lugubris,Carib Grackle,malpar1/XC414770.ogg
-C:\Users\Mahesh\Downloads\Aranya\data\audio\sample_audio\malpar1\XC414770.ogg,3.0,6.0,Psittacula columboides_Malabar Parakeet,0.93676835,Psittacula columboides,Malabar Parakeet,malpar1/XC414770.ogg
-C:\Users\Mahesh\Downloads\Aranya\data\audio\sample_audio\malpar1\XC414770.ogg,3.0,6.0,Quiscalus lugubris_Carib Grackle,0.0531149,Quiscalus lugubris,Carib Grackle,malpar1/XC414770.ogg
-C:\Users\Mahesh\Downloads\Aranya\data\audio\sample_audio\malpar1\XC414770.ogg,9.0,12.0,Thamnophilus caerulescens_Variable Antshrike,0.16156243,Thamnophilus caerulescens,Variable Antshrike,malpar1/XC414770.ogg
-C:\Users\Mahesh\Downloads\Aranya\data\audio\sample_audio\malpar1\XC414770.ogg,12.0,15.0,Psittacula columboides_Malabar Parakeet,0.915109,Psittacula columboides,Malabar Parakeet,malpar1/XC414770.ogg
-C:\Users\Mahesh\Downloads\Aranya\data\audio\sample_audio\malpar1\XC414770.ogg,12.0,15.0,Quiscalus lugubris_Carib Grackle,0.0683462,Quiscalus lugubris,Carib Grackle,malpar1/XC414770.ogg
-C:\Users\Mahesh\Downloads\Aranya\data\audio\sample_audio\malpar1\XC414770.ogg,15.0,18.0,Psittacula columboides_Malabar Parakeet,0.5667488,Psittacula columboides,Malabar Parakeet,malpar1/XC414770.ogg
-C:\Users\Mahesh\Downloads\Aranya\data\audio\sample_audio\malpar1\XC414770.ogg,18.0,21.0,Psittacula columboides_Malabar Parakeet,0.34916553,Psittacula columboides,Malabar Parakeet,malpar1/XC414770.ogg
-C:\Users\Mahesh\Downloads\Aranya\data\audio\sample_audio\malpar1\XC414770.ogg,21.0,24.0,Psittacula columboides_Malabar Parakeet,0.85210055,Psittacula columboides,Malabar Parakeet,malpar1/XC414770.ogg
-C:\Users\Mahesh\Downloads\Aranya\data\audio\sample_audio\malpar1\XC414770.ogg,24.0,27.0,Francolinus pictus_Painted Francolin,0.31816638,Francolinus pictus,Painted Francolin,malpar1/XC414770.ogg
-C:\Users\Mahesh\Downloads\Aranya\data\audio\sample_audio\malpar1\XC414770.ogg,27.0,30.0,Psittacula columboides_Malabar Parakeet,0.767027,Psittacula columboides,Malabar Parakeet,malpar1/XC414770.ogg
-C:\Users\Mahesh\Downloads\Aranya\data\audio\sample_audio\malpar1\XC414770.ogg,30.0,33.0,Hypocnemis cantator_Guianan Warbling-Antbird,0.18753217,Hypocnemis cantator,Guianan Warbling-Antbird,malpar1/XC414770.ogg
-C:\Users\Mahesh\Downloads\Aranya\data\audio\sample_audio\malpar1\XC414770.ogg,30.0,33.0,Myrmoborus lugubris_Ash-breasted Antbird,0.10066479,Myrmoborus lugubris,Ash-breasted Antbird,malpar1/XC414770.ogg
-C:\Users\Mahesh\Downloads\Aranya\data\audio\sample_audio\malpar1\XC414770.ogg,33.0,36.0,Psittacula columboides_Malabar Parakeet,0.19361867,Psittacula columboides,Malabar Parakeet,malpar1/XC414770.ogg
-C:\Users\Mahesh\Downloads\Aranya\data\audio\sample_audio\malpar1\XC414770.ogg,36.0,39.0,Psittacula columboides_Malabar Parakeet,0.5177755,Psittacula columboides,Malabar Parakeet,malpar1/XC414770.ogg
-C:\Users\Mahesh\Downloads\Aranya\data\audio\sample_audio\malpar1\XC414770.ogg,39.0,42.0,Psittacula columboides_Malabar Parakeet,0.8555731,Psittacula columboides,Malabar Parakeet,malpar1/XC414770.ogg
-C:\Users\Mahesh\Downloads\Aranya\data\audio\sample_audio\malpar1\XC414770.ogg,42.0,45.0,Psittacula columboides_Malabar Parakeet,0.2872208,Psittacula columboides,Malabar Parakeet,malpar1/XC414770.ogg
-C:\Users\Mahesh\Downloads\Aranya\data\audio\sample_audio\malpar1\XC414770.ogg,45.0,48.0,Orthotomus sutorius_Common Tailorbird,0.7211213,Orthotomus sutorius,Common Tailorbird,malpar1/XC414770.ogg
-C:\Users\Mahesh\Downloads\Aranya\data\audio\sample_audio\malpar1\XC414770.ogg,48.0,49.528156,Francolinus pictus_Painted Francolin,0.07428638,Francolinus pictus,Painted Francolin,malpar1/XC414770.ogg
-C:\Users\Mahesh\Downloads\Aranya\data\audio\sample_audio\plhpar1\XC776894.ogg,0.0,3.0,Copsychus saularis_Oriental Magpie-Robin,0.58077043,Copsychus saularis,Oriental Magpie-Robin,plhpar1/XC776894.ogg
-C:\Users\Mahesh\Downloads\Aranya\data\audio\sample_audio\plhpar1\XC776894.ogg,0.0,3.0,Pycnonotus jocosus_Red-whiskered Bulbul,0.16662201,Pycnonotus jocosus,Red-whiskered Bulbul,plhpar1/XC776894.ogg
-C:\Users\Mahesh\Downloads\Aranya\data\audio\sample_audio\plhpar1\XC776894.ogg,0.0,3.0,Haemorhous purpureus_Purple Finch,0.08647622,Haemorhous purpureus,Purple Finch,plhpar1/XC776894.ogg
-C:\Users\Mahesh\Downloads\Aranya\data\audio\sample_audio\plhpar1\XC776894.ogg,0.0,3.0,Pomatorhinus horsfieldii_Indian Scimitar-Babbler,0.05098239,Pomatorhinus horsfieldii,Indian Scimitar-Babbler,plhpar1/XC776894.ogg
-C:\Users\Mahesh\Downloads\Aranya\data\audio\sample_audio\plhpar1\XC776894.ogg,3.0,6.0,Psittacula cyanocephala_Plum-headed Parakeet,0.9865086,Psittacula cyanocephala,Plum-headed Parakeet,plhpar1/XC776894.ogg
-C:\Users\Mahesh\Downloads\Aranya\data\audio\sample_audio\plhpar1\XC776894.ogg,3.0,6.0,Athene blewitti_Forest Owlet,0.07709544,Athene blewitti,Forest Owlet,plhpar1/XC776894.ogg
-C:\Users\Mahesh\Downloads\Aranya\data\audio\sample_audio\plhpar1\XC776894.ogg,3.0,6.0,Aphelocoma wollweberi_Mexican Jay,0.062351402,Aphelocoma wollweberi,Mexican Jay,plhpar1/XC776894.ogg
-C:\Users\Mahesh\Downloads\Aranya\data\audio\sample_audio\plhpar1\XC776894.ogg,6.0,9.0,Psittacula cyanocephala_Plum-headed Parakeet,0.996198,Psittacula cyanocephala,Plum-headed Parakeet,plhpar1/XC776894.ogg
-C:\Users\Mahesh\Downloads\Aranya\data\audio\sample_audio\plhpar1\XC776894.ogg,6.0,9.0,Athene blewitti_Forest Owlet,0.20843859,Athene blewitti,Forest Owlet,plhpar1/XC776894.ogg
-C:\Users\Mahesh\Downloads\Aranya\data\audio\sample_audio\plhpar1\XC776894.ogg,6.0,9.0,Psittacula krameri_Rose-ringed Parakeet,0.054055158,Psittacula krameri,Rose-ringed Parakeet,plhpar1/XC776894.ogg
-C:\Users\Mahesh\Downloads\Aranya\data\audio\sample_audio\plhpar1\XC776894.ogg,9.0,12.0,Psittacula cyanocephala_Plum-headed Parakeet,0.9989386,Psittacula cyanocephala,Plum-headed Parakeet,plhpar1/XC776894.ogg
-C:\Users\Mahesh\Downloads\Aranya\data\audio\sample_audio\plhpar1\XC776894.ogg,12.0,15.0,Psittacula cyanocephala_Plum-headed Parakeet,0.9635362,Psittacula cyanocephala,Plum-headed Parakeet,plhpar1/XC776894.ogg
-C:\Users\Mahesh\Downloads\Aranya\data\audio\sample_audio\plhpar1\XC776894.ogg,12.0,15.0,Athene blewitti_Forest Owlet,0.059242766,Athene blewitti,Forest Owlet,plhpar1/XC776894.ogg
-C:\Users\Mahesh\Downloads\Aranya\data\audio\sample_audio\plhpar1\XC776894.ogg,15.0,18.0,Psittacula cyanocephala_Plum-headed Parakeet,0.99070615,Psittacula cyanocephala,Plum-headed Parakeet,plhpar1/XC776894.ogg
-C:\Users\Mahesh\Downloads\Aranya\data\audio\sample_audio\plhpar1\XC776894.ogg,15.0,18.0,Athene blewitti_Forest Owlet,0.09297797,Athene blewitti,Forest Owlet,plhpar1/XC776894.ogg
-C:\Users\Mahesh\Downloads\Aranya\data\audio\sample_audio\plhpar1\XC776894.ogg,18.0,21.0,Psittacula cyanocephala_Plum-headed Parakeet,0.9955622,Psittacula cyanocephala,Plum-headed Parakeet,plhpar1/XC776894.ogg
-C:\Users\Mahesh\Downloads\Aranya\data\audio\sample_audio\plhpar1\XC776894.ogg,21.0,24.0,Psittacula cyanocephala_Plum-headed Parakeet,0.9863507,Psittacula cyanocephala,Plum-headed Parakeet,plhpar1/XC776894.ogg
-C:\Users\Mahesh\Downloads\Aranya\data\audio\sample_audio\plhpar1\XC776894.ogg,24.0,27.0,Psittacula cyanocephala_Plum-headed Parakeet,0.9959111,Psittacula cyanocephala,Plum-headed Parakeet,plhpar1/XC776894.ogg
-C:\Users\Mahesh\Downloads\Aranya\data\audio\sample_audio\plhpar1\XC776894.ogg,24.0,27.0,Athene blewitti_Forest Owlet,0.14646623,Athene blewitti,Forest Owlet,plhpar1/XC776894.ogg
-C:\Users\Mahesh\Downloads\Aranya\data\audio\sample_audio\plhpar1\XC776894.ogg,27.0,30.0,Psittacula cyanocephala_Plum-headed Parakeet,0.70359343,Psittacula cyanocephala,Plum-headed Parakeet,plhpar1/XC776894.ogg
-C:\Users\Mahesh\Downloads\Aranya\data\audio\sample_audio\plhpar1\XC776894.ogg,27.0,30.0,Aphelocoma wollweberi_Mexican Jay,0.104259364,Aphelocoma wollweberi,Mexican Jay,plhpar1/XC776894.ogg
-C:\Users\Mahesh\Downloads\Aranya\data\audio\sample_audio\plhpar1\XC776894.ogg,30.0,33.0,Psittacula cyanocephala_Plum-headed Parakeet,0.95047754,Psittacula cyanocephala,Plum-headed Parakeet,plhpar1/XC776894.ogg
-C:\Users\Mahesh\Downloads\Aranya\data\audio\sample_audio\plhpar1\XC776894.ogg,33.0,36.0,Psittacula cyanocephala_Plum-headed Parakeet,0.7413149,Psittacula cyanocephala,Plum-headed Parakeet,plhpar1/XC776894.ogg
-C:\Users\Mahesh\Downloads\Aranya\data\audio\sample_audio\plhpar1\XC776894.ogg,36.0,39.0,Psittacula cyanocephala_Plum-headed Parakeet,0.75572765,Psittacula cyanocephala,Plum-headed Parakeet,plhpar1/XC776894.ogg
-C:\Users\Mahesh\Downloads\Aranya\data\audio\sample_audio\plhpar1\XC776894.ogg,36.0,39.0,Psittacula finschii_Gray-headed Parakeet,0.18858188,Psittacula finschii,Gray-headed Parakeet,plhpar1/XC776894.ogg
-C:\Users\Mahesh\Downloads\Aranya\data\audio\sample_audio\plhpar1\XC776894.ogg,39.0,42.0,Psittacula cyanocephala_Plum-headed Parakeet,0.7494727,Psittacula cyanocephala,Plum-headed Parakeet,plhpar1/XC776894.ogg
-C:\Users\Mahesh\Downloads\Aranya\data\audio\sample_audio\plhpar1\XC776894.ogg,39.0,42.0,Entomyzon cyanotis_Blue-faced Honeyeater,0.18343751,Entomyzon cyanotis,Blue-faced Honeyeater,plhpar1/XC776894.ogg
-C:\Users\Mahesh\Downloads\Aranya\data\audio\sample_audio\plhpar1\XC776894.ogg,42.0,45.0,Psittacula cyanocephala_Plum-headed Parakeet,0.9924965,Psittacula cyanocephala,Plum-headed Parakeet,plhpar1/XC776894.ogg
-C:\Users\Mahesh\Downloads\Aranya\data\audio\sample_audio\plhpar1\XC776894.ogg,42.0,45.0,Athene blewitti_Forest Owlet,0.057847995,Athene blewitti,Forest Owlet,plhpar1/XC776894.ogg
-C:\Users\Mahesh\Downloads\Aranya\data\audio\sample_audio\plhpar1\XC776894.ogg,42.0,45.0,Aphelocoma wollweberi_Mexican Jay,0.051117256,Aphelocoma wollweberi,Mexican Jay,plhpar1/XC776894.ogg
-C:\Users\Mahesh\Downloads\Aranya\data\audio\sample_audio\plhpar1\XC776894.ogg,45.0,48.0,Psittacula cyanocephala_Plum-headed Parakeet,0.9986809,Psittacula cyanocephala,Plum-headed Parakeet,plhpar1/XC776894.ogg
-C:\Users\Mahesh\Downloads\Aranya\data\audio\sample_audio\plhpar1\XC776894.ogg,45.0,48.0,Athene blewitti_Forest Owlet,0.11920589,Athene blewitti,Forest Owlet,plhpar1/XC776894.ogg
-C:\Users\Mahesh\Downloads\Aranya\data\audio\sample_audio\plhpar1\XC776894.ogg,48.0,51.0,Psittacula cyanocephala_Plum-headed Parakeet,0.99773055,Psittacula cyanocephala,Plum-headed Parakeet,plhpar1/XC776894.ogg
-C:\Users\Mahesh\Downloads\Aranya\data\audio\sample_audio\plhpar1\XC776894.ogg,51.0,54.0,Psittacula cyanocephala_Plum-headed Parakeet,0.9963547,Psittacula cyanocephala,Plum-headed Parakeet,plhpar1/XC776894.ogg
-C:\Users\Mahesh\Downloads\Aranya\data\audio\sample_audio\plhpar1\XC776894.ogg,54.0,57.0,Psittacula cyanocephala_Plum-headed Parakeet,0.9948197,Psittacula cyanocephala,Plum-headed Parakeet,plhpar1/XC776894.ogg
-C:\Users\Mahesh\Downloads\Aranya\data\audio\sample_audio\plhpar1\XC776894.ogg,57.0,60.0,Psittacula cyanocephala_Plum-headed Parakeet,0.99231476,Psittacula cyanocephala,Plum-headed Parakeet,plhpar1/XC776894.ogg
-C:\Users\Mahesh\Downloads\Aranya\data\audio\sample_audio\plhpar1\XC776894.ogg,60.0,63.0,Psittacula cyanocephala_Plum-headed Parakeet,0.9912355,Psittacula cyanocephala,Plum-headed Parakeet,plhpar1/XC776894.ogg
-C:\Users\Mahesh\Downloads\Aranya\data\audio\sample_audio\pursun3\XC213334.ogg,0.0,3.0,Leptocoma zeylonica_Purple-rumped Sunbird,0.8172184,Leptocoma zeylonica,Purple-rumped Sunbird,pursun3/XC213334.ogg
-C:\Users\Mahesh\Downloads\Aranya\data\audio\sample_audio\pursun3\XC213334.ogg,6.0,9.0,Leptocoma zeylonica_Purple-rumped Sunbird,0.308338,Leptocoma zeylonica,Purple-rumped Sunbird,pursun3/XC213334.ogg
-C:\Users\Mahesh\Downloads\Aranya\data\audio\sample_audio\pursun3\XC213334.ogg,6.0,9.0,Basileuterus delattrii_Chestnut-capped Warbler,0.20105231,Basileuterus delattrii,Chestnut-capped Warbler,pursun3/XC213334.ogg
-C:\Users\Mahesh\Downloads\Aranya\data\audio\sample_audio\pursun3\XC213334.ogg,6.0,9.0,Cinnyris lotenius_Loten's Sunbird,0.15471072,Cinnyris lotenius,Loten's Sunbird,pursun3/XC213334.ogg
-C:\Users\Mahesh\Downloads\Aranya\data\audio\sample_audio\pursun3\XC213334.ogg,6.0,9.0,Cinnyris asiaticus_Purple Sunbird,0.08108005,Cinnyris asiaticus,Purple Sunbird,pursun3/XC213334.ogg
-C:\Users\Mahesh\Downloads\Aranya\data\audio\sample_audio\pursun3\XC213334.ogg,6.0,9.0,Basileuterus rufifrons_Rufous-capped Warbler,0.06642535,Basileuterus rufifrons,Rufous-capped Warbler,pursun3/XC213334.ogg
-C:\Users\Mahesh\Downloads\Aranya\data\audio\sample_audio\pursun3\XC213334.ogg,9.0,12.0,Leptocoma zeylonica_Purple-rumped Sunbird,0.9137345,Leptocoma zeylonica,Purple-rumped Sunbird,pursun3/XC213334.ogg
-C:\Users\Mahesh\Downloads\Aranya\data\audio\sample_audio\pursun3\XC213334.ogg,9.0,12.0,Cinnyris asiaticus_Purple Sunbird,0.06074699,Cinnyris asiaticus,Purple Sunbird,pursun3/XC213334.ogg
-C:\Users\Mahesh\Downloads\Aranya\data\audio\sample_audio\pursun3\XC213334.ogg,12.0,15.0,Leptocoma zeylonica_Purple-rumped Sunbird,0.91832995,Leptocoma zeylonica,Purple-rumped Sunbird,pursun3/XC213334.ogg
-C:\Users\Mahesh\Downloads\Aranya\data\audio\sample_audio\pursun3\XC213334.ogg,12.0,15.0,Cinnyris lotenius_Loten's Sunbird,0.2536882,Cinnyris lotenius,Loten's Sunbird,pursun3/XC213334.ogg
-C:\Users\Mahesh\Downloads\Aranya\data\audio\sample_audio\pursun3\XC213334.ogg,12.0,15.0,Cinnyris asiaticus_Purple Sunbird,0.07220658,Cinnyris asiaticus,Purple Sunbird,pursun3/XC213334.ogg
-C:\Users\Mahesh\Downloads\Aranya\data\audio\sample_audio\pursun3\XC213334.ogg,12.0,15.0,Anthreptes malacensis_Brown-throated Sunbird,0.06378585,Anthreptes malacensis,Brown-throated Sunbird,pursun3/XC213334.ogg
-C:\Users\Mahesh\Downloads\Aranya\data\audio\sample_audio\pursun3\XC213334.ogg,18.0,21.0,Leptocoma zeylonica_Purple-rumped Sunbird,0.44676673,Leptocoma zeylonica,Purple-rumped Sunbird,pursun3/XC213334.ogg
-C:\Users\Mahesh\Downloads\Aranya\data\audio\sample_audio\pursun3\XC213334.ogg,18.0,21.0,Cinnyris asiaticus_Purple Sunbird,0.37253705,Cinnyris asiaticus,Purple Sunbird,pursun3/XC213334.ogg
-C:\Users\Mahesh\Downloads\Aranya\data\audio\sample_audio\pursun3\XC213334.ogg,18.0,21.0,Basileuterus delattrii_Chestnut-capped Warbler,0.23943678,Basileuterus delattrii,Chestnut-capped Warbler,pursun3/XC213334.ogg
-C:\Users\Mahesh\Downloads\Aranya\data\audio\sample_audio\pursun3\XC213334.ogg,18.0,21.0,Cinnyris lotenius_Loten's Sunbird,0.062947184,Cinnyris lotenius,Loten's Sunbird,pursun3/XC213334.ogg
-C:\Users\Mahesh\Downloads\Aranya\data\audio\sample_audio\pursun3\XC213334.ogg,21.0,24.0,Leptocoma zeylonica_Purple-rumped Sunbird,0.57186335,Leptocoma zeylonica,Purple-rumped Sunbird,pursun3/XC213334.ogg
-C:\Users\Mahesh\Downloads\Aranya\data\audio\sample_audio\pursun3\XC213334.ogg,21.0,24.0,Cinnyris lotenius_Loten's Sunbird,0.2858204,Cinnyris lotenius,Loten's Sunbird,pursun3/XC213334.ogg
-C:\Users\Mahesh\Downloads\Aranya\data\audio\sample_audio\pursun3\XC213334.ogg,21.0,24.0,Myiothlypis leucoblephara_White-browed Warbler,0.17718816,Myiothlypis leucoblephara,White-browed Warbler,pursun3/XC213334.ogg
-C:\Users\Mahesh\Downloads\Aranya\data\audio\sample_audio\pursun3\XC213334.ogg,21.0,24.0,Basileuterus delattrii_Chestnut-capped Warbler,0.13353068,Basileuterus delattrii,Chestnut-capped Warbler,pursun3/XC213334.ogg
-C:\Users\Mahesh\Downloads\Aranya\data\audio\sample_audio\pursun3\XC213334.ogg,21.0,24.0,Cinnyris asiaticus_Purple Sunbird,0.08074513,Cinnyris asiaticus,Purple Sunbird,pursun3/XC213334.ogg
-C:\Users\Mahesh\Downloads\Aranya\data\audio\sample_audio\pursun3\XC213334.ogg,24.0,27.0,Dryobates minor_Lesser Spotted Woodpecker,0.44559228,Dryobates minor,Lesser Spotted Woodpecker,pursun3/XC213334.ogg
-C:\Users\Mahesh\Downloads\Aranya\data\audio\sample_audio\pursun3\XC213334.ogg,24.0,27.0,Regulus regulus_Goldcrest,0.25771198,Regulus regulus,Goldcrest,pursun3/XC213334.ogg
-C:\Users\Mahesh\Downloads\Aranya\data\audio\sample_audio\pursun3\XC213334.ogg,24.0,27.0,Nucifraga caryocatactes_Eurasian Nutcracker,0.1390145,Nucifraga caryocatactes,Eurasian Nutcracker,pursun3/XC213334.ogg
-C:\Users\Mahesh\Downloads\Aranya\data\audio\sample_audio\pursun3\XC213334.ogg,24.0,27.0,Erithacus rubecula_European Robin,0.07234974,Erithacus rubecula,European Robin,pursun3/XC213334.ogg
-C:\Users\Mahesh\Downloads\Aranya\data\audio\sample_audio\pursun3\XC213334.ogg,24.0,27.0,Turdus philomelos_Song Thrush,0.06013463,Turdus philomelos,Song Thrush,pursun3/XC213334.ogg
-C:\Users\Mahesh\Downloads\Aranya\data\audio\sample_audio\pursun3\XC213334.ogg,27.0,30.0,Leptocoma zeylonica_Purple-rumped Sunbird,0.39442664,Leptocoma zeylonica,Purple-rumped Sunbird,pursun3/XC213334.ogg
-C:\Users\Mahesh\Downloads\Aranya\data\audio\sample_audio\pursun3\XC213334.ogg,27.0,30.0,Cinnyris lotenius_Loten's Sunbird,0.26059738,Cinnyris lotenius,Loten's Sunbird,pursun3/XC213334.ogg
-C:\Users\Mahesh\Downloads\Aranya\data\audio\sample_audio\pursun3\XC213334.ogg,27.0,30.0,Basileuterus delattrii_Chestnut-capped Warbler,0.23629892,Basileuterus delattrii,Chestnut-capped Warbler,pursun3/XC213334.ogg
-C:\Users\Mahesh\Downloads\Aranya\data\audio\sample_audio\pursun3\XC213334.ogg,27.0,30.0,Cinnyris asiaticus_Purple Sunbird,0.09323064,Cinnyris asiaticus,Purple Sunbird,pursun3/XC213334.ogg
-C:\Users\Mahesh\Downloads\Aranya\data\audio\sample_audio\pursun3\XC213334.ogg,27.0,30.0,Basileuterus rufifrons_Rufous-capped Warbler,0.066784784,Basileuterus rufifrons,Rufous-capped Warbler,pursun3/XC213334.ogg
-C:\Users\Mahesh\Downloads\Aranya\data\audio\sample_audio\pursun3\XC213334.ogg,33.0,36.0,Leptocoma zeylonica_Purple-rumped Sunbird,0.34213686,Leptocoma zeylonica,Purple-rumped Sunbird,pursun3/XC213334.ogg
-C:\Users\Mahesh\Downloads\Aranya\data\audio\sample_audio\pursun3\XC213334.ogg,33.0,36.0,Basileuterus delattrii_Chestnut-capped Warbler,0.17646436,Basileuterus delattrii,Chestnut-capped Warbler,pursun3/XC213334.ogg
-C:\Users\Mahesh\Downloads\Aranya\data\audio\sample_audio\pursun3\XC213334.ogg,33.0,36.0,Cinnyris asiaticus_Purple Sunbird,0.16083506,Cinnyris asiaticus,Purple Sunbird,pursun3/XC213334.ogg
-C:\Users\Mahesh\Downloads\Aranya\data\audio\sample_audio\pursun3\XC213334.ogg,33.0,36.0,Cinnyris lotenius_Loten's Sunbird,0.13430046,Cinnyris lotenius,Loten's Sunbird,pursun3/XC213334.ogg
-C:\Users\Mahesh\Downloads\Aranya\data\audio\sample_audio\pursun3\XC213334.ogg,36.0,39.0,Basileuterus delattrii_Chestnut-capped Warbler,0.10081813,Basileuterus delattrii,Chestnut-capped Warbler,pursun3/XC213334.ogg
-C:\Users\Mahesh\Downloads\Aranya\data\audio\sample_audio\pursun3\XC213334.ogg,36.0,39.0,Cinnyris lotenius_Loten's Sunbird,0.06884074,Cinnyris lotenius,Loten's Sunbird,pursun3/XC213334.ogg
-C:\Users\Mahesh\Downloads\Aranya\data\audio\sample_audio\pursun3\XC213334.ogg,39.0,42.0,Cinnyris lotenius_Loten's Sunbird,0.47994035,Cinnyris lotenius,Loten's Sunbird,pursun3/XC213334.ogg
-C:\Users\Mahesh\Downloads\Aranya\data\audio\sample_audio\pursun3\XC213334.ogg,39.0,42.0,Cinnyris asiaticus_Purple Sunbird,0.25090748,Cinnyris asiaticus,Purple Sunbird,pursun3/XC213334.ogg
-C:\Users\Mahesh\Downloads\Aranya\data\audio\sample_audio\pursun3\XC213334.ogg,39.0,42.0,Leptocoma zeylonica_Purple-rumped Sunbird,0.17369576,Leptocoma zeylonica,Purple-rumped Sunbird,pursun3/XC213334.ogg
-C:\Users\Mahesh\Downloads\Aranya\data\audio\sample_audio\pursun3\XC213334.ogg,42.0,45.0,Cinnyris asiaticus_Purple Sunbird,0.4604138,Cinnyris asiaticus,Purple Sunbird,pursun3/XC213334.ogg
-C:\Users\Mahesh\Downloads\Aranya\data\audio\sample_audio\pursun3\XC213334.ogg,42.0,45.0,Cinnyris lotenius_Loten's Sunbird,0.35797885,Cinnyris lotenius,Loten's Sunbird,pursun3/XC213334.ogg
-C:\Users\Mahesh\Downloads\Aranya\data\audio\sample_audio\pursun3\XC213334.ogg,42.0,45.0,Basileuterus delattrii_Chestnut-capped Warbler,0.18815483,Basileuterus delattrii,Chestnut-capped Warbler,pursun3/XC213334.ogg
-C:\Users\Mahesh\Downloads\Aranya\data\audio\sample_audio\pursun3\XC213334.ogg,42.0,45.0,Leptocoma zeylonica_Purple-rumped Sunbird,0.11509634,Leptocoma zeylonica,Purple-rumped Sunbird,pursun3/XC213334.ogg
-C:\Users\Mahesh\Downloads\Aranya\data\audio\sample_audio\pursun3\XC213334.ogg,42.0,45.0,Basileuterus rufifrons_Rufous-capped Warbler,0.06294335,Basileuterus rufifrons,Rufous-capped Warbler,pursun3/XC213334.ogg
-C:\Users\Mahesh\Downloads\Aranya\data\audio\sample_audio\pursun3\XC213334.ogg,48.0,51.0,Dryobates minor_Lesser Spotted Woodpecker,0.55072355,Dryobates minor,Lesser Spotted Woodpecker,pursun3/XC213334.ogg
-C:\Users\Mahesh\Downloads\Aranya\data\audio\sample_audio\pursun3\XC213334.ogg,48.0,51.0,Regulus regulus_Goldcrest,0.14135136,Regulus regulus,Goldcrest,pursun3/XC213334.ogg
-C:\Users\Mahesh\Downloads\Aranya\data\audio\sample_audio\pursun3\XC213334.ogg,48.0,51.0,Nucifraga caryocatactes_Eurasian Nutcracker,0.10047851,Nucifraga caryocatactes,Eurasian Nutcracker,pursun3/XC213334.ogg
-C:\Users\Mahesh\Downloads\Aranya\data\audio\sample_audio\pursun3\XC213334.ogg,48.0,51.0,Turdus philomelos_Song Thrush,0.060780603,Turdus philomelos,Song Thrush,pursun3/XC213334.ogg
-C:\Users\Mahesh\Downloads\Aranya\data\audio\sample_audio\pursun3\XC213334.ogg,51.0,54.0,Cinnyris lotenius_Loten's Sunbird,0.5193178,Cinnyris lotenius,Loten's Sunbird,pursun3/XC213334.ogg
-C:\Users\Mahesh\Downloads\Aranya\data\audio\sample_audio\pursun3\XC213334.ogg,51.0,54.0,Cinnyris asiaticus_Purple Sunbird,0.35791075,Cinnyris asiaticus,Purple Sunbird,pursun3/XC213334.ogg
-C:\Users\Mahesh\Downloads\Aranya\data\audio\sample_audio\pursun3\XC213334.ogg,51.0,54.0,Leptocoma zeylonica_Purple-rumped Sunbird,0.35607246,Leptocoma zeylonica,Purple-rumped Sunbird,pursun3/XC213334.ogg
-C:\Users\Mahesh\Downloads\Aranya\data\audio\sample_audio\pursun3\XC213334.ogg,54.0,57.0,Leptocoma zeylonica_Purple-rumped Sunbird,0.6701284,Leptocoma zeylonica,Purple-rumped Sunbird,pursun3/XC213334.ogg
-C:\Users\Mahesh\Downloads\Aranya\data\audio\sample_audio\pursun3\XC213334.ogg,54.0,57.0,Anthreptes malacensis_Brown-throated Sunbird,0.10778893,Anthreptes malacensis,Brown-throated Sunbird,pursun3/XC213334.ogg
-C:\Users\Mahesh\Downloads\Aranya\data\audio\sample_audio\pursun3\XC213334.ogg,54.0,57.0,Cinnyris lotenius_Loten's Sunbird,0.09184731,Cinnyris lotenius,Loten's Sunbird,pursun3/XC213334.ogg
-C:\Users\Mahesh\Downloads\Aranya\data\audio\sample_audio\pursun3\XC213334.ogg,57.0,60.0,Dryobates minor_Lesser Spotted Woodpecker,0.37982857,Dryobates minor,Lesser Spotted Woodpecker,pursun3/XC213334.ogg
-C:\Users\Mahesh\Downloads\Aranya\data\audio\sample_audio\pursun3\XC213334.ogg,57.0,60.0,Nucifraga caryocatactes_Eurasian Nutcracker,0.14444442,Nucifraga caryocatactes,Eurasian Nutcracker,pursun3/XC213334.ogg
-C:\Users\Mahesh\Downloads\Aranya\data\audio\sample_audio\pursun3\XC213334.ogg,57.0,60.0,Palmeria dolei_Akohekohe,0.108889565,Palmeria dolei,Akohekohe,pursun3/XC213334.ogg
-C:\Users\Mahesh\Downloads\Aranya\data\audio\sample_audio\pursun3\XC213334.ogg,57.0,60.0,Regulus regulus_Goldcrest,0.07972393,Regulus regulus,Goldcrest,pursun3/XC213334.ogg
-C:\Users\Mahesh\Downloads\Aranya\data\audio\sample_audio\pursun3\XC213334.ogg,57.0,60.0,Turdus philomelos_Song Thrush,0.06127138,Turdus philomelos,Song Thrush,pursun3/XC213334.ogg
-C:\Users\Mahesh\Downloads\Aranya\data\audio\sample_audio\pursun3\XC213334.ogg,60.0,63.0,Dryobates minor_Lesser Spotted Woodpecker,0.08595667,Dryobates minor,Lesser Spotted Woodpecker,pursun3/XC213334.ogg
-C:\Users\Mahesh\Downloads\Aranya\data\audio\sample_audio\pursun3\XC213334.ogg,63.0,66.0,Leptocoma zeylonica_Purple-rumped Sunbird,0.41893047,Leptocoma zeylonica,Purple-rumped Sunbird,pursun3/XC213334.ogg
-C:\Users\Mahesh\Downloads\Aranya\data\audio\sample_audio\pursun3\XC213334.ogg,63.0,66.0,Basileuterus delattrii_Chestnut-capped Warbler,0.33622634,Basileuterus delattrii,Chestnut-capped Warbler,pursun3/XC213334.ogg
-C:\Users\Mahesh\Downloads\Aranya\data\audio\sample_audio\pursun3\XC213334.ogg,63.0,66.0,Cinnyris asiaticus_Purple Sunbird,0.29402328,Cinnyris asiaticus,Purple Sunbird,pursun3/XC213334.ogg
-C:\Users\Mahesh\Downloads\Aranya\data\audio\sample_audio\pursun3\XC213334.ogg,63.0,66.0,Cinnyris lotenius_Loten's Sunbird,0.17341828,Cinnyris lotenius,Loten's Sunbird,pursun3/XC213334.ogg
-C:\Users\Mahesh\Downloads\Aranya\data\audio\sample_audio\pursun3\XC213334.ogg,63.0,66.0,Basileuterus rufifrons_Rufous-capped Warbler,0.07302233,Basileuterus rufifrons,Rufous-capped Warbler,pursun3/XC213334.ogg
-C:\Users\Mahesh\Downloads\Aranya\data\audio\sample_audio\pursun3\XC213334.ogg,66.0,69.0,Power tools_Power tools,0.11419787,Power tools,Power tools,pursun3/XC213334.ogg
-C:\Users\Mahesh\Downloads\Aranya\data\audio\sample_audio\pursun3\XC213334.ogg,69.0,71.941216,Leptocoma zeylonica_Purple-rumped Sunbird,0.5360083,Leptocoma zeylonica,Purple-rumped Sunbird,pursun3/XC213334.ogg
-C:\Users\Mahesh\Downloads\Aranya\data\audio\sample_audio\pursun3\XC213334.ogg,69.0,71.941216,Cinnyris lotenius_Loten's Sunbird,0.15590435,Cinnyris lotenius,Loten's Sunbird,pursun3/XC213334.ogg
-C:\Users\Mahesh\Downloads\Aranya\data\audio\sample_audio\pursun3\XC213334.ogg,69.0,71.941216,Anthreptes malacensis_Brown-throated Sunbird,0.08415222,Anthreptes malacensis,Brown-throated Sunbird,pursun3/XC213334.ogg
-C:\Users\Mahesh\Downloads\Aranya\data\audio\sample_audio\ruftre2\XC577951.ogg,0.0,3.0,Oriolus traillii_Maroon Oriole,0.10026101,Oriolus traillii,Maroon Oriole,ruftre2/XC577951.ogg
-C:\Users\Mahesh\Downloads\Aranya\data\audio\sample_audio\ruftre2\XC577951.ogg,0.0,3.0,Turdus nudigenis_Spectacled Thrush,0.06724749,Turdus nudigenis,Spectacled Thrush,ruftre2/XC577951.ogg
-C:\Users\Mahesh\Downloads\Aranya\data\audio\sample_audio\ruftre2\XC577951.ogg,3.0,6.0,Argya affinis_Yellow-billed Babbler,0.38736206,Argya affinis,Yellow-billed Babbler,ruftre2/XC577951.ogg
-C:\Users\Mahesh\Downloads\Aranya\data\audio\sample_audio\ruftre2\XC577951.ogg,3.0,6.0,Pitta brachyura_Indian Pitta,0.123138085,Pitta brachyura,Indian Pitta,ruftre2/XC577951.ogg
-C:\Users\Mahesh\Downloads\Aranya\data\audio\sample_audio\ruftre2\XC577951.ogg,3.0,6.0,Chloropsis jerdoni_Jerdon's Leafbird,0.06301785,Chloropsis jerdoni,Jerdon's Leafbird,ruftre2/XC577951.ogg
-C:\Users\Mahesh\Downloads\Aranya\data\audio\sample_audio\ruftre2\XC577951.ogg,3.0,6.0,Dicrurus aeneus_Bronzed Drongo,0.05190952,Dicrurus aeneus,Bronzed Drongo,ruftre2/XC577951.ogg
-C:\Users\Mahesh\Downloads\Aranya\data\audio\sample_audio\ruftre2\XC577951.ogg,6.0,9.0,Buteo platypterus_Broad-winged Hawk,0.09481541,Buteo platypterus,Broad-winged Hawk,ruftre2/XC577951.ogg
-C:\Users\Mahesh\Downloads\Aranya\data\audio\sample_audio\ruftre2\XC577951.ogg,9.0,12.0,Argya affinis_Yellow-billed Babbler,0.6798045,Argya affinis,Yellow-billed Babbler,ruftre2/XC577951.ogg
-C:\Users\Mahesh\Downloads\Aranya\data\audio\sample_audio\ruftre2\XC577951.ogg,9.0,12.0,Dendrocitta vagabunda_Rufous Treepie,0.09761066,Dendrocitta vagabunda,Rufous Treepie,ruftre2/XC577951.ogg
-C:\Users\Mahesh\Downloads\Aranya\data\audio\sample_audio\ruftre2\XC577951.ogg,9.0,12.0,Cacicus chrysonotus_Mountain Cacique,0.0677911,Cacicus chrysonotus,Mountain Cacique,ruftre2/XC577951.ogg
-C:\Users\Mahesh\Downloads\Aranya\data\audio\sample_audio\ruftre2\XC577951.ogg,12.0,15.0,Dendrocitta vagabunda_Rufous Treepie,0.1793615,Dendrocitta vagabunda,Rufous Treepie,ruftre2/XC577951.ogg
-C:\Users\Mahesh\Downloads\Aranya\data\audio\sample_audio\ruftre2\XC577951.ogg,12.0,15.0,Pitta brachyura_Indian Pitta,0.063965894,Pitta brachyura,Indian Pitta,ruftre2/XC577951.ogg
-C:\Users\Mahesh\Downloads\Aranya\data\audio\sample_audio\ruftre2\XC577951.ogg,12.0,15.0,Prinia hodgsonii_Gray-breasted Prinia,0.06307406,Prinia hodgsonii,Gray-breasted Prinia,ruftre2/XC577951.ogg
-C:\Users\Mahesh\Downloads\Aranya\data\audio\sample_audio\ruftre2\XC577951.ogg,12.0,15.0,Celeus galeatus_Helmeted Woodpecker,0.058613874,Celeus galeatus,Helmeted Woodpecker,ruftre2/XC577951.ogg
-C:\Users\Mahesh\Downloads\Aranya\data\audio\sample_audio\ruftre2\XC577951.ogg,15.0,16.248156,Psarisomus dalhousiae_Long-tailed Broadbill,0.0633776,Psarisomus dalhousiae,Long-tailed Broadbill,ruftre2/XC577951.ogg
-C:\Users\Mahesh\Downloads\Aranya\data\audio\sample_audio\sohmyn1\XC744700.ogg,0.0,3.0,Gracula indica_Southern Hill Myna,0.98558784,Gracula indica,Southern Hill Myna,sohmyn1/XC744700.ogg
-C:\Users\Mahesh\Downloads\Aranya\data\audio\sample_audio\sohmyn1\XC744700.ogg,6.0,9.0,Gracula indica_Southern Hill Myna,0.5051584,Gracula indica,Southern Hill Myna,sohmyn1/XC744700.ogg
-C:\Users\Mahesh\Downloads\Aranya\data\audio\sample_audio\sohmyn1\XC744700.ogg,6.0,9.0,Oriolus cruentus_Black-and-crimson Oriole,0.12782857,Oriolus cruentus,Black-and-crimson Oriole,sohmyn1/XC744700.ogg
-C:\Users\Mahesh\Downloads\Aranya\data\audio\sample_audio\sohmyn1\XC744700.ogg,9.0,12.0,Gracula indica_Southern Hill Myna,0.916638,Gracula indica,Southern Hill Myna,sohmyn1/XC744700.ogg
-C:\Users\Mahesh\Downloads\Aranya\data\audio\sample_audio\sohmyn1\XC744700.ogg,9.0,12.0,Myophonus horsfieldii_Malabar Whistling-Thrush,0.06331419,Myophonus horsfieldii,Malabar Whistling-Thrush,sohmyn1/XC744700.ogg
-C:\Users\Mahesh\Downloads\Aranya\data\audio\sample_audio\sohmyn1\XC744700.ogg,12.0,15.0,Gracula indica_Southern Hill Myna,0.9965071,Gracula indica,Southern Hill Myna,sohmyn1/XC744700.ogg
-C:\Users\Mahesh\Downloads\Aranya\data\audio\sample_audio\sohmyn1\XC744700.ogg,15.0,18.0,Gracula indica_Southern Hill Myna,0.97654027,Gracula indica,Southern Hill Myna,sohmyn1/XC744700.ogg
-C:\Users\Mahesh\Downloads\Aranya\data\audio\sample_audio\sohmyn1\XC744700.ogg,18.0,21.0,Gracula indica_Southern Hill Myna,0.06665901,Gracula indica,Southern Hill Myna,sohmyn1/XC744700.ogg
-C:\Users\Mahesh\Downloads\Aranya\data\audio\sample_audio\sohmyn1\XC744700.ogg,21.0,24.0,Myophonus horsfieldii_Malabar Whistling-Thrush,0.715875,Myophonus horsfieldii,Malabar Whistling-Thrush,sohmyn1/XC744700.ogg
-C:\Users\Mahesh\Downloads\Aranya\data\audio\sample_audio\sohmyn1\XC744700.ogg,21.0,24.0,Gracula indica_Southern Hill Myna,0.6196292,Gracula indica,Southern Hill Myna,sohmyn1/XC744700.ogg
-C:\Users\Mahesh\Downloads\Aranya\data\audio\sample_audio\sohmyn1\XC744700.ogg,24.0,27.0,Gracula indica_Southern Hill Myna,0.86229,Gracula indica,Southern Hill Myna,sohmyn1/XC744700.ogg
-C:\Users\Mahesh\Downloads\Aranya\data\audio\sample_audio\sohmyn1\XC744700.ogg,27.0,30.0,Gracula indica_Southern Hill Myna,0.97340786,Gracula indica,Southern Hill Myna,sohmyn1/XC744700.ogg
-C:\Users\Mahesh\Downloads\Aranya\data\audio\sample_audio\sohmyn1\XC744700.ogg,30.0,33.0,Myophonus horsfieldii_Malabar Whistling-Thrush,0.18147837,Myophonus horsfieldii,Malabar Whistling-Thrush,sohmyn1/XC744700.ogg
-C:\Users\Mahesh\Downloads\Aranya\data\audio\sample_audio\sohmyn1\XC744700.ogg,30.0,33.0,Gracula indica_Southern Hill Myna,0.09456393,Gracula indica,Southern Hill Myna,sohmyn1/XC744700.ogg
-C:\Users\Mahesh\Downloads\Aranya\data\audio\sample_audio\sohmyn1\XC744700.ogg,33.0,36.0,Gracula indica_Southern Hill Myna,0.9932748,Gracula indica,Southern Hill Myna,sohmyn1/XC744700.ogg
-C:\Users\Mahesh\Downloads\Aranya\data\audio\sample_audio\sqtbul1\XC537496.ogg,0.0,3.0,Hypsipetes ganeesa_Square-tailed Bulbul,0.9786637,Hypsipetes ganeesa,Square-tailed Bulbul,sqtbul1/XC537496.ogg
-C:\Users\Mahesh\Downloads\Aranya\data\audio\sample_audio\sqtbul1\XC537496.ogg,0.0,3.0,Hypsipetes leucocephalus_Black Bulbul,0.2176194,Hypsipetes leucocephalus,Black Bulbul,sqtbul1/XC537496.ogg
-C:\Users\Mahesh\Downloads\Aranya\data\audio\sample_audio\sqtbul1\XC537496.ogg,3.0,6.0,Phylloscopus examinandus_Kamchatka Leaf Warbler,0.055675242,Phylloscopus examinandus,Kamchatka Leaf Warbler,sqtbul1/XC537496.ogg
-C:\Users\Mahesh\Downloads\Aranya\data\audio\sample_audio\sqtbul1\XC537496.ogg,9.0,12.0,Hypsipetes ganeesa_Square-tailed Bulbul,0.8321621,Hypsipetes ganeesa,Square-tailed Bulbul,sqtbul1/XC537496.ogg
-C:\Users\Mahesh\Downloads\Aranya\data\audio\sample_audio\sqtbul1\XC537496.ogg,12.0,15.0,Zosterops palpebrosus_Indian White-eye,0.18981025,Zosterops palpebrosus,Indian White-eye,sqtbul1/XC537496.ogg
-C:\Users\Mahesh\Downloads\Aranya\data\audio\sample_audio\sqtbul1\XC537496.ogg,15.0,18.0,Pyrrhula pyrrhula_Eurasian Bullfinch,0.09497667,Pyrrhula pyrrhula,Eurasian Bullfinch,sqtbul1/XC537496.ogg
-C:\Users\Mahesh\Downloads\Aranya\data\audio\sample_audio\sqtbul1\XC537496.ogg,18.0,21.0,Hypsipetes ganeesa_Square-tailed Bulbul,0.9388622,Hypsipetes ganeesa,Square-tailed Bulbul,sqtbul1/XC537496.ogg
-C:\Users\Mahesh\Downloads\Aranya\data\audio\sample_audio\sqtbul1\XC537496.ogg,18.0,21.0,Hypsipetes leucocephalus_Black Bulbul,0.11245749,Hypsipetes leucocephalus,Black Bulbul,sqtbul1/XC537496.ogg
-C:\Users\Mahesh\Downloads\Aranya\data\audio\sample_audio\sqtbul1\XC537496.ogg,21.0,21.816,Synallaxis cinerascens_Gray-bellied Spinetail,0.22231857,Synallaxis cinerascens,Gray-bellied Spinetail,sqtbul1/XC537496.ogg
-C:\Users\Mahesh\Downloads\Aranya\data\audio\sample_audio\sqtbul1\XC537496.ogg,21.0,21.816,Myrmophylax atrothorax_Black-throated Antbird,0.10492643,Myrmophylax atrothorax,Black-throated Antbird,sqtbul1/XC537496.ogg
-C:\Users\Mahesh\Downloads\Aranya\data\audio\sample_audio\sqtbul1\XC537496.ogg,21.0,21.816,Ptyonoprogne rupestris_Eurasian Crag-Martin,0.051078927,Ptyonoprogne rupestris,Eurasian Crag-Martin,sqtbul1/XC537496.ogg
-C:\Users\Mahesh\Downloads\Aranya\data\audio\sample_audio\sttwoo1\XC509720.ogg,0.0,3.0,Picus xanthopygaeus_Streak-throated Woodpecker,0.87510514,Picus xanthopygaeus,Streak-throated Woodpecker,sttwoo1/XC509720.ogg
-C:\Users\Mahesh\Downloads\Aranya\data\audio\sample_audio\sttwoo1\XC509720.ogg,3.0,6.0,Picus xanthopygaeus_Streak-throated Woodpecker,0.9509105,Picus xanthopygaeus,Streak-throated Woodpecker,sttwoo1/XC509720.ogg
-C:\Users\Mahesh\Downloads\Aranya\data\audio\sample_audio\sttwoo1\XC509720.ogg,3.0,6.0,Picus vittatus_Laced Woodpecker,0.15397944,Picus vittatus,Laced Woodpecker,sttwoo1/XC509720.ogg
-C:\Users\Mahesh\Downloads\Aranya\data\audio\sample_audio\sttwoo1\XC509720.ogg,6.0,9.0,Picus xanthopygaeus_Streak-throated Woodpecker,0.7662416,Picus xanthopygaeus,Streak-throated Woodpecker,sttwoo1/XC509720.ogg
-C:\Users\Mahesh\Downloads\Aranya\data\audio\sample_audio\sttwoo1\XC509720.ogg,6.0,9.0,Picus vittatus_Laced Woodpecker,0.06437587,Picus vittatus,Laced Woodpecker,sttwoo1/XC509720.ogg
-C:\Users\Mahesh\Downloads\Aranya\data\audio\sample_audio\sttwoo1\XC509720.ogg,9.0,12.0,Picus xanthopygaeus_Streak-throated Woodpecker,0.88955873,Picus xanthopygaeus,Streak-throated Woodpecker,sttwoo1/XC509720.ogg
-C:\Users\Mahesh\Downloads\Aranya\data\audio\sample_audio\sttwoo1\XC509720.ogg,9.0,12.0,Picus vittatus_Laced Woodpecker,0.18422766,Picus vittatus,Laced Woodpecker,sttwoo1/XC509720.ogg
-C:\Users\Mahesh\Downloads\Aranya\data\audio\sample_audio\sttwoo1\XC509720.ogg,12.0,15.0,Picus xanthopygaeus_Streak-throated Woodpecker,0.9760147,Picus xanthopygaeus,Streak-throated Woodpecker,sttwoo1/XC509720.ogg
-C:\Users\Mahesh\Downloads\Aranya\data\audio\sample_audio\sttwoo1\XC509720.ogg,12.0,15.0,Dendrocopos leucotos_White-backed Woodpecker,0.30164766,Dendrocopos leucotos,White-backed Woodpecker,sttwoo1/XC509720.ogg
-C:\Users\Mahesh\Downloads\Aranya\data\audio\sample_audio\sttwoo1\XC509720.ogg,12.0,15.0,Picus vittatus_Laced Woodpecker,0.25344837,Picus vittatus,Laced Woodpecker,sttwoo1/XC509720.ogg
-C:\Users\Mahesh\Downloads\Aranya\data\audio\sample_audio\sttwoo1\XC509720.ogg,15.0,18.0,Picus xanthopygaeus_Streak-throated Woodpecker,0.6573062,Picus xanthopygaeus,Streak-throated Woodpecker,sttwoo1/XC509720.ogg
-C:\Users\Mahesh\Downloads\Aranya\data\audio\sample_audio\sttwoo1\XC509720.ogg,18.0,21.0,Picus xanthopygaeus_Streak-throated Woodpecker,0.74538213,Picus xanthopygaeus,Streak-throated Woodpecker,sttwoo1/XC509720.ogg
-C:\Users\Mahesh\Downloads\Aranya\data\audio\sample_audio\sttwoo1\XC509720.ogg,18.0,21.0,Picus vittatus_Laced Woodpecker,0.19706066,Picus vittatus,Laced Woodpecker,sttwoo1/XC509720.ogg
-C:\Users\Mahesh\Downloads\Aranya\data\audio\sample_audio\sttwoo1\XC509720.ogg,21.0,24.0,Picus xanthopygaeus_Streak-throated Woodpecker,0.84562343,Picus xanthopygaeus,Streak-throated Woodpecker,sttwoo1/XC509720.ogg
-C:\Users\Mahesh\Downloads\Aranya\data\audio\sample_audio\sttwoo1\XC509720.ogg,21.0,24.0,Dendrocopos leucotos_White-backed Woodpecker,0.46567678,Dendrocopos leucotos,White-backed Woodpecker,sttwoo1/XC509720.ogg
-C:\Users\Mahesh\Downloads\Aranya\data\audio\sample_audio\sttwoo1\XC509720.ogg,21.0,24.0,Picus vittatus_Laced Woodpecker,0.44262344,Picus vittatus,Laced Woodpecker,sttwoo1/XC509720.ogg
-C:\Users\Mahesh\Downloads\Aranya\data\audio\sample_audio\sttwoo1\XC509720.ogg,24.0,26.712,Picus xanthopygaeus_Streak-throated Woodpecker,0.93415266,Picus xanthopygaeus,Streak-throated Woodpecker,sttwoo1/XC509720.ogg
-C:\Users\Mahesh\Downloads\Aranya\data\audio\sample_audio\sttwoo1\XC509720.ogg,24.0,26.712,Picus vittatus_Laced Woodpecker,0.21539825,Picus vittatus,Laced Woodpecker,sttwoo1/XC509720.ogg
-C:\Users\Mahesh\Downloads\Aranya\data\audio\sample_audio\whbbul2\XC366608.ogg,0.0,3.0,Pycnonotus luteolus_White-browed Bulbul,0.71003884,Pycnonotus luteolus,White-browed Bulbul,whbbul2/XC366608.ogg
-C:\Users\Mahesh\Downloads\Aranya\data\audio\sample_audio\whbbul2\XC366608.ogg,3.0,6.0,Pycnonotus luteolus_White-browed Bulbul,0.51685965,Pycnonotus luteolus,White-browed Bulbul,whbbul2/XC366608.ogg
+bkskit1/XC762276.ogg,0.0,3.0,Pyrrhula pyrrhula_Eurasian Bullfinch,0.0806604,Pyrrhula pyrrhula,Eurasian Bullfinch,bkskit1/XC762276.ogg
+bkskit1/XC762276.ogg,0.0,3.0,Rallus aquaticus_Water Rail,0.060404263,Rallus aquaticus,Water Rail,bkskit1/XC762276.ogg
+bkskit1/XC762276.ogg,6.0,8.472,Rallus aquaticus_Water Rail,0.70995015,Rallus aquaticus,Water Rail,bkskit1/XC762276.ogg
+bkskit1/XC762276.ogg,6.0,8.472,Rallus indicus_Brown-cheeked Rail,0.14941569,Rallus indicus,Brown-cheeked Rail,bkskit1/XC762276.ogg
+cohcuc1/XC382501.ogg,0.0,3.0,Hierococcyx varius_Common Hawk-Cuckoo,0.9984805,Hierococcyx varius,Common Hawk-Cuckoo,cohcuc1/XC382501.ogg
+cohcuc1/XC382501.ogg,0.0,3.0,Hierococcyx sparverioides_Large Hawk-Cuckoo,0.104496926,Hierococcyx sparverioides,Large Hawk-Cuckoo,cohcuc1/XC382501.ogg
+cohcuc1/XC382501.ogg,3.0,6.0,Hierococcyx varius_Common Hawk-Cuckoo,0.98062974,Hierococcyx varius,Common Hawk-Cuckoo,cohcuc1/XC382501.ogg
+cohcuc1/XC382501.ogg,3.0,6.0,Hierococcyx bocki_Dark Hawk-Cuckoo,0.11692075,Hierococcyx bocki,Dark Hawk-Cuckoo,cohcuc1/XC382501.ogg
+cohcuc1/XC382501.ogg,3.0,6.0,Cacomantis sonneratii_Banded Bay Cuckoo,0.1088985,Cacomantis sonneratii,Banded Bay Cuckoo,cohcuc1/XC382501.ogg
+cohcuc1/XC382501.ogg,3.0,6.0,Hierococcyx sparverioides_Large Hawk-Cuckoo,0.05577075,Hierococcyx sparverioides,Large Hawk-Cuckoo,cohcuc1/XC382501.ogg
+cohcuc1/XC382501.ogg,6.0,9.0,Hierococcyx varius_Common Hawk-Cuckoo,0.99311054,Hierococcyx varius,Common Hawk-Cuckoo,cohcuc1/XC382501.ogg
+cohcuc1/XC382501.ogg,9.0,12.0,Hierococcyx varius_Common Hawk-Cuckoo,0.98372597,Hierococcyx varius,Common Hawk-Cuckoo,cohcuc1/XC382501.ogg
+cohcuc1/XC382501.ogg,12.0,15.0,Hierococcyx varius_Common Hawk-Cuckoo,0.9965348,Hierococcyx varius,Common Hawk-Cuckoo,cohcuc1/XC382501.ogg
+cohcuc1/XC382501.ogg,15.0,18.0,Hierococcyx varius_Common Hawk-Cuckoo,0.99775225,Hierococcyx varius,Common Hawk-Cuckoo,cohcuc1/XC382501.ogg
+cohcuc1/XC382501.ogg,18.0,21.0,Hierococcyx varius_Common Hawk-Cuckoo,0.699352,Hierococcyx varius,Common Hawk-Cuckoo,cohcuc1/XC382501.ogg
+cohcuc1/XC382501.ogg,18.0,21.0,Hierococcyx bocki_Dark Hawk-Cuckoo,0.1959242,Hierococcyx bocki,Dark Hawk-Cuckoo,cohcuc1/XC382501.ogg
+cohcuc1/XC382501.ogg,18.0,21.0,Dactylortyx thoracicus_Singing Quail,0.053380344,Dactylortyx thoracicus,Singing Quail,cohcuc1/XC382501.ogg
+cohcuc1/XC382501.ogg,21.0,24.0,Hierococcyx varius_Common Hawk-Cuckoo,0.9834478,Hierococcyx varius,Common Hawk-Cuckoo,cohcuc1/XC382501.ogg
+cohcuc1/XC382501.ogg,24.0,27.0,Hierococcyx varius_Common Hawk-Cuckoo,0.18940236,Hierococcyx varius,Common Hawk-Cuckoo,cohcuc1/XC382501.ogg
+cohcuc1/XC382501.ogg,24.0,27.0,Hierococcyx sparverioides_Large Hawk-Cuckoo,0.15113704,Hierococcyx sparverioides,Large Hawk-Cuckoo,cohcuc1/XC382501.ogg
+cohcuc1/XC382501.ogg,27.0,30.0,Hierococcyx varius_Common Hawk-Cuckoo,0.8808493,Hierococcyx varius,Common Hawk-Cuckoo,cohcuc1/XC382501.ogg
+cohcuc1/XC382501.ogg,27.0,30.0,Garrulax leucolophus_White-crested Laughingthrush,0.16657142,Garrulax leucolophus,White-crested Laughingthrush,cohcuc1/XC382501.ogg
+cohcuc1/XC382501.ogg,27.0,30.0,Garrulax monileger_Lesser Necklaced Laughingthrush,0.1356217,Garrulax monileger,Lesser Necklaced Laughingthrush,cohcuc1/XC382501.ogg
+cohcuc1/XC382501.ogg,27.0,30.0,Myophonus horsfieldii_Malabar Whistling-Thrush,0.11372583,Myophonus horsfieldii,Malabar Whistling-Thrush,cohcuc1/XC382501.ogg
+cohcuc1/XC382501.ogg,27.0,30.0,Dicrurus paradiseus_Greater Racket-tailed Drongo,0.05728657,Dicrurus paradiseus,Greater Racket-tailed Drongo,cohcuc1/XC382501.ogg
+cohcuc1/XC382501.ogg,30.0,33.0,Hierococcyx varius_Common Hawk-Cuckoo,0.9993456,Hierococcyx varius,Common Hawk-Cuckoo,cohcuc1/XC382501.ogg
+cohcuc1/XC382501.ogg,33.0,36.0,Hierococcyx varius_Common Hawk-Cuckoo,0.5098558,Hierococcyx varius,Common Hawk-Cuckoo,cohcuc1/XC382501.ogg
+cohcuc1/XC382501.ogg,33.0,36.0,Copsychus luzoniensis_White-browed Shama,0.14906515,Copsychus luzoniensis,White-browed Shama,cohcuc1/XC382501.ogg
+cohcuc1/XC382501.ogg,33.0,36.0,Turdus merula_Eurasian Blackbird,0.056607485,Turdus merula,Eurasian Blackbird,cohcuc1/XC382501.ogg
+cohcuc1/XC382501.ogg,36.0,39.0,Hierococcyx varius_Common Hawk-Cuckoo,0.9919377,Hierococcyx varius,Common Hawk-Cuckoo,cohcuc1/XC382501.ogg
+cohcuc1/XC382501.ogg,39.0,42.0,Hierococcyx varius_Common Hawk-Cuckoo,0.9816613,Hierococcyx varius,Common Hawk-Cuckoo,cohcuc1/XC382501.ogg
+cohcuc1/XC382501.ogg,42.0,45.0,Hierococcyx varius_Common Hawk-Cuckoo,0.9995161,Hierococcyx varius,Common Hawk-Cuckoo,cohcuc1/XC382501.ogg
+cohcuc1/XC382501.ogg,45.0,48.0,Hierococcyx varius_Common Hawk-Cuckoo,0.4710773,Hierococcyx varius,Common Hawk-Cuckoo,cohcuc1/XC382501.ogg
+cohcuc1/XC382501.ogg,45.0,48.0,Hierococcyx sparverioides_Large Hawk-Cuckoo,0.05917095,Hierococcyx sparverioides,Large Hawk-Cuckoo,cohcuc1/XC382501.ogg
+cohcuc1/XC382501.ogg,48.0,51.0,Hierococcyx varius_Common Hawk-Cuckoo,0.8850331,Hierococcyx varius,Common Hawk-Cuckoo,cohcuc1/XC382501.ogg
+cohcuc1/XC382501.ogg,51.0,54.0,Hierococcyx varius_Common Hawk-Cuckoo,0.96122843,Hierococcyx varius,Common Hawk-Cuckoo,cohcuc1/XC382501.ogg
+cohcuc1/XC382501.ogg,51.0,54.0,Hierococcyx sparverioides_Large Hawk-Cuckoo,0.08271281,Hierococcyx sparverioides,Large Hawk-Cuckoo,cohcuc1/XC382501.ogg
+cohcuc1/XC382501.ogg,51.0,54.0,Geokichla citrina_Orange-headed Thrush,0.06890106,Geokichla citrina,Orange-headed Thrush,cohcuc1/XC382501.ogg
+cohcuc1/XC382501.ogg,54.0,57.0,Hierococcyx varius_Common Hawk-Cuckoo,0.9777479,Hierococcyx varius,Common Hawk-Cuckoo,cohcuc1/XC382501.ogg
+cohcuc1/XC382501.ogg,54.0,57.0,Hierococcyx sparverioides_Large Hawk-Cuckoo,0.051139485,Hierococcyx sparverioides,Large Hawk-Cuckoo,cohcuc1/XC382501.ogg
+cohcuc1/XC382501.ogg,57.0,60.0,Hierococcyx varius_Common Hawk-Cuckoo,0.90827745,Hierococcyx varius,Common Hawk-Cuckoo,cohcuc1/XC382501.ogg
+cohcuc1/XC382501.ogg,57.0,60.0,Garrulax leucolophus_White-crested Laughingthrush,0.0870322,Garrulax leucolophus,White-crested Laughingthrush,cohcuc1/XC382501.ogg
+cohcuc1/XC382501.ogg,57.0,60.0,Hierococcyx sparverioides_Large Hawk-Cuckoo,0.06214674,Hierococcyx sparverioides,Large Hawk-Cuckoo,cohcuc1/XC382501.ogg
+cohcuc1/XC382501.ogg,60.0,63.0,Hierococcyx varius_Common Hawk-Cuckoo,0.96708137,Hierococcyx varius,Common Hawk-Cuckoo,cohcuc1/XC382501.ogg
+cohcuc1/XC382501.ogg,60.0,63.0,Geokichla citrina_Orange-headed Thrush,0.053914398,Geokichla citrina,Orange-headed Thrush,cohcuc1/XC382501.ogg
+cohcuc1/XC382501.ogg,63.0,66.0,Hierococcyx varius_Common Hawk-Cuckoo,0.99881506,Hierococcyx varius,Common Hawk-Cuckoo,cohcuc1/XC382501.ogg
+cohcuc1/XC382501.ogg,66.0,69.0,Hierococcyx varius_Common Hawk-Cuckoo,0.79743916,Hierococcyx varius,Common Hawk-Cuckoo,cohcuc1/XC382501.ogg
+cohcuc1/XC382501.ogg,66.0,69.0,Hierococcyx sparverioides_Large Hawk-Cuckoo,0.3465172,Hierococcyx sparverioides,Large Hawk-Cuckoo,cohcuc1/XC382501.ogg
+cohcuc1/XC382501.ogg,69.0,72.0,Cacomantis sonneratii_Banded Bay Cuckoo,0.09871812,Cacomantis sonneratii,Banded Bay Cuckoo,cohcuc1/XC382501.ogg
+cohcuc1/XC382501.ogg,72.0,73.168,Cyphorhinus arada_Musician Wren,0.077545844,Cyphorhinus arada,Musician Wren,cohcuc1/XC382501.ogg
+crseag1/XC762275.ogg,0.0,3.0,Spilornis cheela_Crested Serpent-Eagle,0.79008037,Spilornis cheela,Crested Serpent-Eagle,crseag1/XC762275.ogg
+crseag1/XC762275.ogg,0.0,3.0,Spizaetus tyrannus_Black Hawk-Eagle,0.12294646,Spizaetus tyrannus,Black Hawk-Eagle,crseag1/XC762275.ogg
+crseag1/XC762275.ogg,3.0,6.0,Spilornis cheela_Crested Serpent-Eagle,0.99067885,Spilornis cheela,Crested Serpent-Eagle,crseag1/XC762275.ogg
+crseag1/XC762275.ogg,6.0,9.0,Allonemobius walkeri_Walker's Ground Cricket,0.91409045,Allonemobius walkeri,Walker's Ground Cricket,crseag1/XC762275.ogg
+crseag1/XC762275.ogg,9.0,12.0,Spilornis cheela_Crested Serpent-Eagle,0.98134667,Spilornis cheela,Crested Serpent-Eagle,crseag1/XC762275.ogg
+crseag1/XC762275.ogg,9.0,12.0,Allonemobius walkeri_Walker's Ground Cricket,0.46758687,Allonemobius walkeri,Walker's Ground Cricket,crseag1/XC762275.ogg
+crseag1/XC762275.ogg,9.0,12.0,Spizaetus tyrannus_Black Hawk-Eagle,0.19531988,Spizaetus tyrannus,Black Hawk-Eagle,crseag1/XC762275.ogg
+crseag1/XC762275.ogg,9.0,12.0,Spizaetus ornatus_Ornate Hawk-Eagle,0.07674003,Spizaetus ornatus,Ornate Hawk-Eagle,crseag1/XC762275.ogg
+crseag1/XC762275.ogg,9.0,12.0,Geranoaetus melanoleucus_Black-chested Buzzard-Eagle,0.07569728,Geranoaetus melanoleucus,Black-chested Buzzard-Eagle,crseag1/XC762275.ogg
+crseag1/XC762275.ogg,12.0,15.0,Spilornis cheela_Crested Serpent-Eagle,0.9424303,Spilornis cheela,Crested Serpent-Eagle,crseag1/XC762275.ogg
+crseag1/XC762275.ogg,12.0,15.0,Allonemobius walkeri_Walker's Ground Cricket,0.3889666,Allonemobius walkeri,Walker's Ground Cricket,crseag1/XC762275.ogg
+crseag1/XC762275.ogg,12.0,15.0,Spizaetus ornatus_Ornate Hawk-Eagle,0.056686684,Spizaetus ornatus,Ornate Hawk-Eagle,crseag1/XC762275.ogg
+crseag1/XC762275.ogg,15.0,18.0,Spilornis cheela_Crested Serpent-Eagle,0.58544767,Spilornis cheela,Crested Serpent-Eagle,crseag1/XC762275.ogg
+crseag1/XC762275.ogg,15.0,18.0,Spizaetus tyrannus_Black Hawk-Eagle,0.5494825,Spizaetus tyrannus,Black Hawk-Eagle,crseag1/XC762275.ogg
+crseag1/XC762275.ogg,15.0,18.0,Nisaetus cirrhatus_Changeable Hawk-Eagle,0.38227928,Nisaetus cirrhatus,Changeable Hawk-Eagle,crseag1/XC762275.ogg
+crseag1/XC762275.ogg,18.0,21.0,Spilornis cheela_Crested Serpent-Eagle,0.8532002,Spilornis cheela,Crested Serpent-Eagle,crseag1/XC762275.ogg
+crseag1/XC762275.ogg,18.0,21.0,Spizaetus ornatus_Ornate Hawk-Eagle,0.057220593,Spizaetus ornatus,Ornate Hawk-Eagle,crseag1/XC762275.ogg
+crseag1/XC762275.ogg,18.0,21.0,Burhinus capensis_Spotted Thick-knee,0.050668437,Burhinus capensis,Spotted Thick-knee,crseag1/XC762275.ogg
+crseag1/XC762275.ogg,21.0,24.0,Allonemobius walkeri_Walker's Ground Cricket,0.40116125,Allonemobius walkeri,Walker's Ground Cricket,crseag1/XC762275.ogg
+crseag1/XC762275.ogg,21.0,24.0,Spilornis cheela_Crested Serpent-Eagle,0.06479208,Spilornis cheela,Crested Serpent-Eagle,crseag1/XC762275.ogg
+crseag1/XC762275.ogg,21.0,24.0,Myiarchus swainsoni_Swainson's Flycatcher,0.054834023,Myiarchus swainsoni,Swainson's Flycatcher,crseag1/XC762275.ogg
+crseag1/XC762275.ogg,24.0,27.0,Spilornis cheela_Crested Serpent-Eagle,0.87293196,Spilornis cheela,Crested Serpent-Eagle,crseag1/XC762275.ogg
+crseag1/XC762275.ogg,24.0,27.0,Spizaetus ornatus_Ornate Hawk-Eagle,0.06093596,Spizaetus ornatus,Ornate Hawk-Eagle,crseag1/XC762275.ogg
+crseag1/XC762275.ogg,27.0,30.0,Spilornis cheela_Crested Serpent-Eagle,0.91929525,Spilornis cheela,Crested Serpent-Eagle,crseag1/XC762275.ogg
+crseag1/XC762275.ogg,27.0,30.0,Allonemobius walkeri_Walker's Ground Cricket,0.3481001,Allonemobius walkeri,Walker's Ground Cricket,crseag1/XC762275.ogg
+crseag1/XC762275.ogg,30.0,33.0,Allonemobius walkeri_Walker's Ground Cricket,0.87646407,Allonemobius walkeri,Walker's Ground Cricket,crseag1/XC762275.ogg
+crseag1/XC762275.ogg,33.0,35.352,Spilornis cheela_Crested Serpent-Eagle,0.98567975,Spilornis cheela,Crested Serpent-Eagle,crseag1/XC762275.ogg
+crseag1/XC762275.ogg,33.0,35.352,Spizaetus tyrannus_Black Hawk-Eagle,0.20773907,Spizaetus tyrannus,Black Hawk-Eagle,crseag1/XC762275.ogg
+emedov2/XC743683.ogg,0.0,3.0,Bubo bubo_Eurasian Eagle-Owl,0.13601598,Bubo bubo,Eurasian Eagle-Owl,emedov2/XC743683.ogg
+emedov2/XC743683.ogg,0.0,3.0,Strix uralensis_Ural Owl,0.07977334,Strix uralensis,Ural Owl,emedov2/XC743683.ogg
+emedov2/XC743683.ogg,0.0,3.0,Aegolius acadicus_Northern Saw-whet Owl,0.057509143,Aegolius acadicus,Northern Saw-whet Owl,emedov2/XC743683.ogg
+emedov2/XC743683.ogg,3.0,6.0,Chalcophaps indica_Asian Emerald Dove,0.63022923,Chalcophaps indica,Asian Emerald Dove,emedov2/XC743683.ogg
+emedov2/XC743683.ogg,3.0,6.0,Patagioenas speciosa_Scaled Pigeon,0.0660906,Patagioenas speciosa,Scaled Pigeon,emedov2/XC743683.ogg
+emedov2/XC743683.ogg,6.0,9.0,Chalcophaps indica_Asian Emerald Dove,0.79850626,Chalcophaps indica,Asian Emerald Dove,emedov2/XC743683.ogg
+emedov2/XC743683.ogg,6.0,9.0,Asio otus_Long-eared Owl,0.12150125,Asio otus,Long-eared Owl,emedov2/XC743683.ogg
+emedov2/XC743683.ogg,6.0,9.0,Geotrygon montana_Ruddy Quail-Dove,0.08899596,Geotrygon montana,Ruddy Quail-Dove,emedov2/XC743683.ogg
+emedov2/XC743683.ogg,6.0,9.0,Patagioenas speciosa_Scaled Pigeon,0.08394145,Patagioenas speciosa,Scaled Pigeon,emedov2/XC743683.ogg
+emedov2/XC743683.ogg,6.0,9.0,Leptotila verreauxi_White-tipped Dove,0.07740896,Leptotila verreauxi,White-tipped Dove,emedov2/XC743683.ogg
+emedov2/XC743683.ogg,9.0,12.0,Chalcophaps indica_Asian Emerald Dove,0.9210881,Chalcophaps indica,Asian Emerald Dove,emedov2/XC743683.ogg
+emedov2/XC743683.ogg,9.0,12.0,Patagioenas speciosa_Scaled Pigeon,0.11244785,Patagioenas speciosa,Scaled Pigeon,emedov2/XC743683.ogg
+emedov2/XC743683.ogg,9.0,12.0,Geotrygon montana_Ruddy Quail-Dove,0.07860119,Geotrygon montana,Ruddy Quail-Dove,emedov2/XC743683.ogg
+emedov2/XC743683.ogg,9.0,12.0,Leptotila verreauxi_White-tipped Dove,0.060106255,Leptotila verreauxi,White-tipped Dove,emedov2/XC743683.ogg
+emedov2/XC743683.ogg,12.0,15.0,Chalcophaps indica_Asian Emerald Dove,0.21819842,Chalcophaps indica,Asian Emerald Dove,emedov2/XC743683.ogg
+emedov2/XC743683.ogg,12.0,15.0,Geotrygon montana_Ruddy Quail-Dove,0.17694163,Geotrygon montana,Ruddy Quail-Dove,emedov2/XC743683.ogg
+emedov2/XC743683.ogg,12.0,15.0,Strix leptogrammica_Brown Wood-Owl,0.1707579,Strix leptogrammica,Brown Wood-Owl,emedov2/XC743683.ogg
+emedov2/XC743683.ogg,12.0,15.0,Bubo africanus_Spotted Eagle-Owl,0.10373058,Bubo africanus,Spotted Eagle-Owl,emedov2/XC743683.ogg
+emedov2/XC743683.ogg,12.0,15.0,Bubo bubo_Eurasian Eagle-Owl,0.072854824,Bubo bubo,Eurasian Eagle-Owl,emedov2/XC743683.ogg
+emedov2/XC743683.ogg,15.0,18.0,Chalcophaps indica_Asian Emerald Dove,0.53519535,Chalcophaps indica,Asian Emerald Dove,emedov2/XC743683.ogg
+emedov2/XC743683.ogg,15.0,18.0,Bubo bubo_Eurasian Eagle-Owl,0.15318318,Bubo bubo,Eurasian Eagle-Owl,emedov2/XC743683.ogg
+emedov2/XC743683.ogg,15.0,18.0,Asio otus_Long-eared Owl,0.120977975,Asio otus,Long-eared Owl,emedov2/XC743683.ogg
+emedov2/XC743683.ogg,15.0,18.0,Leptotila verreauxi_White-tipped Dove,0.10882454,Leptotila verreauxi,White-tipped Dove,emedov2/XC743683.ogg
+emedov2/XC743683.ogg,15.0,18.0,Geotrygon montana_Ruddy Quail-Dove,0.09795389,Geotrygon montana,Ruddy Quail-Dove,emedov2/XC743683.ogg
+emedov2/XC743683.ogg,18.0,21.0,Chalcophaps indica_Asian Emerald Dove,0.6927725,Chalcophaps indica,Asian Emerald Dove,emedov2/XC743683.ogg
+emedov2/XC743683.ogg,18.0,21.0,Asio otus_Long-eared Owl,0.1652768,Asio otus,Long-eared Owl,emedov2/XC743683.ogg
+emedov2/XC743683.ogg,18.0,21.0,Leptotila verreauxi_White-tipped Dove,0.073479936,Leptotila verreauxi,White-tipped Dove,emedov2/XC743683.ogg
+emedov2/XC743683.ogg,18.0,21.0,Bubo bubo_Eurasian Eagle-Owl,0.06281689,Bubo bubo,Eurasian Eagle-Owl,emedov2/XC743683.ogg
+emedov2/XC743683.ogg,21.0,24.0,Chalcophaps indica_Asian Emerald Dove,0.8589314,Chalcophaps indica,Asian Emerald Dove,emedov2/XC743683.ogg
+emedov2/XC743683.ogg,21.0,24.0,Patagioenas speciosa_Scaled Pigeon,0.105327345,Patagioenas speciosa,Scaled Pigeon,emedov2/XC743683.ogg
+emedov2/XC743683.ogg,21.0,24.0,Asio otus_Long-eared Owl,0.087190695,Asio otus,Long-eared Owl,emedov2/XC743683.ogg
+emedov2/XC743683.ogg,21.0,24.0,Patagioenas araucana_Chilean Pigeon,0.06194842,Patagioenas araucana,Chilean Pigeon,emedov2/XC743683.ogg
+emedov2/XC743683.ogg,21.0,24.0,Leptotila verreauxi_White-tipped Dove,0.060441528,Leptotila verreauxi,White-tipped Dove,emedov2/XC743683.ogg
+emedov2/XC743683.ogg,24.0,27.0,Chalcophaps indica_Asian Emerald Dove,0.9122326,Chalcophaps indica,Asian Emerald Dove,emedov2/XC743683.ogg
+emedov2/XC743683.ogg,24.0,27.0,Patagioenas speciosa_Scaled Pigeon,0.08252324,Patagioenas speciosa,Scaled Pigeon,emedov2/XC743683.ogg
+emedov2/XC743683.ogg,24.0,27.0,Asio otus_Long-eared Owl,0.07566392,Asio otus,Long-eared Owl,emedov2/XC743683.ogg
+emedov2/XC743683.ogg,24.0,27.0,Geotrygon montana_Ruddy Quail-Dove,0.07520882,Geotrygon montana,Ruddy Quail-Dove,emedov2/XC743683.ogg
+emedov2/XC743683.ogg,24.0,27.0,Leptotila verreauxi_White-tipped Dove,0.053774677,Leptotila verreauxi,White-tipped Dove,emedov2/XC743683.ogg
+emedov2/XC743683.ogg,27.0,28.008,Ducula aenea_Green Imperial-Pigeon,0.053223923,Ducula aenea,Green Imperial-Pigeon,emedov2/XC743683.ogg
+goflea1/XC537761.ogg,0.0,3.0,Chloropsis aurifrons_Golden-fronted Leafbird,0.16383436,Chloropsis aurifrons,Golden-fronted Leafbird,goflea1/XC537761.ogg
+goflea1/XC537761.ogg,3.0,6.0,Dicrurus leucophaeus_Ashy Drongo,0.48522374,Dicrurus leucophaeus,Ashy Drongo,goflea1/XC537761.ogg
+goflea1/XC537761.ogg,9.0,12.0,Orthotomus sutorius_Common Tailorbird,0.2884005,Orthotomus sutorius,Common Tailorbird,goflea1/XC537761.ogg
+goflea1/XC537761.ogg,9.0,12.0,Vireo huttoni_Hutton's Vireo,0.12783013,Vireo huttoni,Hutton's Vireo,goflea1/XC537761.ogg
+goflea1/XC537761.ogg,12.0,15.0,Copsychus saularis_Oriental Magpie-Robin,0.1943137,Copsychus saularis,Oriental Magpie-Robin,goflea1/XC537761.ogg
+goflea1/XC537761.ogg,12.0,15.0,Phoenicurus leucocephalus_White-capped Redstart,0.10205626,Phoenicurus leucocephalus,White-capped Redstart,goflea1/XC537761.ogg
+goflea1/XC537761.ogg,15.0,18.0,Dicrurus caerulescens_White-bellied Drongo,0.565571,Dicrurus caerulescens,White-bellied Drongo,goflea1/XC537761.ogg
+goflea1/XC537761.ogg,15.0,18.0,Dicrurus adsimilis_Fork-tailed Drongo,0.16534543,Dicrurus adsimilis,Fork-tailed Drongo,goflea1/XC537761.ogg
+goflea1/XC537761.ogg,15.0,18.0,Dicrurus leucophaeus_Ashy Drongo,0.12190089,Dicrurus leucophaeus,Ashy Drongo,goflea1/XC537761.ogg
+goflea1/XC537761.ogg,15.0,18.0,Chloropsis aurifrons_Golden-fronted Leafbird,0.10720025,Chloropsis aurifrons,Golden-fronted Leafbird,goflea1/XC537761.ogg
+goflea1/XC537761.ogg,15.0,18.0,Chloropsis jerdoni_Jerdon's Leafbird,0.09865732,Chloropsis jerdoni,Jerdon's Leafbird,goflea1/XC537761.ogg
+goflea1/XC537761.ogg,18.0,21.0,Chloropsis aurifrons_Golden-fronted Leafbird,0.18981056,Chloropsis aurifrons,Golden-fronted Leafbird,goflea1/XC537761.ogg
+goflea1/XC537761.ogg,18.0,21.0,Dicrurus leucophaeus_Ashy Drongo,0.1175592,Dicrurus leucophaeus,Ashy Drongo,goflea1/XC537761.ogg
+goflea1/XC537761.ogg,18.0,21.0,Chloropsis jerdoni_Jerdon's Leafbird,0.06576542,Chloropsis jerdoni,Jerdon's Leafbird,goflea1/XC537761.ogg
+goflea1/XC537761.ogg,24.0,27.0,Phylloscopus sindianus_Mountain Chiffchaff,0.11097825,Phylloscopus sindianus,Mountain Chiffchaff,goflea1/XC537761.ogg
+goflea1/XC537761.ogg,24.0,27.0,Phylloscopus collybita_Common Chiffchaff,0.09638355,Phylloscopus collybita,Common Chiffchaff,goflea1/XC537761.ogg
+goflea1/XC537761.ogg,24.0,27.0,Luscinia luscinia_Thrush Nightingale,0.075378194,Luscinia luscinia,Thrush Nightingale,goflea1/XC537761.ogg
+goflea1/XC537761.ogg,24.0,27.0,Camptostoma imberbe_Northern Beardless-Tyrannulet,0.051674303,Camptostoma imberbe,Northern Beardless-Tyrannulet,goflea1/XC537761.ogg
+goflea1/XC537761.ogg,27.0,30.0,Chloropsis aurifrons_Golden-fronted Leafbird,0.64534396,Chloropsis aurifrons,Golden-fronted Leafbird,goflea1/XC537761.ogg
+goflea1/XC537761.ogg,27.0,30.0,Chloropsis jerdoni_Jerdon's Leafbird,0.12143806,Chloropsis jerdoni,Jerdon's Leafbird,goflea1/XC537761.ogg
+goflea1/XC537761.ogg,27.0,30.0,Dicrurus leucophaeus_Ashy Drongo,0.085169844,Dicrurus leucophaeus,Ashy Drongo,goflea1/XC537761.ogg
+goflea1/XC537761.ogg,30.0,33.0,Dicrurus leucophaeus_Ashy Drongo,0.33870035,Dicrurus leucophaeus,Ashy Drongo,goflea1/XC537761.ogg
+goflea1/XC537761.ogg,30.0,33.0,Chloropsis aurifrons_Golden-fronted Leafbird,0.25930533,Chloropsis aurifrons,Golden-fronted Leafbird,goflea1/XC537761.ogg
+goflea1/XC537761.ogg,33.0,36.0,Vireo vicinior_Gray Vireo,0.21575986,Vireo vicinior,Gray Vireo,goflea1/XC537761.ogg
+goflea1/XC537761.ogg,33.0,36.0,Melaniparus rufiventris_Rufous-bellied Tit,0.17713816,Melaniparus rufiventris,Rufous-bellied Tit,goflea1/XC537761.ogg
+goflea1/XC537761.ogg,33.0,36.0,Vireo plumbeus_Plumbeous Vireo,0.11348448,Vireo plumbeus,Plumbeous Vireo,goflea1/XC537761.ogg
+goflea1/XC537761.ogg,33.0,36.0,Chloropsis aurifrons_Golden-fronted Leafbird,0.05920982,Chloropsis aurifrons,Golden-fronted Leafbird,goflea1/XC537761.ogg
+goflea1/XC537761.ogg,39.0,42.0,Dicrurus leucophaeus_Ashy Drongo,0.59027135,Dicrurus leucophaeus,Ashy Drongo,goflea1/XC537761.ogg
+goflea1/XC537761.ogg,39.0,42.0,Chloropsis aurifrons_Golden-fronted Leafbird,0.17811762,Chloropsis aurifrons,Golden-fronted Leafbird,goflea1/XC537761.ogg
+goflea1/XC537761.ogg,39.0,42.0,Dicrurus macrocercus_Black Drongo,0.07746139,Dicrurus macrocercus,Black Drongo,goflea1/XC537761.ogg
+goflea1/XC537761.ogg,39.0,42.0,Chloropsis jerdoni_Jerdon's Leafbird,0.0663751,Chloropsis jerdoni,Jerdon's Leafbird,goflea1/XC537761.ogg
+goflea1/XC537761.ogg,39.0,42.0,Dicrurus caerulescens_White-bellied Drongo,0.065872,Dicrurus caerulescens,White-bellied Drongo,goflea1/XC537761.ogg
+goflea1/XC537761.ogg,42.0,43.68,Toxostoma lecontei_LeConte's Thrasher,0.52790314,Toxostoma lecontei,LeConte's Thrasher,goflea1/XC537761.ogg
+goflea1/XC537761.ogg,42.0,43.68,Paroaria coronata_Red-crested Cardinal,0.09196409,Paroaria coronata,Red-crested Cardinal,goflea1/XC537761.ogg
+grefla1/XC665712.ogg,0.0,3.0,Chrysocolaptes guttacristatus_Greater Flameback,0.9995147,Chrysocolaptes guttacristatus,Greater Flameback,grefla1/XC665712.ogg
+grefla1/XC665712.ogg,3.0,6.0,Chrysocolaptes guttacristatus_Greater Flameback,0.52380943,Chrysocolaptes guttacristatus,Greater Flameback,grefla1/XC665712.ogg
+grefla1/XC665712.ogg,3.0,6.0,Gracula indica_Southern Hill Myna,0.12787569,Gracula indica,Southern Hill Myna,grefla1/XC665712.ogg
+grefla1/XC665712.ogg,3.0,6.0,Psilopogon viridis_White-cheeked Barbet,0.08825223,Psilopogon viridis,White-cheeked Barbet,grefla1/XC665712.ogg
+grefla1/XC665712.ogg,3.0,6.0,Dendrocitta leucogastra_White-bellied Treepie,0.055390205,Dendrocitta leucogastra,White-bellied Treepie,grefla1/XC665712.ogg
+grefla1/XC665712.ogg,6.0,9.0,Psilopogon viridis_White-cheeked Barbet,0.29328638,Psilopogon viridis,White-cheeked Barbet,grefla1/XC665712.ogg
+grefla1/XC665712.ogg,9.0,12.0,Ducula badia_Mountain Imperial-Pigeon,0.083019555,Ducula badia,Mountain Imperial-Pigeon,grefla1/XC665712.ogg
+grefla1/XC665712.ogg,9.0,12.0,Ducula aenea_Green Imperial-Pigeon,0.058820207,Ducula aenea,Green Imperial-Pigeon,grefla1/XC665712.ogg
+grefla1/XC665712.ogg,12.0,15.0,Euptilotis neoxenus_Eared Quetzal,0.1052984,Euptilotis neoxenus,Eared Quetzal,grefla1/XC665712.ogg
+grefla1/XC665712.ogg,12.0,15.0,Glaucidium castanotum_Chestnut-backed Owlet,0.05205437,Glaucidium castanotum,Chestnut-backed Owlet,grefla1/XC665712.ogg
+grefla1/XC665712.ogg,15.0,18.0,Chrysocolaptes guttacristatus_Greater Flameback,0.99977046,Chrysocolaptes guttacristatus,Greater Flameback,grefla1/XC665712.ogg
+grefla1/XC665712.ogg,18.0,20.64,Chrysocolaptes guttacristatus_Greater Flameback,0.9951965,Chrysocolaptes guttacristatus,Greater Flameback,grefla1/XC665712.ogg
+grejun2/XC603117.ogg,0.0,3.0,Gallus sonneratii_Gray Junglefowl,0.9955041,Gallus sonneratii,Gray Junglefowl,grejun2/XC603117.ogg
+grejun2/XC603117.ogg,3.0,5.7208123,Otus pamelae_Arabian Scops-Owl,0.08950378,Otus pamelae,Arabian Scops-Owl,grejun2/XC603117.ogg
+gryfra/XC406118.ogg,0.0,3.0,Ortygornis pondicerianus_Gray Francolin,0.98072046,Ortygornis pondicerianus,Gray Francolin,gryfra/XC406118.ogg
+gryfra/XC406118.ogg,3.0,5.642,Ortygornis pondicerianus_Gray Francolin,0.96293265,Ortygornis pondicerianus,Gray Francolin,gryfra/XC406118.ogg
+gryfra/XC406118.ogg,3.0,5.642,Pavo cristatus_Indian Peafowl,0.7296741,Pavo cristatus,Indian Peafowl,gryfra/XC406118.ogg
+gyhcaf1/XC177113.ogg,0.0,3.0,Culicicapa ceylonensis_Gray-headed Canary-Flycatcher,0.9941215,Culicicapa ceylonensis,Gray-headed Canary-Flycatcher,gyhcaf1/XC177113.ogg
+gyhcaf1/XC177113.ogg,3.0,6.0,Culicicapa ceylonensis_Gray-headed Canary-Flycatcher,0.98752135,Culicicapa ceylonensis,Gray-headed Canary-Flycatcher,gyhcaf1/XC177113.ogg
+gyhcaf1/XC177113.ogg,6.0,6.936,Culicicapa ceylonensis_Gray-headed Canary-Flycatcher,0.32783273,Culicicapa ceylonensis,Gray-headed Canary-Flycatcher,gyhcaf1/XC177113.ogg
+insbab1/XC188851.ogg,0.0,3.0,Pomatorhinus horsfieldii_Indian Scimitar-Babbler,0.97186625,Pomatorhinus horsfieldii,Indian Scimitar-Babbler,insbab1/XC188851.ogg
+insbab1/XC188851.ogg,3.0,6.0,Pomatorhinus horsfieldii_Indian Scimitar-Babbler,0.96561617,Pomatorhinus horsfieldii,Indian Scimitar-Babbler,insbab1/XC188851.ogg
+insbab1/XC188851.ogg,6.0,9.0,Pomatorhinus horsfieldii_Indian Scimitar-Babbler,0.99024254,Pomatorhinus horsfieldii,Indian Scimitar-Babbler,insbab1/XC188851.ogg
+insbab1/XC188851.ogg,9.0,12.0,Pomatorhinus horsfieldii_Indian Scimitar-Babbler,0.9727597,Pomatorhinus horsfieldii,Indian Scimitar-Babbler,insbab1/XC188851.ogg
+insbab1/XC188851.ogg,12.0,12.329782,Psilopogon pulcherrimus_Golden-naped Barbet,0.062296066,Psilopogon pulcherrimus,Golden-naped Barbet,insbab1/XC188851.ogg
+insbab1/XC188851.ogg,12.0,12.329782,Gallus sonneratii_Gray Junglefowl,0.057468,Gallus sonneratii,Gray Junglefowl,insbab1/XC188851.ogg
+insowl1/XC546881.ogg,0.0,3.0,Glaucidium radiatum_Jungle Owlet,0.13701425,Glaucidium radiatum,Jungle Owlet,insowl1/XC546881.ogg
+insowl1/XC546881.ogg,0.0,3.0,Otus bakkamoena_Indian Scops-Owl,0.07581476,Otus bakkamoena,Indian Scops-Owl,insowl1/XC546881.ogg
+insowl1/XC546881.ogg,3.0,6.0,Caprimulgus atripennis_Jerdon's Nightjar,0.22774312,Caprimulgus atripennis,Jerdon's Nightjar,insowl1/XC546881.ogg
+insowl1/XC546881.ogg,3.0,6.0,Glaucidium radiatum_Jungle Owlet,0.09509716,Glaucidium radiatum,Jungle Owlet,insowl1/XC546881.ogg
+insowl1/XC546881.ogg,3.0,6.0,Otus bakkamoena_Indian Scops-Owl,0.0512004,Otus bakkamoena,Indian Scops-Owl,insowl1/XC546881.ogg
+insowl1/XC546881.ogg,6.0,9.0,Otus bakkamoena_Indian Scops-Owl,0.8492228,Otus bakkamoena,Indian Scops-Owl,insowl1/XC546881.ogg
+insowl1/XC546881.ogg,9.0,12.0,Otus bakkamoena_Indian Scops-Owl,0.9847039,Otus bakkamoena,Indian Scops-Owl,insowl1/XC546881.ogg
+insowl1/XC546881.ogg,12.0,15.0,Caprimulgus atripennis_Jerdon's Nightjar,0.051509812,Caprimulgus atripennis,Jerdon's Nightjar,insowl1/XC546881.ogg
+insowl1/XC546881.ogg,15.0,18.0,Otus bakkamoena_Indian Scops-Owl,0.56512034,Otus bakkamoena,Indian Scops-Owl,insowl1/XC546881.ogg
+insowl1/XC546881.ogg,15.0,18.0,Glaucidium cuculoides_Asian Barred Owlet,0.06654058,Glaucidium cuculoides,Asian Barred Owlet,insowl1/XC546881.ogg
+insowl1/XC546881.ogg,15.0,18.0,Otus lettia_Collared Scops-Owl,0.052601784,Otus lettia,Collared Scops-Owl,insowl1/XC546881.ogg
+insowl1/XC546881.ogg,18.0,21.0,Otus bakkamoena_Indian Scops-Owl,0.9973569,Otus bakkamoena,Indian Scops-Owl,insowl1/XC546881.ogg
+insowl1/XC546881.ogg,24.0,25.573,Otus bakkamoena_Indian Scops-Owl,0.07850096,Otus bakkamoena,Indian Scops-Owl,insowl1/XC546881.ogg
+insowl1/XC546881.ogg,24.0,25.573,Glaucidium radiatum_Jungle Owlet,0.061187528,Glaucidium radiatum,Jungle Owlet,insowl1/XC546881.ogg
+malpar1/XC414770.ogg,0.0,3.0,Psittacula columboides_Malabar Parakeet,0.87154514,Psittacula columboides,Malabar Parakeet,malpar1/XC414770.ogg
+malpar1/XC414770.ogg,0.0,3.0,Quiscalus lugubris_Carib Grackle,0.08156979,Quiscalus lugubris,Carib Grackle,malpar1/XC414770.ogg
+malpar1/XC414770.ogg,3.0,6.0,Psittacula columboides_Malabar Parakeet,0.93676835,Psittacula columboides,Malabar Parakeet,malpar1/XC414770.ogg
+malpar1/XC414770.ogg,3.0,6.0,Quiscalus lugubris_Carib Grackle,0.0531149,Quiscalus lugubris,Carib Grackle,malpar1/XC414770.ogg
+malpar1/XC414770.ogg,9.0,12.0,Thamnophilus caerulescens_Variable Antshrike,0.16156243,Thamnophilus caerulescens,Variable Antshrike,malpar1/XC414770.ogg
+malpar1/XC414770.ogg,12.0,15.0,Psittacula columboides_Malabar Parakeet,0.915109,Psittacula columboides,Malabar Parakeet,malpar1/XC414770.ogg
+malpar1/XC414770.ogg,12.0,15.0,Quiscalus lugubris_Carib Grackle,0.0683462,Quiscalus lugubris,Carib Grackle,malpar1/XC414770.ogg
+malpar1/XC414770.ogg,15.0,18.0,Psittacula columboides_Malabar Parakeet,0.5667488,Psittacula columboides,Malabar Parakeet,malpar1/XC414770.ogg
+malpar1/XC414770.ogg,18.0,21.0,Psittacula columboides_Malabar Parakeet,0.34916553,Psittacula columboides,Malabar Parakeet,malpar1/XC414770.ogg
+malpar1/XC414770.ogg,21.0,24.0,Psittacula columboides_Malabar Parakeet,0.85210055,Psittacula columboides,Malabar Parakeet,malpar1/XC414770.ogg
+malpar1/XC414770.ogg,24.0,27.0,Francolinus pictus_Painted Francolin,0.31816638,Francolinus pictus,Painted Francolin,malpar1/XC414770.ogg
+malpar1/XC414770.ogg,27.0,30.0,Psittacula columboides_Malabar Parakeet,0.767027,Psittacula columboides,Malabar Parakeet,malpar1/XC414770.ogg
+malpar1/XC414770.ogg,30.0,33.0,Hypocnemis cantator_Guianan Warbling-Antbird,0.18753217,Hypocnemis cantator,Guianan Warbling-Antbird,malpar1/XC414770.ogg
+malpar1/XC414770.ogg,30.0,33.0,Myrmoborus lugubris_Ash-breasted Antbird,0.10066479,Myrmoborus lugubris,Ash-breasted Antbird,malpar1/XC414770.ogg
+malpar1/XC414770.ogg,33.0,36.0,Psittacula columboides_Malabar Parakeet,0.19361867,Psittacula columboides,Malabar Parakeet,malpar1/XC414770.ogg
+malpar1/XC414770.ogg,36.0,39.0,Psittacula columboides_Malabar Parakeet,0.5177755,Psittacula columboides,Malabar Parakeet,malpar1/XC414770.ogg
+malpar1/XC414770.ogg,39.0,42.0,Psittacula columboides_Malabar Parakeet,0.8555731,Psittacula columboides,Malabar Parakeet,malpar1/XC414770.ogg
+malpar1/XC414770.ogg,42.0,45.0,Psittacula columboides_Malabar Parakeet,0.2872208,Psittacula columboides,Malabar Parakeet,malpar1/XC414770.ogg
+malpar1/XC414770.ogg,45.0,48.0,Orthotomus sutorius_Common Tailorbird,0.7211213,Orthotomus sutorius,Common Tailorbird,malpar1/XC414770.ogg
+malpar1/XC414770.ogg,48.0,49.528156,Francolinus pictus_Painted Francolin,0.07428638,Francolinus pictus,Painted Francolin,malpar1/XC414770.ogg
+plhpar1/XC776894.ogg,0.0,3.0,Copsychus saularis_Oriental Magpie-Robin,0.58077043,Copsychus saularis,Oriental Magpie-Robin,plhpar1/XC776894.ogg
+plhpar1/XC776894.ogg,0.0,3.0,Pycnonotus jocosus_Red-whiskered Bulbul,0.16662201,Pycnonotus jocosus,Red-whiskered Bulbul,plhpar1/XC776894.ogg
+plhpar1/XC776894.ogg,0.0,3.0,Haemorhous purpureus_Purple Finch,0.08647622,Haemorhous purpureus,Purple Finch,plhpar1/XC776894.ogg
+plhpar1/XC776894.ogg,0.0,3.0,Pomatorhinus horsfieldii_Indian Scimitar-Babbler,0.05098239,Pomatorhinus horsfieldii,Indian Scimitar-Babbler,plhpar1/XC776894.ogg
+plhpar1/XC776894.ogg,3.0,6.0,Psittacula cyanocephala_Plum-headed Parakeet,0.9865086,Psittacula cyanocephala,Plum-headed Parakeet,plhpar1/XC776894.ogg
+plhpar1/XC776894.ogg,3.0,6.0,Athene blewitti_Forest Owlet,0.07709544,Athene blewitti,Forest Owlet,plhpar1/XC776894.ogg
+plhpar1/XC776894.ogg,3.0,6.0,Aphelocoma wollweberi_Mexican Jay,0.062351402,Aphelocoma wollweberi,Mexican Jay,plhpar1/XC776894.ogg
+plhpar1/XC776894.ogg,6.0,9.0,Psittacula cyanocephala_Plum-headed Parakeet,0.996198,Psittacula cyanocephala,Plum-headed Parakeet,plhpar1/XC776894.ogg
+plhpar1/XC776894.ogg,6.0,9.0,Athene blewitti_Forest Owlet,0.20843859,Athene blewitti,Forest Owlet,plhpar1/XC776894.ogg
+plhpar1/XC776894.ogg,6.0,9.0,Psittacula krameri_Rose-ringed Parakeet,0.054055158,Psittacula krameri,Rose-ringed Parakeet,plhpar1/XC776894.ogg
+plhpar1/XC776894.ogg,9.0,12.0,Psittacula cyanocephala_Plum-headed Parakeet,0.9989386,Psittacula cyanocephala,Plum-headed Parakeet,plhpar1/XC776894.ogg
+plhpar1/XC776894.ogg,12.0,15.0,Psittacula cyanocephala_Plum-headed Parakeet,0.9635362,Psittacula cyanocephala,Plum-headed Parakeet,plhpar1/XC776894.ogg
+plhpar1/XC776894.ogg,12.0,15.0,Athene blewitti_Forest Owlet,0.059242766,Athene blewitti,Forest Owlet,plhpar1/XC776894.ogg
+plhpar1/XC776894.ogg,15.0,18.0,Psittacula cyanocephala_Plum-headed Parakeet,0.99070615,Psittacula cyanocephala,Plum-headed Parakeet,plhpar1/XC776894.ogg
+plhpar1/XC776894.ogg,15.0,18.0,Athene blewitti_Forest Owlet,0.09297797,Athene blewitti,Forest Owlet,plhpar1/XC776894.ogg
+plhpar1/XC776894.ogg,18.0,21.0,Psittacula cyanocephala_Plum-headed Parakeet,0.9955622,Psittacula cyanocephala,Plum-headed Parakeet,plhpar1/XC776894.ogg
+plhpar1/XC776894.ogg,21.0,24.0,Psittacula cyanocephala_Plum-headed Parakeet,0.9863507,Psittacula cyanocephala,Plum-headed Parakeet,plhpar1/XC776894.ogg
+plhpar1/XC776894.ogg,24.0,27.0,Psittacula cyanocephala_Plum-headed Parakeet,0.9959111,Psittacula cyanocephala,Plum-headed Parakeet,plhpar1/XC776894.ogg
+plhpar1/XC776894.ogg,24.0,27.0,Athene blewitti_Forest Owlet,0.14646623,Athene blewitti,Forest Owlet,plhpar1/XC776894.ogg
+plhpar1/XC776894.ogg,27.0,30.0,Psittacula cyanocephala_Plum-headed Parakeet,0.70359343,Psittacula cyanocephala,Plum-headed Parakeet,plhpar1/XC776894.ogg
+plhpar1/XC776894.ogg,27.0,30.0,Aphelocoma wollweberi_Mexican Jay,0.104259364,Aphelocoma wollweberi,Mexican Jay,plhpar1/XC776894.ogg
+plhpar1/XC776894.ogg,30.0,33.0,Psittacula cyanocephala_Plum-headed Parakeet,0.95047754,Psittacula cyanocephala,Plum-headed Parakeet,plhpar1/XC776894.ogg
+plhpar1/XC776894.ogg,33.0,36.0,Psittacula cyanocephala_Plum-headed Parakeet,0.7413149,Psittacula cyanocephala,Plum-headed Parakeet,plhpar1/XC776894.ogg
+plhpar1/XC776894.ogg,36.0,39.0,Psittacula cyanocephala_Plum-headed Parakeet,0.75572765,Psittacula cyanocephala,Plum-headed Parakeet,plhpar1/XC776894.ogg
+plhpar1/XC776894.ogg,36.0,39.0,Psittacula finschii_Gray-headed Parakeet,0.18858188,Psittacula finschii,Gray-headed Parakeet,plhpar1/XC776894.ogg
+plhpar1/XC776894.ogg,39.0,42.0,Psittacula cyanocephala_Plum-headed Parakeet,0.7494727,Psittacula cyanocephala,Plum-headed Parakeet,plhpar1/XC776894.ogg
+plhpar1/XC776894.ogg,39.0,42.0,Entomyzon cyanotis_Blue-faced Honeyeater,0.18343751,Entomyzon cyanotis,Blue-faced Honeyeater,plhpar1/XC776894.ogg
+plhpar1/XC776894.ogg,42.0,45.0,Psittacula cyanocephala_Plum-headed Parakeet,0.9924965,Psittacula cyanocephala,Plum-headed Parakeet,plhpar1/XC776894.ogg
+plhpar1/XC776894.ogg,42.0,45.0,Athene blewitti_Forest Owlet,0.057847995,Athene blewitti,Forest Owlet,plhpar1/XC776894.ogg
+plhpar1/XC776894.ogg,42.0,45.0,Aphelocoma wollweberi_Mexican Jay,0.051117256,Aphelocoma wollweberi,Mexican Jay,plhpar1/XC776894.ogg
+plhpar1/XC776894.ogg,45.0,48.0,Psittacula cyanocephala_Plum-headed Parakeet,0.9986809,Psittacula cyanocephala,Plum-headed Parakeet,plhpar1/XC776894.ogg
+plhpar1/XC776894.ogg,45.0,48.0,Athene blewitti_Forest Owlet,0.11920589,Athene blewitti,Forest Owlet,plhpar1/XC776894.ogg
+plhpar1/XC776894.ogg,48.0,51.0,Psittacula cyanocephala_Plum-headed Parakeet,0.99773055,Psittacula cyanocephala,Plum-headed Parakeet,plhpar1/XC776894.ogg
+plhpar1/XC776894.ogg,51.0,54.0,Psittacula cyanocephala_Plum-headed Parakeet,0.9963547,Psittacula cyanocephala,Plum-headed Parakeet,plhpar1/XC776894.ogg
+plhpar1/XC776894.ogg,54.0,57.0,Psittacula cyanocephala_Plum-headed Parakeet,0.9948197,Psittacula cyanocephala,Plum-headed Parakeet,plhpar1/XC776894.ogg
+plhpar1/XC776894.ogg,57.0,60.0,Psittacula cyanocephala_Plum-headed Parakeet,0.99231476,Psittacula cyanocephala,Plum-headed Parakeet,plhpar1/XC776894.ogg
+plhpar1/XC776894.ogg,60.0,63.0,Psittacula cyanocephala_Plum-headed Parakeet,0.9912355,Psittacula cyanocephala,Plum-headed Parakeet,plhpar1/XC776894.ogg
+pursun3/XC213334.ogg,0.0,3.0,Leptocoma zeylonica_Purple-rumped Sunbird,0.8172184,Leptocoma zeylonica,Purple-rumped Sunbird,pursun3/XC213334.ogg
+pursun3/XC213334.ogg,6.0,9.0,Leptocoma zeylonica_Purple-rumped Sunbird,0.308338,Leptocoma zeylonica,Purple-rumped Sunbird,pursun3/XC213334.ogg
+pursun3/XC213334.ogg,6.0,9.0,Basileuterus delattrii_Chestnut-capped Warbler,0.20105231,Basileuterus delattrii,Chestnut-capped Warbler,pursun3/XC213334.ogg
+pursun3/XC213334.ogg,6.0,9.0,Cinnyris lotenius_Loten's Sunbird,0.15471072,Cinnyris lotenius,Loten's Sunbird,pursun3/XC213334.ogg
+pursun3/XC213334.ogg,6.0,9.0,Cinnyris asiaticus_Purple Sunbird,0.08108005,Cinnyris asiaticus,Purple Sunbird,pursun3/XC213334.ogg
+pursun3/XC213334.ogg,6.0,9.0,Basileuterus rufifrons_Rufous-capped Warbler,0.06642535,Basileuterus rufifrons,Rufous-capped Warbler,pursun3/XC213334.ogg
+pursun3/XC213334.ogg,9.0,12.0,Leptocoma zeylonica_Purple-rumped Sunbird,0.9137345,Leptocoma zeylonica,Purple-rumped Sunbird,pursun3/XC213334.ogg
+pursun3/XC213334.ogg,9.0,12.0,Cinnyris asiaticus_Purple Sunbird,0.06074699,Cinnyris asiaticus,Purple Sunbird,pursun3/XC213334.ogg
+pursun3/XC213334.ogg,12.0,15.0,Leptocoma zeylonica_Purple-rumped Sunbird,0.91832995,Leptocoma zeylonica,Purple-rumped Sunbird,pursun3/XC213334.ogg
+pursun3/XC213334.ogg,12.0,15.0,Cinnyris lotenius_Loten's Sunbird,0.2536882,Cinnyris lotenius,Loten's Sunbird,pursun3/XC213334.ogg
+pursun3/XC213334.ogg,12.0,15.0,Cinnyris asiaticus_Purple Sunbird,0.07220658,Cinnyris asiaticus,Purple Sunbird,pursun3/XC213334.ogg
+pursun3/XC213334.ogg,12.0,15.0,Anthreptes malacensis_Brown-throated Sunbird,0.06378585,Anthreptes malacensis,Brown-throated Sunbird,pursun3/XC213334.ogg
+pursun3/XC213334.ogg,18.0,21.0,Leptocoma zeylonica_Purple-rumped Sunbird,0.44676673,Leptocoma zeylonica,Purple-rumped Sunbird,pursun3/XC213334.ogg
+pursun3/XC213334.ogg,18.0,21.0,Cinnyris asiaticus_Purple Sunbird,0.37253705,Cinnyris asiaticus,Purple Sunbird,pursun3/XC213334.ogg
+pursun3/XC213334.ogg,18.0,21.0,Basileuterus delattrii_Chestnut-capped Warbler,0.23943678,Basileuterus delattrii,Chestnut-capped Warbler,pursun3/XC213334.ogg
+pursun3/XC213334.ogg,18.0,21.0,Cinnyris lotenius_Loten's Sunbird,0.062947184,Cinnyris lotenius,Loten's Sunbird,pursun3/XC213334.ogg
+pursun3/XC213334.ogg,21.0,24.0,Leptocoma zeylonica_Purple-rumped Sunbird,0.57186335,Leptocoma zeylonica,Purple-rumped Sunbird,pursun3/XC213334.ogg
+pursun3/XC213334.ogg,21.0,24.0,Cinnyris lotenius_Loten's Sunbird,0.2858204,Cinnyris lotenius,Loten's Sunbird,pursun3/XC213334.ogg
+pursun3/XC213334.ogg,21.0,24.0,Myiothlypis leucoblephara_White-browed Warbler,0.17718816,Myiothlypis leucoblephara,White-browed Warbler,pursun3/XC213334.ogg
+pursun3/XC213334.ogg,21.0,24.0,Basileuterus delattrii_Chestnut-capped Warbler,0.13353068,Basileuterus delattrii,Chestnut-capped Warbler,pursun3/XC213334.ogg
+pursun3/XC213334.ogg,21.0,24.0,Cinnyris asiaticus_Purple Sunbird,0.08074513,Cinnyris asiaticus,Purple Sunbird,pursun3/XC213334.ogg
+pursun3/XC213334.ogg,24.0,27.0,Dryobates minor_Lesser Spotted Woodpecker,0.44559228,Dryobates minor,Lesser Spotted Woodpecker,pursun3/XC213334.ogg
+pursun3/XC213334.ogg,24.0,27.0,Regulus regulus_Goldcrest,0.25771198,Regulus regulus,Goldcrest,pursun3/XC213334.ogg
+pursun3/XC213334.ogg,24.0,27.0,Nucifraga caryocatactes_Eurasian Nutcracker,0.1390145,Nucifraga caryocatactes,Eurasian Nutcracker,pursun3/XC213334.ogg
+pursun3/XC213334.ogg,24.0,27.0,Erithacus rubecula_European Robin,0.07234974,Erithacus rubecula,European Robin,pursun3/XC213334.ogg
+pursun3/XC213334.ogg,24.0,27.0,Turdus philomelos_Song Thrush,0.06013463,Turdus philomelos,Song Thrush,pursun3/XC213334.ogg
+pursun3/XC213334.ogg,27.0,30.0,Leptocoma zeylonica_Purple-rumped Sunbird,0.39442664,Leptocoma zeylonica,Purple-rumped Sunbird,pursun3/XC213334.ogg
+pursun3/XC213334.ogg,27.0,30.0,Cinnyris lotenius_Loten's Sunbird,0.26059738,Cinnyris lotenius,Loten's Sunbird,pursun3/XC213334.ogg
+pursun3/XC213334.ogg,27.0,30.0,Basileuterus delattrii_Chestnut-capped Warbler,0.23629892,Basileuterus delattrii,Chestnut-capped Warbler,pursun3/XC213334.ogg
+pursun3/XC213334.ogg,27.0,30.0,Cinnyris asiaticus_Purple Sunbird,0.09323064,Cinnyris asiaticus,Purple Sunbird,pursun3/XC213334.ogg
+pursun3/XC213334.ogg,27.0,30.0,Basileuterus rufifrons_Rufous-capped Warbler,0.066784784,Basileuterus rufifrons,Rufous-capped Warbler,pursun3/XC213334.ogg
+pursun3/XC213334.ogg,33.0,36.0,Leptocoma zeylonica_Purple-rumped Sunbird,0.34213686,Leptocoma zeylonica,Purple-rumped Sunbird,pursun3/XC213334.ogg
+pursun3/XC213334.ogg,33.0,36.0,Basileuterus delattrii_Chestnut-capped Warbler,0.17646436,Basileuterus delattrii,Chestnut-capped Warbler,pursun3/XC213334.ogg
+pursun3/XC213334.ogg,33.0,36.0,Cinnyris asiaticus_Purple Sunbird,0.16083506,Cinnyris asiaticus,Purple Sunbird,pursun3/XC213334.ogg
+pursun3/XC213334.ogg,33.0,36.0,Cinnyris lotenius_Loten's Sunbird,0.13430046,Cinnyris lotenius,Loten's Sunbird,pursun3/XC213334.ogg
+pursun3/XC213334.ogg,36.0,39.0,Basileuterus delattrii_Chestnut-capped Warbler,0.10081813,Basileuterus delattrii,Chestnut-capped Warbler,pursun3/XC213334.ogg
+pursun3/XC213334.ogg,36.0,39.0,Cinnyris lotenius_Loten's Sunbird,0.06884074,Cinnyris lotenius,Loten's Sunbird,pursun3/XC213334.ogg
+pursun3/XC213334.ogg,39.0,42.0,Cinnyris lotenius_Loten's Sunbird,0.47994035,Cinnyris lotenius,Loten's Sunbird,pursun3/XC213334.ogg
+pursun3/XC213334.ogg,39.0,42.0,Cinnyris asiaticus_Purple Sunbird,0.25090748,Cinnyris asiaticus,Purple Sunbird,pursun3/XC213334.ogg
+pursun3/XC213334.ogg,39.0,42.0,Leptocoma zeylonica_Purple-rumped Sunbird,0.17369576,Leptocoma zeylonica,Purple-rumped Sunbird,pursun3/XC213334.ogg
+pursun3/XC213334.ogg,42.0,45.0,Cinnyris asiaticus_Purple Sunbird,0.4604138,Cinnyris asiaticus,Purple Sunbird,pursun3/XC213334.ogg
+pursun3/XC213334.ogg,42.0,45.0,Cinnyris lotenius_Loten's Sunbird,0.35797885,Cinnyris lotenius,Loten's Sunbird,pursun3/XC213334.ogg
+pursun3/XC213334.ogg,42.0,45.0,Basileuterus delattrii_Chestnut-capped Warbler,0.18815483,Basileuterus delattrii,Chestnut-capped Warbler,pursun3/XC213334.ogg
+pursun3/XC213334.ogg,42.0,45.0,Leptocoma zeylonica_Purple-rumped Sunbird,0.11509634,Leptocoma zeylonica,Purple-rumped Sunbird,pursun3/XC213334.ogg
+pursun3/XC213334.ogg,42.0,45.0,Basileuterus rufifrons_Rufous-capped Warbler,0.06294335,Basileuterus rufifrons,Rufous-capped Warbler,pursun3/XC213334.ogg
+pursun3/XC213334.ogg,48.0,51.0,Dryobates minor_Lesser Spotted Woodpecker,0.55072355,Dryobates minor,Lesser Spotted Woodpecker,pursun3/XC213334.ogg
+pursun3/XC213334.ogg,48.0,51.0,Regulus regulus_Goldcrest,0.14135136,Regulus regulus,Goldcrest,pursun3/XC213334.ogg
+pursun3/XC213334.ogg,48.0,51.0,Nucifraga caryocatactes_Eurasian Nutcracker,0.10047851,Nucifraga caryocatactes,Eurasian Nutcracker,pursun3/XC213334.ogg
+pursun3/XC213334.ogg,48.0,51.0,Turdus philomelos_Song Thrush,0.060780603,Turdus philomelos,Song Thrush,pursun3/XC213334.ogg
+pursun3/XC213334.ogg,51.0,54.0,Cinnyris lotenius_Loten's Sunbird,0.5193178,Cinnyris lotenius,Loten's Sunbird,pursun3/XC213334.ogg
+pursun3/XC213334.ogg,51.0,54.0,Cinnyris asiaticus_Purple Sunbird,0.35791075,Cinnyris asiaticus,Purple Sunbird,pursun3/XC213334.ogg
+pursun3/XC213334.ogg,51.0,54.0,Leptocoma zeylonica_Purple-rumped Sunbird,0.35607246,Leptocoma zeylonica,Purple-rumped Sunbird,pursun3/XC213334.ogg
+pursun3/XC213334.ogg,54.0,57.0,Leptocoma zeylonica_Purple-rumped Sunbird,0.6701284,Leptocoma zeylonica,Purple-rumped Sunbird,pursun3/XC213334.ogg
+pursun3/XC213334.ogg,54.0,57.0,Anthreptes malacensis_Brown-throated Sunbird,0.10778893,Anthreptes malacensis,Brown-throated Sunbird,pursun3/XC213334.ogg
+pursun3/XC213334.ogg,54.0,57.0,Cinnyris lotenius_Loten's Sunbird,0.09184731,Cinnyris lotenius,Loten's Sunbird,pursun3/XC213334.ogg
+pursun3/XC213334.ogg,57.0,60.0,Dryobates minor_Lesser Spotted Woodpecker,0.37982857,Dryobates minor,Lesser Spotted Woodpecker,pursun3/XC213334.ogg
+pursun3/XC213334.ogg,57.0,60.0,Nucifraga caryocatactes_Eurasian Nutcracker,0.14444442,Nucifraga caryocatactes,Eurasian Nutcracker,pursun3/XC213334.ogg
+pursun3/XC213334.ogg,57.0,60.0,Palmeria dolei_Akohekohe,0.108889565,Palmeria dolei,Akohekohe,pursun3/XC213334.ogg
+pursun3/XC213334.ogg,57.0,60.0,Regulus regulus_Goldcrest,0.07972393,Regulus regulus,Goldcrest,pursun3/XC213334.ogg
+pursun3/XC213334.ogg,57.0,60.0,Turdus philomelos_Song Thrush,0.06127138,Turdus philomelos,Song Thrush,pursun3/XC213334.ogg
+pursun3/XC213334.ogg,60.0,63.0,Dryobates minor_Lesser Spotted Woodpecker,0.08595667,Dryobates minor,Lesser Spotted Woodpecker,pursun3/XC213334.ogg
+pursun3/XC213334.ogg,63.0,66.0,Leptocoma zeylonica_Purple-rumped Sunbird,0.41893047,Leptocoma zeylonica,Purple-rumped Sunbird,pursun3/XC213334.ogg
+pursun3/XC213334.ogg,63.0,66.0,Basileuterus delattrii_Chestnut-capped Warbler,0.33622634,Basileuterus delattrii,Chestnut-capped Warbler,pursun3/XC213334.ogg
+pursun3/XC213334.ogg,63.0,66.0,Cinnyris asiaticus_Purple Sunbird,0.29402328,Cinnyris asiaticus,Purple Sunbird,pursun3/XC213334.ogg
+pursun3/XC213334.ogg,63.0,66.0,Cinnyris lotenius_Loten's Sunbird,0.17341828,Cinnyris lotenius,Loten's Sunbird,pursun3/XC213334.ogg
+pursun3/XC213334.ogg,63.0,66.0,Basileuterus rufifrons_Rufous-capped Warbler,0.07302233,Basileuterus rufifrons,Rufous-capped Warbler,pursun3/XC213334.ogg
+pursun3/XC213334.ogg,66.0,69.0,Power tools_Power tools,0.11419787,Power tools,Power tools,pursun3/XC213334.ogg
+pursun3/XC213334.ogg,69.0,71.941216,Leptocoma zeylonica_Purple-rumped Sunbird,0.5360083,Leptocoma zeylonica,Purple-rumped Sunbird,pursun3/XC213334.ogg
+pursun3/XC213334.ogg,69.0,71.941216,Cinnyris lotenius_Loten's Sunbird,0.15590435,Cinnyris lotenius,Loten's Sunbird,pursun3/XC213334.ogg
+pursun3/XC213334.ogg,69.0,71.941216,Anthreptes malacensis_Brown-throated Sunbird,0.08415222,Anthreptes malacensis,Brown-throated Sunbird,pursun3/XC213334.ogg
+ruftre2/XC577951.ogg,0.0,3.0,Oriolus traillii_Maroon Oriole,0.10026101,Oriolus traillii,Maroon Oriole,ruftre2/XC577951.ogg
+ruftre2/XC577951.ogg,0.0,3.0,Turdus nudigenis_Spectacled Thrush,0.06724749,Turdus nudigenis,Spectacled Thrush,ruftre2/XC577951.ogg
+ruftre2/XC577951.ogg,3.0,6.0,Argya affinis_Yellow-billed Babbler,0.38736206,Argya affinis,Yellow-billed Babbler,ruftre2/XC577951.ogg
+ruftre2/XC577951.ogg,3.0,6.0,Pitta brachyura_Indian Pitta,0.123138085,Pitta brachyura,Indian Pitta,ruftre2/XC577951.ogg
+ruftre2/XC577951.ogg,3.0,6.0,Chloropsis jerdoni_Jerdon's Leafbird,0.06301785,Chloropsis jerdoni,Jerdon's Leafbird,ruftre2/XC577951.ogg
+ruftre2/XC577951.ogg,3.0,6.0,Dicrurus aeneus_Bronzed Drongo,0.05190952,Dicrurus aeneus,Bronzed Drongo,ruftre2/XC577951.ogg
+ruftre2/XC577951.ogg,6.0,9.0,Buteo platypterus_Broad-winged Hawk,0.09481541,Buteo platypterus,Broad-winged Hawk,ruftre2/XC577951.ogg
+ruftre2/XC577951.ogg,9.0,12.0,Argya affinis_Yellow-billed Babbler,0.6798045,Argya affinis,Yellow-billed Babbler,ruftre2/XC577951.ogg
+ruftre2/XC577951.ogg,9.0,12.0,Dendrocitta vagabunda_Rufous Treepie,0.09761066,Dendrocitta vagabunda,Rufous Treepie,ruftre2/XC577951.ogg
+ruftre2/XC577951.ogg,9.0,12.0,Cacicus chrysonotus_Mountain Cacique,0.0677911,Cacicus chrysonotus,Mountain Cacique,ruftre2/XC577951.ogg
+ruftre2/XC577951.ogg,12.0,15.0,Dendrocitta vagabunda_Rufous Treepie,0.1793615,Dendrocitta vagabunda,Rufous Treepie,ruftre2/XC577951.ogg
+ruftre2/XC577951.ogg,12.0,15.0,Pitta brachyura_Indian Pitta,0.063965894,Pitta brachyura,Indian Pitta,ruftre2/XC577951.ogg
+ruftre2/XC577951.ogg,12.0,15.0,Prinia hodgsonii_Gray-breasted Prinia,0.06307406,Prinia hodgsonii,Gray-breasted Prinia,ruftre2/XC577951.ogg
+ruftre2/XC577951.ogg,12.0,15.0,Celeus galeatus_Helmeted Woodpecker,0.058613874,Celeus galeatus,Helmeted Woodpecker,ruftre2/XC577951.ogg
+ruftre2/XC577951.ogg,15.0,16.248156,Psarisomus dalhousiae_Long-tailed Broadbill,0.0633776,Psarisomus dalhousiae,Long-tailed Broadbill,ruftre2/XC577951.ogg
+sohmyn1/XC744700.ogg,0.0,3.0,Gracula indica_Southern Hill Myna,0.98558784,Gracula indica,Southern Hill Myna,sohmyn1/XC744700.ogg
+sohmyn1/XC744700.ogg,6.0,9.0,Gracula indica_Southern Hill Myna,0.5051584,Gracula indica,Southern Hill Myna,sohmyn1/XC744700.ogg
+sohmyn1/XC744700.ogg,6.0,9.0,Oriolus cruentus_Black-and-crimson Oriole,0.12782857,Oriolus cruentus,Black-and-crimson Oriole,sohmyn1/XC744700.ogg
+sohmyn1/XC744700.ogg,9.0,12.0,Gracula indica_Southern Hill Myna,0.916638,Gracula indica,Southern Hill Myna,sohmyn1/XC744700.ogg
+sohmyn1/XC744700.ogg,9.0,12.0,Myophonus horsfieldii_Malabar Whistling-Thrush,0.06331419,Myophonus horsfieldii,Malabar Whistling-Thrush,sohmyn1/XC744700.ogg
+sohmyn1/XC744700.ogg,12.0,15.0,Gracula indica_Southern Hill Myna,0.9965071,Gracula indica,Southern Hill Myna,sohmyn1/XC744700.ogg
+sohmyn1/XC744700.ogg,15.0,18.0,Gracula indica_Southern Hill Myna,0.97654027,Gracula indica,Southern Hill Myna,sohmyn1/XC744700.ogg
+sohmyn1/XC744700.ogg,18.0,21.0,Gracula indica_Southern Hill Myna,0.06665901,Gracula indica,Southern Hill Myna,sohmyn1/XC744700.ogg
+sohmyn1/XC744700.ogg,21.0,24.0,Myophonus horsfieldii_Malabar Whistling-Thrush,0.715875,Myophonus horsfieldii,Malabar Whistling-Thrush,sohmyn1/XC744700.ogg
+sohmyn1/XC744700.ogg,21.0,24.0,Gracula indica_Southern Hill Myna,0.6196292,Gracula indica,Southern Hill Myna,sohmyn1/XC744700.ogg
+sohmyn1/XC744700.ogg,24.0,27.0,Gracula indica_Southern Hill Myna,0.86229,Gracula indica,Southern Hill Myna,sohmyn1/XC744700.ogg
+sohmyn1/XC744700.ogg,27.0,30.0,Gracula indica_Southern Hill Myna,0.97340786,Gracula indica,Southern Hill Myna,sohmyn1/XC744700.ogg
+sohmyn1/XC744700.ogg,30.0,33.0,Myophonus horsfieldii_Malabar Whistling-Thrush,0.18147837,Myophonus horsfieldii,Malabar Whistling-Thrush,sohmyn1/XC744700.ogg
+sohmyn1/XC744700.ogg,30.0,33.0,Gracula indica_Southern Hill Myna,0.09456393,Gracula indica,Southern Hill Myna,sohmyn1/XC744700.ogg
+sohmyn1/XC744700.ogg,33.0,36.0,Gracula indica_Southern Hill Myna,0.9932748,Gracula indica,Southern Hill Myna,sohmyn1/XC744700.ogg
+sqtbul1/XC537496.ogg,0.0,3.0,Hypsipetes ganeesa_Square-tailed Bulbul,0.9786637,Hypsipetes ganeesa,Square-tailed Bulbul,sqtbul1/XC537496.ogg
+sqtbul1/XC537496.ogg,0.0,3.0,Hypsipetes leucocephalus_Black Bulbul,0.2176194,Hypsipetes leucocephalus,Black Bulbul,sqtbul1/XC537496.ogg
+sqtbul1/XC537496.ogg,3.0,6.0,Phylloscopus examinandus_Kamchatka Leaf Warbler,0.055675242,Phylloscopus examinandus,Kamchatka Leaf Warbler,sqtbul1/XC537496.ogg
+sqtbul1/XC537496.ogg,9.0,12.0,Hypsipetes ganeesa_Square-tailed Bulbul,0.8321621,Hypsipetes ganeesa,Square-tailed Bulbul,sqtbul1/XC537496.ogg
+sqtbul1/XC537496.ogg,12.0,15.0,Zosterops palpebrosus_Indian White-eye,0.18981025,Zosterops palpebrosus,Indian White-eye,sqtbul1/XC537496.ogg
+sqtbul1/XC537496.ogg,15.0,18.0,Pyrrhula pyrrhula_Eurasian Bullfinch,0.09497667,Pyrrhula pyrrhula,Eurasian Bullfinch,sqtbul1/XC537496.ogg
+sqtbul1/XC537496.ogg,18.0,21.0,Hypsipetes ganeesa_Square-tailed Bulbul,0.9388622,Hypsipetes ganeesa,Square-tailed Bulbul,sqtbul1/XC537496.ogg
+sqtbul1/XC537496.ogg,18.0,21.0,Hypsipetes leucocephalus_Black Bulbul,0.11245749,Hypsipetes leucocephalus,Black Bulbul,sqtbul1/XC537496.ogg
+sqtbul1/XC537496.ogg,21.0,21.816,Synallaxis cinerascens_Gray-bellied Spinetail,0.22231857,Synallaxis cinerascens,Gray-bellied Spinetail,sqtbul1/XC537496.ogg
+sqtbul1/XC537496.ogg,21.0,21.816,Myrmophylax atrothorax_Black-throated Antbird,0.10492643,Myrmophylax atrothorax,Black-throated Antbird,sqtbul1/XC537496.ogg
+sqtbul1/XC537496.ogg,21.0,21.816,Ptyonoprogne rupestris_Eurasian Crag-Martin,0.051078927,Ptyonoprogne rupestris,Eurasian Crag-Martin,sqtbul1/XC537496.ogg
+sttwoo1/XC509720.ogg,0.0,3.0,Picus xanthopygaeus_Streak-throated Woodpecker,0.87510514,Picus xanthopygaeus,Streak-throated Woodpecker,sttwoo1/XC509720.ogg
+sttwoo1/XC509720.ogg,3.0,6.0,Picus xanthopygaeus_Streak-throated Woodpecker,0.9509105,Picus xanthopygaeus,Streak-throated Woodpecker,sttwoo1/XC509720.ogg
+sttwoo1/XC509720.ogg,3.0,6.0,Picus vittatus_Laced Woodpecker,0.15397944,Picus vittatus,Laced Woodpecker,sttwoo1/XC509720.ogg
+sttwoo1/XC509720.ogg,6.0,9.0,Picus xanthopygaeus_Streak-throated Woodpecker,0.7662416,Picus xanthopygaeus,Streak-throated Woodpecker,sttwoo1/XC509720.ogg
+sttwoo1/XC509720.ogg,6.0,9.0,Picus vittatus_Laced Woodpecker,0.06437587,Picus vittatus,Laced Woodpecker,sttwoo1/XC509720.ogg
+sttwoo1/XC509720.ogg,9.0,12.0,Picus xanthopygaeus_Streak-throated Woodpecker,0.88955873,Picus xanthopygaeus,Streak-throated Woodpecker,sttwoo1/XC509720.ogg
+sttwoo1/XC509720.ogg,9.0,12.0,Picus vittatus_Laced Woodpecker,0.18422766,Picus vittatus,Laced Woodpecker,sttwoo1/XC509720.ogg
+sttwoo1/XC509720.ogg,12.0,15.0,Picus xanthopygaeus_Streak-throated Woodpecker,0.9760147,Picus xanthopygaeus,Streak-throated Woodpecker,sttwoo1/XC509720.ogg
+sttwoo1/XC509720.ogg,12.0,15.0,Dendrocopos leucotos_White-backed Woodpecker,0.30164766,Dendrocopos leucotos,White-backed Woodpecker,sttwoo1/XC509720.ogg
+sttwoo1/XC509720.ogg,12.0,15.0,Picus vittatus_Laced Woodpecker,0.25344837,Picus vittatus,Laced Woodpecker,sttwoo1/XC509720.ogg
+sttwoo1/XC509720.ogg,15.0,18.0,Picus xanthopygaeus_Streak-throated Woodpecker,0.6573062,Picus xanthopygaeus,Streak-throated Woodpecker,sttwoo1/XC509720.ogg
+sttwoo1/XC509720.ogg,18.0,21.0,Picus xanthopygaeus_Streak-throated Woodpecker,0.74538213,Picus xanthopygaeus,Streak-throated Woodpecker,sttwoo1/XC509720.ogg
+sttwoo1/XC509720.ogg,18.0,21.0,Picus vittatus_Laced Woodpecker,0.19706066,Picus vittatus,Laced Woodpecker,sttwoo1/XC509720.ogg
+sttwoo1/XC509720.ogg,21.0,24.0,Picus xanthopygaeus_Streak-throated Woodpecker,0.84562343,Picus xanthopygaeus,Streak-throated Woodpecker,sttwoo1/XC509720.ogg
+sttwoo1/XC509720.ogg,21.0,24.0,Dendrocopos leucotos_White-backed Woodpecker,0.46567678,Dendrocopos leucotos,White-backed Woodpecker,sttwoo1/XC509720.ogg
+sttwoo1/XC509720.ogg,21.0,24.0,Picus vittatus_Laced Woodpecker,0.44262344,Picus vittatus,Laced Woodpecker,sttwoo1/XC509720.ogg
+sttwoo1/XC509720.ogg,24.0,26.712,Picus xanthopygaeus_Streak-throated Woodpecker,0.93415266,Picus xanthopygaeus,Streak-throated Woodpecker,sttwoo1/XC509720.ogg
+sttwoo1/XC509720.ogg,24.0,26.712,Picus vittatus_Laced Woodpecker,0.21539825,Picus vittatus,Laced Woodpecker,sttwoo1/XC509720.ogg
+whbbul2/XC366608.ogg,0.0,3.0,Pycnonotus luteolus_White-browed Bulbul,0.71003884,Pycnonotus luteolus,White-browed Bulbul,whbbul2/XC366608.ogg
+whbbul2/XC366608.ogg,3.0,6.0,Pycnonotus luteolus_White-browed Bulbul,0.51685965,Pycnonotus luteolus,White-browed Bulbul,whbbul2/XC366608.ogg
