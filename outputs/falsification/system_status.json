@@ -1,0 +1,104 @@
+{
+  "audio_observations": 20,
+  "image_observations": 28,
+  "total_observations": 48,
+  "cross_modal_links": 0,
+  "audio_embedding_status": {
+    "label": "audio",
+    "available": true,
+    "npy_path": "outputs/audio/birdnet_embeddings.npy",
+    "shape": [
+      20,
+      1024
+    ],
+    "dtype": "float32",
+    "all_finite": true,
+    "row_count_matches_index": true,
+    "contiguous_rows": true,
+    "is_l2_normalized": true,
+    "issues": []
+  },
+  "audio_embedding_is_perch": false,
+  "bioclip_status": {
+    "label": "bioclip",
+    "available": false,
+    "npy_path": "outputs/images/bioclip_embeddings.npy",
+    "index_path": "outputs/images/image_embedding_index.csv",
+    "shape": null,
+    "dtype": null,
+    "all_finite": null,
+    "row_count_matches_index": null,
+    "contiguous_rows": null,
+    "is_l2_normalized": null,
+    "model_name": null,
+    "model_version": null,
+    "issues": [
+      "bioclip_embeddings_not_generated_yet"
+    ]
+  },
+  "hdbscan_sensitivity": [
+    {
+      "min_cluster_size": 2,
+      "min_samples": 1,
+      "n_clusters": 2,
+      "n_outliers": 11,
+      "outlier_fraction": 0.55,
+      "cluster_sizes": "{0: 3, 1: 6}"
+    },
+    {
+      "min_cluster_size": 2,
+      "min_samples": 2,
+      "n_clusters": 2,
+      "n_outliers": 11,
+      "outlier_fraction": 0.55,
+      "cluster_sizes": "{0: 3, 1: 6}"
+    },
+    {
+      "min_cluster_size": 3,
+      "min_samples": 1,
+      "n_clusters": 2,
+      "n_outliers": 11,
+      "outlier_fraction": 0.55,
+      "cluster_sizes": "{0: 3, 1: 6}"
+    },
+    {
+      "min_cluster_size": 3,
+      "min_samples": 2,
+      "n_clusters": 2,
+      "n_outliers": 11,
+      "outlier_fraction": 0.55,
+      "cluster_sizes": "{0: 3, 1: 6}"
+    }
+  ],
+  "data_warnings": [],
+  "validation_issue_count": 0,
+  "verdict_counts": {
+    "ambiguous_insufficient_evidence": 26,
+    "known_species": 17,
+    "noise_or_artefact": 5
+  },
+  "verdicts_by_modality": [
+    {
+      "modality": "audio",
+      "primary_verdict": "ambiguous_insufficient_evidence",
+      "count": 3
+    },
+    {
+      "modality": "audio",
+      "primary_verdict": "known_species",
+      "count": 17
+    },
+    {
+      "modality": "image",
+      "primary_verdict": "ambiguous_insufficient_evidence",
+      "count": 23
+    },
+    {
+      "modality": "image",
+      "primary_verdict": "noise_or_artefact",
+      "count": 5
+    }
+  ],
+  "investigation_queue_count": 48,
+  "output_dir": "outputs/falsification"
+}
