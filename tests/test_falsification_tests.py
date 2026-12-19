@@ -6,12 +6,12 @@ import unittest
 
 from src.falsification_engine.falsification_tests import (
     run_all_falsification_tests,
-    test_cluster_stability,
-    test_ecological_plausibility,
-    test_known_species,
-    test_noise_and_artefact,
-    test_repeatability,
-    test_signal_quality,
+    test_cluster_stability as _eval_cluster_stability,
+    test_ecological_plausibility as _eval_ecological_plausibility,
+    test_known_species as _eval_known_species,
+    test_noise_and_artefact as _eval_noise_and_artefact,
+    test_repeatability as _eval_repeatability,
+    test_signal_quality as _eval_signal_quality,
 )
 from src.falsification_engine.models import (
     ALLOWED_TEST_STATUSES,
@@ -141,7 +141,7 @@ class TestFalsificationTests(unittest.TestCase):
                 "processing_status": "no_detection_above_threshold",
             }
         )
-        res = test_known_species(rec)
+        res = _eval_known_species(rec)
         self.assertEqual(res.status, STATUS_INCONCLUSIVE)
 
     def test_low_confidence_birdnet_prediction(self) -> None:
@@ -155,7 +155,7 @@ class TestFalsificationTests(unittest.TestCase):
                 "processing_status": "ok",
             }
         )
-        res = test_known_species(rec)
+        res = _eval_known_species(rec)
         self.assertEqual(res.status, STATUS_INCONCLUSIVE)
 
     def test_contradictory_birdnet_prediction(self) -> None:
@@ -169,7 +169,7 @@ class TestFalsificationTests(unittest.TestCase):
                 "processing_status": "ok",
             }
         )
-        res = test_known_species(rec)
+        res = _eval_known_species(rec)
         self.assertEqual(res.status, STATUS_INCONCLUSIVE)
         self.assertIn("Contradiction", res.explanation)
 
@@ -179,28 +179,28 @@ class TestFalsificationTests(unittest.TestCase):
             quality_evidence={"image_detection_category": "empty", "image_detection_confidence": 0.0},
             model_predictions={"processing_status": "no_detection"},
         )
-        self.assertEqual(test_signal_quality(rec_missed).status, STATUS_FAILED)
-        self.assertEqual(test_noise_and_artefact(rec_missed).status, STATUS_INCONCLUSIVE)
+        self.assertEqual(_eval_signal_quality(rec_missed).status, STATUS_FAILED)
+        self.assertEqual(_eval_noise_and_artefact(rec_missed).status, STATUS_INCONCLUSIVE)
 
         rec_empty = _image_record(
             dataset_context={"dataset_label": "empty", "location": {}, "capture_timestamp": None},
             quality_evidence={"image_detection_category": "empty", "image_detection_confidence": 0.0},
             model_predictions={"processing_status": "no_detection"},
         )
-        self.assertEqual(test_noise_and_artefact(rec_empty).status, STATUS_FAILED)
+        self.assertEqual(_eval_noise_and_artefact(rec_empty).status, STATUS_FAILED)
 
     def test_low_confidence_animal_detection_and_empty_contradiction(self) -> None:
         rec = _image_record(
             dataset_context={"dataset_label": "empty", "location": {"location_id": "96"}, "capture_timestamp": "2013-01-01"},
             quality_evidence={"image_detection_category": "animal", "image_detection_confidence": 0.3051, "bbox_valid": True},
         )
-        self.assertEqual(test_signal_quality(rec).status, STATUS_INCONCLUSIVE)
-        self.assertEqual(test_noise_and_artefact(rec).status, STATUS_INCONCLUSIVE)
-        self.assertEqual(test_known_species(rec).status, STATUS_NOT_AVAILABLE)
+        self.assertEqual(_eval_signal_quality(rec).status, STATUS_INCONCLUSIVE)
+        self.assertEqual(_eval_noise_and_artefact(rec).status, STATUS_INCONCLUSIVE)
+        self.assertEqual(_eval_known_species(rec).status, STATUS_NOT_AVAILABLE)
 
     def test_repeatability_unavailable_never_failed(self) -> None:
         rec = _audio_record()
-        res = test_repeatability(rec)
+        res = _eval_repeatability(rec)
         self.assertEqual(res.status, STATUS_NOT_AVAILABLE)
         self.assertNotEqual(res.status, STATUS_FAILED)
 
@@ -215,14 +215,14 @@ class TestFalsificationTests(unittest.TestCase):
                 "sensitivity_runs": 4,
             }
         )
-        res = test_cluster_stability(rec)
+        res = _eval_cluster_stability(rec)
         self.assertEqual(res.status, STATUS_INCONCLUSIVE)
 
     def test_ecological_missing_metadata(self) -> None:
         rec = _audio_record(
             dataset_context={"location": {"latitude": None, "longitude": None}, "capture_timestamp": None}
         )
-        self.assertEqual(test_ecological_plausibility(rec).status, STATUS_NOT_AVAILABLE)
+        self.assertEqual(_eval_ecological_plausibility(rec).status, STATUS_NOT_AVAILABLE)
 
 
 if __name__ == "__main__":

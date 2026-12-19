@@ -198,6 +198,18 @@ def render_overview(data: dict) -> None:
             'BirdCLEF 2024 audio and CCT20 images remain <strong>strictly unlinked</strong> (independent datasets).</div>',
             unsafe_allow_html=True,
         )
+    else:
+        bc_shape = status["bioclip_status"].get("shape")
+        bc_model = status["bioclip_status"].get("model_name")
+        st.markdown(
+            f'<div class="warn-box"><strong>Integration status:</strong> <strong>BioCLIP 2</strong> embeddings '
+            f'(<code>{bc_model}</code>, shape <code>{bc_shape}</code>) are connected; however, no verified taxonomic '
+            f'reference bank is attached yet, so animal crops stay <code>ambiguous_insufficient_evidence</code>. '
+            f'Audio embeddings use <strong>BirdNET v2.4</strong> (<code>is_perch=False</code>), repeatability is untested '
+            f'for single-recording audio species, and BirdCLEF 2024 audio &amp; CCT20 images remain '
+            f'<strong>strictly unlinked</strong> (0 cross-modal links).</div>',
+            unsafe_allow_html=True,
+        )
 
     c1, c2, c3, c4, c5 = st.columns(5)
     vc = status.get("verdict_counts", {})
@@ -451,7 +463,13 @@ def render_similarity_and_clustering(data: dict) -> None:
     st.subheader("Similarity & Clustering (Audio Embeddings + HDBSCAN)")
     st.warning(
         "**Embedding disclosure:** Audio embeddings are **BirdNET v2.4** (`20 × 1024`, L2-normalized, **`is_perch=False`**), "
-        "not Google Perch v2. Image similarity/clustering is **not available** yet because **BioCLIP 2** (Person 3) is pending."
+        "not Google Perch v2. "
+        + (
+            f"BioCLIP 2 image embeddings (`{data['system_status']['bioclip_status'].get('shape')}`, "
+            f"`{data['system_status']['bioclip_status'].get('model_name')}`) are connected — image clustering is not yet executed."
+            if data["system_status"]["bioclip_status"].get("available")
+            else "Image similarity/clustering is **not available** yet because **BioCLIP 2** (Person 3) is pending."
+        )
     )
 
     sim_df = data["audio_sim"].copy()
