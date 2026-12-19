@@ -1,0 +1,25 @@
+# Kaggle credentials and secrets (never commit these!)
+kaggle.json
+access_token
+.env
+*.pem
+*.key
+
+# Python environments and caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+
+# Raw/downloaded data, model caches, and generated audio binaries
+models_cache/
+data/audio/*.zip
+data/audio/sample_audio/*.ogg
+data/audio/sample_audio/*.wav
+data/audio/sample_audio/*.mp3
+data/audio/train_metadata.csv
+
+# OS junk
+.DS_Store
+Thumbs.db

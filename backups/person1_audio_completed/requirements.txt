@@ -1,0 +1,17 @@
+# Core data & Kaggle CLI (present in system Python 3.13)
+kaggle>=2.0.0
+pandas>=2.0.0
+numpy>=2.0.0
+scipy>=1.11.0
+scikit-learn>=1.5.0
+soundfile>=0.12.0
+
+# Audio model inference (installed in .venv)
+birdnet>=1.7.0
+ai-edge-litert>=2.0.2
+onnxruntime>=1.18.0
+psutil>=5.9.0
+ordered-set>=4.1.0
+
+# Optional: required ONLY for Google Perch v2 (--model perch_v2)
+# tensorflow>=2.20

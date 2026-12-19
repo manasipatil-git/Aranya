@@ -1,0 +1,45 @@
+# Credentials and secrets (never commit these!)
+kaggle.json
+access_token
+access_token.txt
+.kaggle/
+.env
+.env.*
+*.pem
+*.key
+
+# Python environments and caches
+.venv/
+venv/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.ipynb_checkpoints/
+
+# Model caches and downloaded weights
+models_cache/
+*.pt
+*.pth
+*.safetensors
+*.ckpt
+*.onnx
+*.tflite
+
+# Temporary downloads and archives
+*.zip
+*.tar.gz
+*.tgz
+*.part
+*.tmp
+
+# Raw/source datasets and generated media binaries (excluded for size & licensing)
+data/audio/train_metadata.csv
+data/audio/sample_audio/
+data/images/caltech_images_20210113.json
+data/images/raw/
+data/images/crops/
+
+# OS junk
+.DS_Store
+Thumbs.db

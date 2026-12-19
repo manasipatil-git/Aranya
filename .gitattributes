@@ -1,0 +1,2 @@
+# Preserve exact byte-for-byte SHA-256 checksums for frozen Person 1 backup across OSes
+backups/person1_audio_completed/** -text

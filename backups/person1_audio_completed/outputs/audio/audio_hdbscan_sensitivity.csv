@@ -1,0 +1,5 @@
+min_cluster_size,min_samples,n_clusters,n_outliers,outlier_fraction,cluster_sizes
+2,1,2,11,0.55,"{0: 3, 1: 6}"
+2,2,2,11,0.55,"{0: 3, 1: 6}"
+3,1,2,11,0.55,"{0: 3, 1: 6}"
+3,2,2,11,0.55,"{0: 3, 1: 6}"
