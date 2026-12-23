@@ -1,0 +1,65 @@
+{
+  "generated_at_utc": "2026-12-23T20:25:07Z",
+  "audio_300": {
+    "total": 300,
+    "changed_count": 150,
+    "old_tiers": {
+      "caution": 159,
+      "clean": 104,
+      "unusable": 36,
+      "poor": 1
+    },
+    "new_tiers": {
+      "clean": 223,
+      "caution": 73,
+      "unusable": 3,
+      "poor": 1
+    },
+    "old_technical_status": {
+      "ok": 263,
+      "corrupt_signal": 36,
+      "confirmed_artefact": 1
+    },
+    "new_technical_status": {
+      "ok": 296,
+      "corrupt_signal": 3,
+      "confirmed_artefact": 1
+    },
+    "recognition_by_new_tier": {
+      "caution": {
+        "n_total": 20,
+        "n_known": 13,
+        "n_unknown": 7,
+        "known_closed_top1_acc": 0.9231,
+        "known_false_rejection_rate": 0.4615,
+        "unknown_rejection_rate_tpr": 0.8571,
+        "unknown_acceptance_rate_fpr": 0.1429
+      },
+      "clean": {
+        "n_total": 78,
+        "n_known": 36,
+        "n_unknown": 42,
+        "known_closed_top1_acc": 0.9167,
+        "known_false_rejection_rate": 0.1667,
+        "unknown_rejection_rate_tpr": 1.0,
+        "unknown_acceptance_rate_fpr": 0.0
+      },
+      "unusable": {
+        "n_total": 2,
+        "n_known": 1,
+        "n_unknown": 1,
+        "known_closed_top1_acc": 0.0,
+        "known_false_rejection_rate": 1.0,
+        "unknown_rejection_rate_tpr": 1.0,
+        "unknown_acceptance_rate_fpr": 0.0
+      }
+    }
+  },
+  "clean_controls_15": {
+    "total": 15,
+    "changed_count": 8,
+    "old_corrupt_count": 4,
+    "new_corrupt_count": 0
+  },
+  "bioclip2_degradation_status": "blocked_local_hardware_colab_script_prepared"
+}

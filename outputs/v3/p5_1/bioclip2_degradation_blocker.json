@@ -1,0 +1,24 @@
+{
+  "generated_at_utc": "2026-12-23T20:25:07Z",
+  "status": "blocked_local_hardware_colab_script_prepared",
+  "model_name": "imageomics/bioclip-2",
+  "pinned_model_revision": "2957b322090f9cb17ae72c71981c7218a28d81e0",
+  "local_environment": {
+    "os": "Windows 11",
+    "python": "3.13.4",
+    "ram_total_gb": 12.56,
+    "ram_available_gb": 1.16,
+    "required_ram_gb": 4.0,
+    "cuda_available": false,
+    "open_clip_installed": false,
+    "timm_installed": false
+  },
+  "frozen_thresholds": {
+    "phase2_val_q10_proto_sim": 0.85655,
+    "phase3_youden_loso_nn_sim": 0.921625
+  },
+  "fabricated_metrics": false,
+  "ready_colab_runner": "scripts/run_bioclip2_degradation_colab.py",
+  "ready_colab_guide": "docs/phase5_1_bioclip2_degradation_colab.md",
+  "reason": "Genuine BioCLIP 2 inference requires CUDA GPU or >=4.0 GB free RAM plus open_clip_torch, timm, and imageomics/bioclip-2 weights. This laptop has no CUDA GPU and insufficient free RAM. No degraded image recognition accuracy numbers were fabricated."
+}
