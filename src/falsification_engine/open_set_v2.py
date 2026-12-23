@@ -46,6 +46,33 @@ def l2_norm_rows(mat: np.ndarray) -> np.ndarray:
     return (arr / safe).astype(np.float32)
 
 
+ALLOWED_TECHNICAL_STATUSES: tuple[str, ...] = (
+    "ok",
+    "detector_no_detection",
+    "empty_unconfirmed",
+    "obstructed_animal",
+    "low_quality_image",
+    "missing_embedding",
+    "corrupt_signal",
+    "confirmed_non_wildlife_trigger",
+    "confirmed_artefact",
+)
+
+CONFIRMED_NON_BIO_OR_ARTEFACT_STATUSES: frozenset[str] = frozenset({
+    "corrupt_signal",
+    "confirmed_non_wildlife_trigger",
+    "confirmed_artefact",
+})
+
+INSUFFICIENT_TECHNICAL_STATUSES: frozenset[str] = frozenset({
+    "detector_no_detection",
+    "empty_unconfirmed",
+    "obstructed_animal",
+    "low_quality_image",
+    "missing_embedding",
+})
+
+
 @dataclass(frozen=True)
 class ReferenceBankModel:
     """In-memory view of a validated reference bank (loaded with allow_pickle=False)."""
@@ -58,6 +85,8 @@ class ReferenceBankModel:
     intra_mean: np.ndarray  # (K,) mean cosine sim of bank members to own prototype (LOO)
     intra_std: np.ndarray  # (K,) std cosine sim of bank members to own prototype (LOO)
     model_name: str
+    bank_obs_ids: tuple[str, ...] = field(default_factory=tuple)
+    model_revision: str | None = None
     is_perch: bool | None = None
     fauna_region: str | None = None
 
@@ -68,16 +97,19 @@ class ReferenceBankModel:
             names = tuple(str(x) for x in data["species_codes"].tolist())
             is_perch = bool(data["is_perch"])
             region = "Western_Ghats_BirdCLEF2024"
+            revision = None
         elif modality == "image":
             names = tuple(str(x) for x in data["class_names"].tolist())
             is_perch = None
             region = str(data["fauna_region"]) if "fauna_region" in data.files else "CCT20_US_Fauna"
+            revision = str(data["model_revision"]) if "model_revision" in data.files else None
         else:
             raise ValueError(f"Unsupported modality: {modality!r}")
 
         protos = l2_norm_rows(data["prototypes"])
         bank_emb = l2_norm_rows(data["bank_embeddings"])
         bank_lbls = tuple(str(x) for x in data["bank_labels"].tolist())
+        bank_ids = tuple(str(x) for x in data["bank_obs_ids"].tolist()) if "bank_obs_ids" in data.files else tuple()
         if not np.all(np.isfinite(protos)) or not np.all(np.isfinite(bank_emb)):
             raise ValueError(f"Non-finite values found in {modality} reference bank.")
 
@@ -109,6 +141,8 @@ class ReferenceBankModel:
             intra_mean=means,
             intra_std=stds,
             model_name=str(data["model_name"]),
+            bank_obs_ids=bank_ids,
+            model_revision=revision,
             is_perch=is_perch,
             fauna_region=region,
         )
@@ -161,6 +195,68 @@ def score_queries_label_free(
             "top1_zscore": float(z),
         })
     return out
+
+
+def score_single_leave_self_out(
+    query_embedding: np.ndarray,
+    bank: ReferenceBankModel,
+    exclude_obs_ids: set[str],
+) -> tuple[dict[str, Any], int]:
+    """Score one embedding while strictly excluding any matching observation ID from the bank.
+
+    Returns (score_dict, n_excluded_bank_rows). Guarantees a reference observation
+    can never match itself (neither via NN nor via its class prototype).
+    """
+    if not exclude_obs_ids or not bank.bank_obs_ids:
+        return score_queries_label_free(query_embedding[None, :], bank)[0], 0
+
+    keep_mask = np.array([oid not in exclude_obs_ids for oid in bank.bank_obs_ids], dtype=bool)
+    n_excluded = int(len(keep_mask) - int(np.sum(keep_mask)))
+    if n_excluded == 0:
+        return score_queries_label_free(query_embedding[None, :], bank)[0], 0
+
+    keep_emb = bank.bank_embeddings[keep_mask]
+    keep_lbl = np.asarray(bank.bank_labels)[keep_mask]
+    keep_ids = tuple(oid for oid, ok in zip(bank.bank_obs_ids, keep_mask) if ok)
+
+    protos = []
+    names = []
+    means = []
+    stds = []
+    for cname in bank.class_names:
+        idx = np.where(keep_lbl == cname)[0]
+        if len(idx) == 0:
+            continue
+        vecs = keep_emb[idx]
+        names.append(cname)
+        protos.append(l2_norm_rows(np.mean(vecs, axis=0, keepdims=True))[0])
+        if len(idx) >= 2:
+            total = vecs.sum(axis=0)
+            sims = [
+                float(np.clip(vecs[j] @ l2_norm_rows((total - vecs[j])[None, :])[0], -1.0, 1.0))
+                for j in range(len(idx))
+            ]
+            means.append(float(np.mean(sims)))
+            stds.append(float(max(np.std(sims), 1e-3)))
+        else:
+            means.append(1.0)
+            stds.append(0.05)
+
+    sub_bank = ReferenceBankModel(
+        modality=bank.modality,
+        class_names=tuple(names),
+        prototypes=np.vstack(protos).astype(np.float32),
+        bank_embeddings=keep_emb,
+        bank_labels=tuple(str(x) for x in keep_lbl.tolist()),
+        intra_mean=np.asarray(means, dtype=np.float32),
+        intra_std=np.asarray(stds, dtype=np.float32),
+        model_name=bank.model_name,
+        bank_obs_ids=keep_ids,
+        model_revision=bank.model_revision,
+        is_perch=bank.is_perch,
+        fauna_region=bank.fauna_region,
+    )
+    return score_queries_label_free(query_embedding[None, :], sub_bank)[0], n_excluded
 
 
 def compute_loso_bank_pseudo_unknown_scores(bank: ReferenceBankModel) -> dict[str, np.ndarray]:
@@ -307,8 +403,10 @@ class LabelFreeObservationInput:
 
     observation_id: str
     modality: str  # "audio" | "image"
-    signal_usable: bool  # True if technically usable / valid animal crop; False if empty/corrupt/non-wildlife
-    is_non_biological_trigger: bool = False  # e.g., person/vehicle/no_animal_detection/corrupt audio
+    signal_usable: bool  # True if technically usable / valid animal crop
+    technical_status: str = "ok"  # explicit technical status (separate from 4 biological verdicts!)
+    is_non_biological_trigger: bool = False  # confirmed person/vehicle or corrupt signal ONLY
+    is_confirmed_artefact: bool = False  # confirmed environmental/equipment artefact ONLY
     non_bio_reason: str | None = None
     quality_caution: bool = False
     quality_note: str | None = None
@@ -316,6 +414,13 @@ class LabelFreeObservationInput:
     independent_repeat_count: int = 1  # distinct sessions/locations (NEVER burst frames or clip segments)
     cluster_stable: bool | None = None
     validation_issues: tuple[str, ...] = field(default_factory=tuple)
+
+    def __post_init__(self) -> None:
+        if self.technical_status not in ALLOWED_TECHNICAL_STATUSES:
+            raise ValueError(
+                f"Invalid technical_status {self.technical_status!r}; "
+                f"expected one of {ALLOWED_TECHNICAL_STATUSES}"
+            )
 
 
 @dataclass
@@ -325,6 +430,7 @@ class OpenSetVerdict:
     observation_id: str
     modality: str
     primary_verdict: str
+    technical_status: str
     bank_status: str  # "matched_known_bank" | "unknown_to_bank" | "not_applicable" | "unavailable"
     top1_predicted: str
     top5_predicted: list[str]
@@ -343,6 +449,8 @@ class OpenSetVerdict:
     def __post_init__(self) -> None:
         if self.primary_verdict not in ALLOWED_VERDICTS:
             raise ValueError(f"Invalid verdict: {self.primary_verdict!r}")
+        if self.technical_status not in ALLOWED_TECHNICAL_STATUSES:
+            raise ValueError(f"Invalid technical_status: {self.technical_status!r}")
 
     def to_dict(self) -> dict[str, Any]:
         return asdict(self)
@@ -354,18 +462,35 @@ def generate_label_free_verdict(
     score_name: str,
     threshold: float,
 ) -> OpenSetVerdict:
-    """Generate one of the 4 canonical verdicts WITHOUT inspecting any dataset label."""
+    """Generate one of the 4 canonical verdicts WITHOUT inspecting any dataset label.
+
+    Critical scientific rule (Phase 3.1):
+    - Missing detector output (`detector_no_detection`), unconfirmed empty frames
+      (`empty_unconfirmed`), obstructed animals (`obstructed_animal`), and low-quality
+      images (`low_quality_image`) do NOT prove noise or artefact — they carry an explicit
+      `technical_status` and return `ambiguous_insufficient_evidence`.
+    - ONLY confirmed non-wildlife triggers (`person`/`vehicle`), corrupt signals, or
+      confirmed environmental/equipment artefacts return `noise_or_artefact`.
+    """
     supporting: list[str] = []
     contradicting: list[str] = []
 
-    # Gate 1: Non-biological trigger / failed usability / no animal detection
-    if obs.is_non_biological_trigger or not obs.signal_usable:
-        reason = obs.non_bio_reason or "Signal failed usability or biological-presence check."
+    # Gate 1: ONLY confirmed non-wildlife triggers, corrupt signals, or confirmed artefacts
+    if (
+        obs.is_non_biological_trigger
+        or obs.is_confirmed_artefact
+        or obs.technical_status in CONFIRMED_NON_BIO_OR_ARTEFACT_STATUSES
+    ):
+        tech = obs.technical_status
+        if tech == "ok":
+            tech = "confirmed_artefact" if obs.is_confirmed_artefact else "confirmed_non_wildlife_trigger"
+        reason = obs.non_bio_reason or f"Confirmed non-biological/artefact status ({tech})."
         contradicting.append(reason)
         return OpenSetVerdict(
             observation_id=obs.observation_id,
             modality=obs.modality,
             primary_verdict=VERDICT_NOISE_OR_ARTEFACT,
+            technical_status=tech,
             bank_status="not_applicable",
             top1_predicted="",
             top5_predicted=[],
@@ -378,17 +503,47 @@ def generate_label_free_verdict(
             top1_zscore=None,
             supporting_evidence=supporting,
             contradicting_evidence=contradicting,
-            explanation=f"Classified as noise_or_artefact without dataset labels: {reason}",
-            recommended_next_action="Archive as non-target/unusable trigger unless auditing detector false negatives.",
+            explanation=f"Classified as noise_or_artefact without dataset labels ({tech}): {reason}",
+            recommended_next_action="Archive as confirmed non-target trigger or artefact unless spot-checking.",
         )
 
-    # Gate 2: Missing / invalid embedding or validation issues
+    # Gate 1b: Detector miss / unconfirmed empty / obstructed / low quality -> AMBIGUOUS (NOT noise_or_artefact!)
+    if obs.technical_status in INSUFFICIENT_TECHNICAL_STATUSES or not obs.signal_usable:
+        tech = obs.technical_status if obs.technical_status != "ok" else "detector_no_detection"
+        reason = obs.non_bio_reason or f"Insufficient visual/acoustic evidence ({tech})."
+        contradicting.append(reason)
+        return OpenSetVerdict(
+            observation_id=obs.observation_id,
+            modality=obs.modality,
+            primary_verdict=VERDICT_AMBIGUOUS,
+            technical_status=tech,
+            bank_status="unavailable",
+            top1_predicted="",
+            top5_predicted=[],
+            score_name=score_name,
+            score_value=None,
+            threshold_used=round(float(threshold), 6),
+            top1_proto_sim=None,
+            proto_margin=None,
+            nn_sim=None,
+            top1_zscore=None,
+            supporting_evidence=supporting,
+            contradicting_evidence=contradicting,
+            explanation=(
+                f"Insufficient biological evidence (technical_status={tech}): {reason}. "
+                "A missing detector output or low-quality/occluded frame does NOT confirm noise or artefact."
+            ),
+            recommended_next_action="Inspect original media visually or retry detection at lower threshold before ruling out an animal.",
+        )
+
+    # Gate 2: Missing / invalid embedding
     if not obs.has_embedding or open_set_scores is None or not open_set_scores.get("valid_embedding"):
         contradicting.append("Valid embedding unavailable for reference-bank comparison.")
         return OpenSetVerdict(
             observation_id=obs.observation_id,
             modality=obs.modality,
             primary_verdict=VERDICT_AMBIGUOUS,
+            technical_status="missing_embedding",
             bank_status="unavailable",
             top1_predicted="",
             top5_predicted=[],
@@ -430,6 +585,7 @@ def generate_label_free_verdict(
             observation_id=obs.observation_id,
             modality=obs.modality,
             primary_verdict=VERDICT_KNOWN_SPECIES,
+            technical_status=obs.technical_status,
             bank_status="matched_known_bank",
             top1_predicted=t1_pred,
             top5_predicted=t5_pred,
@@ -467,6 +623,7 @@ def generate_label_free_verdict(
                 observation_id=obs.observation_id,
                 modality=obs.modality,
                 primary_verdict=VERDICT_CANDIDATE_PATTERN,
+                technical_status=obs.technical_status,
                 bank_status="unknown_to_bank",
                 top1_predicted=t1_pred,
                 top5_predicted=t5_pred,
@@ -496,6 +653,7 @@ def generate_label_free_verdict(
             observation_id=obs.observation_id,
             modality=obs.modality,
             primary_verdict=VERDICT_AMBIGUOUS,
+            technical_status=obs.technical_status,
             bank_status="unknown_to_bank",
             top1_predicted=t1_pred,
             top5_predicted=t5_pred,
@@ -520,6 +678,7 @@ def generate_label_free_verdict(
         observation_id=obs.observation_id,
         modality=obs.modality,
         primary_verdict=VERDICT_AMBIGUOUS,
+        technical_status=obs.technical_status,
         bank_status="matched_known_bank",
         top1_predicted=t1_pred,
         top5_predicted=t5_pred,

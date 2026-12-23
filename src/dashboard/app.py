@@ -30,6 +30,7 @@ from src.falsification_engine.pipeline import run_falsification_pipeline  # noqa
 FALS_DIR = PROJECT_ROOT / "outputs" / "falsification"
 AUDIO_DIR = PROJECT_ROOT / "outputs" / "audio"
 IMAGE_DIR = PROJECT_ROOT / "outputs" / "images"
+OPEN_SET_DIR = PROJECT_ROOT / "outputs" / "v2" / "open_set"
 
 VERDICT_LABELS = {
     "known_species": "Known species",
@@ -87,6 +88,12 @@ def load_dashboard_data() -> dict:
     img_det = pd.read_csv(IMAGE_DIR / "megadetector_detections.csv")
     img_meta = pd.read_csv(IMAGE_DIR / "image_metadata.csv")
 
+    open_set_status = None
+    open_set_df = None
+    if (OPEN_SET_DIR / "integration_status.json").exists() and (OPEN_SET_DIR / "baseline_48_open_set_verdicts.csv").exists():
+        open_set_status = json.loads((OPEN_SET_DIR / "integration_status.json").read_text(encoding="utf-8"))
+        open_set_df = pd.read_csv(OPEN_SET_DIR / "baseline_48_open_set_verdicts.csv")
+
     return {
         "bundle": bundle,
         "system_status": system_status,
@@ -103,6 +110,8 @@ def load_dashboard_data() -> dict:
         "audio_queue": audio_queue,
         "img_det": img_det,
         "img_meta": img_meta,
+        "open_set_status": open_set_status,
+        "open_set_df": open_set_df,
     }
 
 
@@ -203,9 +212,16 @@ def render_overview(data: dict) -> None:
         bc_model = status["bioclip_status"].get("model_name")
         st.markdown(
             f'<div class="warn-box"><strong>Integration status:</strong> <strong>BioCLIP 2</strong> embeddings '
-            f'(<code>{bc_model}</code>, shape <code>{bc_shape}</code>) are connected; however, no verified taxonomic '
-            f'reference bank is attached yet, so animal crops stay <code>ambiguous_insufficient_evidence</code>. '
-            f'Audio embeddings use <strong>BirdNET v2.4</strong> (<code>is_perch=False</code>), repeatability is untested '
+            f'(<code>{bc_model}</code>, shape <code>{bc_shape}</code>) are connected; '
+            + (
+                f'Phase 3.1 label-free open-set banks (<code>{data["open_set_status"]["audio_bank"]["n_classes"]}</code> WG audio species, '
+                f'<code>{data["open_set_status"]["image_bank"]["n_classes"]}</code> CCT20 US fauna classes) are attached in Section 9 '
+                f'with leave-self-out exclusion (<code>{data["open_set_status"]["audio_bank"]["self_match_observations_excluded"]}</code> audio, '
+                f'<code>{data["open_set_status"]["image_bank"]["self_match_observations_excluded"]}</code> image excluded). '
+                if data.get("open_set_status")
+                else 'however, no verified taxonomic reference bank is attached yet, so animal crops stay <code>ambiguous_insufficient_evidence</code>. '
+            )
+            + f'Audio embeddings use <strong>BirdNET v2.4</strong> (<code>is_perch=False</code>), repeatability is untested '
             f'for single-recording audio species, and BirdCLEF 2024 audio &amp; CCT20 images remain '
             f'<strong>strictly unlinked</strong> (0 cross-modal links).</div>',
             unsafe_allow_html=True,
@@ -791,6 +807,43 @@ def render_system_status(data: dict) -> None:
         st.warning("Data warnings: " + "; ".join(s["data_warnings"]))
     else:
         st.success("No file-loading warnings.")
+
+    os_st = data.get("open_set_status")
+    os_df = data.get("open_set_df")
+    if os_st and os_df is not None:
+        st.markdown("#### Phase 3.1 Label-Free Open-Set Engine (v2 Reference Banks)")
+        st.caption(
+            f"Dataset labels used in verdicts: **`{os_st['dataset_labels_used_in_verdicts']}`** · "
+            f"Self-match exclusions: audio **`{os_st['audio_bank']['self_match_observations_excluded']}`**, "
+            f"image **`{os_st['image_bank']['self_match_observations_excluded']}`** · "
+            f"Cross-modal links: **`{os_st['cross_modal_links']}`** · "
+            f"CCT20 image bank region: `{os_st['image_bank']['fauna_region']}`"
+        )
+        oc1, oc2 = st.columns(2)
+        with oc1:
+            st.markdown("**Audio Bank (`audio_species_bank.npz`)**")
+            st.json(os_st["audio_bank"])
+        with oc2:
+            st.markdown("**Image Bank (`image_species_bank.npz`)**")
+            st.json(os_st["image_bank"])
+        st.dataframe(
+            os_df[
+                [
+                    "observation_id",
+                    "modality",
+                    "technical_status",
+                    "primary_verdict",
+                    "bank_status",
+                    "top1_predicted",
+                    "score_name",
+                    "score_value",
+                    "threshold_used",
+                    "self_match_rows_excluded",
+                ]
+            ],
+            use_container_width=True,
+            hide_index=True,
+        )
 
 
 def main() -> None:

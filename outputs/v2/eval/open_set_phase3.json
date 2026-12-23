@@ -1,9 +1,9 @@
 {
-  "generated_at_utc": "2026-12-23T19:49:41Z",
+  "generated_at_utc": "2026-12-23T19:56:35Z",
   "seed": 42,
   "bootstrap_resamples": 2000,
   "cross_modal_links": 0,
-  "runtime_sec": 91.57,
+  "runtime_sec": 101.5,
   "audio": {
     "modality": "audio",
     "model_name": "BirdNET-v2.4-fp16-litert-fallback",
@@ -16,6 +16,7 @@
     "n_test_held_out": 50,
     "n_non_ok_manifest_rows": 0,
     "non_ok_status_counts": {},
+    "non_ok_technical_status_counts": {},
     "non_ok_verdict_counts": {},
     "known_closed_set_top1": 0.9,
     "calibration": {
@@ -110,7 +111,9 @@
           0.92,
           1.0
         ],
+        "unknown_acceptance_rate": 0.02,
         "fpr_known": 0.26,
+        "false_rejection_rate": 0.26,
         "fpr_ci95": [
           0.14,
           0.38
@@ -157,7 +160,9 @@
           0.04,
           0.22
         ],
+        "unknown_acceptance_rate": 0.88,
         "fpr_known": 0.04,
+        "false_rejection_rate": 0.04,
         "fpr_ci95": [
           0.0,
           0.1
@@ -202,7 +207,9 @@
             0.04,
             0.22
           ],
+          "unknown_acceptance_rate": 0.88,
           "fpr_known": 0.04,
+          "false_rejection_rate": 0.04,
           "fpr_ci95": [
             0.0,
             0.1
@@ -244,7 +251,9 @@
             0.36,
             0.64
           ],
+          "unknown_acceptance_rate": 0.5,
           "fpr_known": 0.2,
+          "false_rejection_rate": 0.2,
           "fpr_ci95": [
             0.1,
             0.32
@@ -286,7 +295,9 @@
             0.6395,
             0.88
           ],
+          "unknown_acceptance_rate": 0.24,
           "fpr_known": 0.32,
+          "false_rejection_rate": 0.32,
           "fpr_ci95": [
             0.2,
             0.46
@@ -330,7 +341,9 @@
             0.12,
             0.34
           ],
+          "unknown_acceptance_rate": 0.78,
           "fpr_known": 0.1,
+          "false_rejection_rate": 0.1,
           "fpr_ci95": [
             0.02,
             0.18
@@ -372,7 +385,9 @@
             0.36,
             0.64
           ],
+          "unknown_acceptance_rate": 0.5,
           "fpr_known": 0.28,
+          "false_rejection_rate": 0.28,
           "fpr_ci95": [
             0.16,
             0.4
@@ -414,7 +429,9 @@
             0.64,
             0.88
           ],
+          "unknown_acceptance_rate": 0.24,
           "fpr_known": 0.46,
+          "false_rejection_rate": 0.46,
           "fpr_ci95": [
             0.32,
             0.6
@@ -458,7 +475,9 @@
             0.5,
             0.76
           ],
+          "unknown_acceptance_rate": 0.36,
           "fpr_known": 0.14,
+          "false_rejection_rate": 0.14,
           "fpr_ci95": [
             0.06,
             0.24
@@ -500,7 +519,9 @@
             0.86,
             1.0
           ],
+          "unknown_acceptance_rate": 0.06,
           "fpr_known": 0.22,
+          "false_rejection_rate": 0.22,
           "fpr_ci95": [
             0.1,
             0.34
@@ -542,7 +563,9 @@
             0.92,
             1.0
           ],
+          "unknown_acceptance_rate": 0.02,
           "fpr_known": 0.26,
+          "false_rejection_rate": 0.26,
           "fpr_ci95": [
             0.14,
             0.38
@@ -586,7 +609,9 @@
             0.1,
             0.32
           ],
+          "unknown_acceptance_rate": 0.8,
           "fpr_known": 0.06,
+          "false_rejection_rate": 0.06,
           "fpr_ci95": [
             0.0,
             0.14
@@ -628,7 +653,9 @@
             0.38,
             0.66
           ],
+          "unknown_acceptance_rate": 0.48,
           "fpr_known": 0.22,
+          "false_rejection_rate": 0.22,
           "fpr_ci95": [
             0.12,
             0.34
@@ -670,7 +697,9 @@
             0.54,
             0.8
           ],
+          "unknown_acceptance_rate": 0.32,
           "fpr_known": 0.34,
+          "false_rejection_rate": 0.34,
           "fpr_ci95": [
             0.2,
             0.48
@@ -739,8 +768,11 @@
     "non_ok_status_counts": {
       "no_animal_detection": 253
     },
+    "non_ok_technical_status_counts": {
+      "detector_no_detection": 253
+    },
     "non_ok_verdict_counts": {
-      "noise_or_artefact": 253
+      "ambiguous_insufficient_evidence": 253
     },
     "known_closed_set_top1": 0.6963,
     "calibration": {
@@ -835,7 +867,9 @@
           0.5171,
           0.6502
         ],
+        "unknown_acceptance_rate": 0.4187,
         "fpr_known": 0.3717,
+        "false_rejection_rate": 0.3717,
         "fpr_ci95": [
           0.3037,
           0.4398
@@ -882,7 +916,9 @@
           0.0887,
           0.1823
         ],
+        "unknown_acceptance_rate": 0.867,
         "fpr_known": 0.0838,
+        "false_rejection_rate": 0.0838,
         "fpr_ci95": [
           0.0471,
           0.1257
@@ -927,7 +963,9 @@
             0.0887,
             0.1823
           ],
+          "unknown_acceptance_rate": 0.867,
           "fpr_known": 0.0838,
+          "false_rejection_rate": 0.0838,
           "fpr_ci95": [
             0.0471,
             0.1257
@@ -969,7 +1007,9 @@
             0.1773,
             0.3005
           ],
+          "unknown_acceptance_rate": 0.7635,
           "fpr_known": 0.178,
+          "false_rejection_rate": 0.178,
           "fpr_ci95": [
             0.1255,
             0.2356
@@ -1011,7 +1051,9 @@
             0.8079,
             0.9016
           ],
+          "unknown_acceptance_rate": 0.1429,
           "fpr_known": 0.5445,
+          "false_rejection_rate": 0.5445,
           "fpr_ci95": [
             0.4712,
             0.6126
@@ -1055,7 +1097,9 @@
             0.1823,
             0.3005
           ],
+          "unknown_acceptance_rate": 0.7586,
           "fpr_known": 0.1099,
+          "false_rejection_rate": 0.1099,
           "fpr_ci95": [
             0.0681,
             0.1571
@@ -1097,7 +1141,9 @@
             0.3399,
             0.4729
           ],
+          "unknown_acceptance_rate": 0.5961,
           "fpr_known": 0.2408,
+          "false_rejection_rate": 0.2408,
           "fpr_ci95": [
             0.178,
             0.3037
@@ -1139,7 +1185,9 @@
             0.5171,
             0.6502
           ],
+          "unknown_acceptance_rate": 0.4187,
           "fpr_known": 0.3717,
+          "false_rejection_rate": 0.3717,
           "fpr_ci95": [
             0.3037,
             0.4398
@@ -1183,7 +1231,9 @@
             0.1724,
             0.2857
           ],
+          "unknown_acceptance_rate": 0.7685,
           "fpr_known": 0.089,
+          "false_rejection_rate": 0.089,
           "fpr_ci95": [
             0.0524,
             0.1309
@@ -1225,7 +1275,9 @@
             0.4187,
             0.5567
           ],
+          "unknown_acceptance_rate": 0.5123,
           "fpr_known": 0.1832,
+          "false_rejection_rate": 0.1832,
           "fpr_ci95": [
             0.1309,
             0.2408
@@ -1267,7 +1319,9 @@
             0.8818,
             0.9557
           ],
+          "unknown_acceptance_rate": 0.0788,
           "fpr_known": 0.4974,
+          "false_rejection_rate": 0.4974,
           "fpr_ci95": [
             0.4241,
             0.5707
@@ -1311,7 +1365,9 @@
             0.0837,
             0.1773
           ],
+          "unknown_acceptance_rate": 0.8719,
           "fpr_known": 0.0628,
+          "false_rejection_rate": 0.0628,
           "fpr_ci95": [
             0.0314,
             0.0995
@@ -1353,7 +1409,9 @@
             0.266,
             0.399
           ],
+          "unknown_acceptance_rate": 0.67,
           "fpr_known": 0.178,
+          "false_rejection_rate": 0.178,
           "fpr_ci95": [
             0.1257,
             0.2356
@@ -1395,7 +1453,9 @@
             0.4581,
             0.5961
           ],
+          "unknown_acceptance_rate": 0.4729,
           "fpr_known": 0.2513,
+          "false_rejection_rate": 0.2513,
           "fpr_ci95": [
             0.1885,
             0.3141

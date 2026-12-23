@@ -99,13 +99,16 @@ def stratified_bootstrap_ci(
         lo, hi = np.quantile(arr, [0.025, 0.975])
         return [round(float(lo), 4), round(float(hi), 4)]
 
+    # Also add unknown_acceptance_rate (= 1 - TPR) and false_rejection_rate (= FPR) explicitly
     out: dict[str, Any] = {
         "threshold": round(float(thr), 6),
         "auroc": round(pt_auroc, 4),
         "auroc_ci95": _ci(b_auroc),
         "tpr_unknown": round(pt_tpr, 4),
         "tpr_ci95": _ci(b_tpr),
+        "unknown_acceptance_rate": round(1.0 - pt_tpr, 4),
         "fpr_known": round(pt_fpr, 4),
+        "false_rejection_rate": round(pt_fpr, 4),
         "fpr_ci95": _ci(b_fpr),
         "balanced_accuracy": round(pt_bal, 4),
         "balanced_accuracy_ci95": _ci(b_bal),
@@ -202,6 +205,7 @@ def evaluate_modality(
                 "observation_id": v.observation_id,
                 "modality": v.modality,
                 "primary_verdict": v.primary_verdict,
+                "technical_status": v.technical_status,
                 "bank_status": v.bank_status,
                 "top1_predicted": v.top1_predicted,
                 "score_name": v.score_name,
@@ -219,20 +223,32 @@ def evaluate_modality(
             })
     verdicts_df = pd.DataFrame(verdict_rows)
 
-    # Full-manifest non-biological screening check (e.g., 253 no_animal_detection images)
+    # Full-manifest non-ok screening: detector misses are NOT noise_or_artefact!
     non_ok = m[m["_status"] != "ok"]
     non_ok_verdict_counts: dict[str, int] = {}
+    non_ok_tech_counts: dict[str, int] = {}
     for r in non_ok.to_dict(orient="records"):
+        raw_st = str(r["_status"])
+        if raw_st == "no_animal_detection":
+            tech_st = "detector_no_detection"
+            is_non_bio = False
+            reason = "MegaDetector produced no animal detection above conf=0.20 (miss/occlusion/night-IR possible)."
+        else:
+            tech_st = "corrupt_signal"
+            is_non_bio = True
+            reason = raw_st
         obs = LabelFreeObservationInput(
             observation_id=str(r["observation_id"]),
             modality=modality,
             signal_usable=False,
-            is_non_biological_trigger=True,
-            non_bio_reason=str(r["_status"]),
+            technical_status=tech_st,
+            is_non_biological_trigger=is_non_bio,
+            non_bio_reason=reason,
             has_embedding=False,
         )
         v = generate_label_free_verdict(obs, None, sel_score, sel_thr)
         non_ok_verdict_counts[v.primary_verdict] = non_ok_verdict_counts.get(v.primary_verdict, 0) + 1
+        non_ok_tech_counts[v.technical_status] = non_ok_tech_counts.get(v.technical_status, 0) + 1
 
     # Also summarize verdict breakdown by known vs held-out (evaluation only)
     verdict_breakdown = (
@@ -254,6 +270,7 @@ def evaluate_modality(
         "n_test_held_out": len(ho_df),
         "n_non_ok_manifest_rows": len(non_ok),
         "non_ok_status_counts": non_ok["_status"].value_counts().to_dict(),
+        "non_ok_technical_status_counts": non_ok_tech_counts,
         "non_ok_verdict_counts": non_ok_verdict_counts,
         "known_closed_set_top1": round(float(np.mean(k_correct)), 4),
         "calibration": calib,
@@ -303,7 +320,7 @@ def write_markdown_report(summary: dict[str, Any]) -> str:
             "",
             f"- **Model:** `{r['model_name']}`" + (f" (`is_perch={r['is_perch']}`)" if r["is_perch"] is not None else ""),
             f"- **Counts:** `bank={r['n_bank_rows']}` (`{r['n_bank_classes']}` classes), `val={r['n_val_known']}`, `test_known={r['n_test_known']}`, `test_held_out={r['n_test_held_out']}`",
-            f"- **Non-OK manifest rows screened as `noise_or_artefact` (label-free):** `{r['n_non_ok_manifest_rows']}` (`{r['non_ok_status_counts']}`)",
+            f"- **Non-OK manifest rows:** `{r['n_non_ok_manifest_rows']}` (`technical_status={r['non_ok_technical_status_counts']}` → **`verdicts={r['non_ok_verdict_counts']}`**; detector misses are never classified as `noise_or_artefact`)",
             f"- **Calibration-selected score (`val_known` vs `bank_LOSO`):** **`{sel['score_name']}`** @ `{sel['threshold']:.4f}` (never tuned on test)",
             "",
             "| Operating Point | Score | Thr | AUROC (95% CI) | TPR Unknown (95% CI) | FPR Known (95% CI) | Bal. Acc (95% CI) | Sel. Known Top-1 |",
@@ -315,14 +332,14 @@ def write_markdown_report(summary: dict[str, Any]) -> str:
             "",
             "### All Pre-Specified Scores & Operating Points (No Cherry-Picking)",
             "",
-            "| Score | Operating Point | Thr | AUROC (95% CI) | TPR | FPR | Bal. Acc |",
-            "| --- | --- | ---: | --- | ---: | ---: | ---: |",
+            "| Score | Operating Point | Thr | AUROC (95% CI) | TPR Unknown | Unk. Accept (1−TPR) | FPR / False Rej. | Bal. Acc |",
+            "| --- | --- | ---: | --- | ---: | ---: | ---: | ---: |",
         ])
         for sname in SCORE_NAMES:
             for op in ["val_q10", "val_q20", "youden_loso"]:
                 m = r["all_scores_and_operating_points"][sname][op]
                 lines.append(
-                    f"| `{sname}` | `{op}` | `{m['threshold']:.4f}` | `{m['auroc']:.4f}` `{m['auroc_ci95']}` | `{m['tpr_unknown']:.4f}` | `{m['fpr_known']:.4f}` | `{m['balanced_accuracy']:.4f}` |"
+                    f"| `{sname}` | `{op}` | `{m['threshold']:.4f}` | `{m['auroc']:.4f}` `{m['auroc_ci95']}` | `{m['tpr_unknown']:.4f}` | `{m['unknown_acceptance_rate']:.4f}` | `{m['fpr_known']:.4f}` | `{m['balanced_accuracy']:.4f}` |"
                 )
         lines.extend(["", "### Test-Set Label-Free Verdict Breakdown", ""])
         for row in r["test_verdict_breakdown_eval_only"]:
