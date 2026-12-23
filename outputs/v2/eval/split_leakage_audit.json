@@ -1,0 +1,80 @@
+{
+  "seed": 42,
+  "audio_manifest": "data/v2/audio_manifest.csv",
+  "image_manifest": "data/v2/image_manifest.csv",
+  "audio_audit": {
+    "n_rows": 300,
+    "n_species_total": 30,
+    "n_known_species": 25,
+    "n_held_out_species": 5,
+    "held_out_species_list": [
+      "grejun2",
+      "indpit1",
+      "mawthr1",
+      "rewbul",
+      "tibfly3"
+    ],
+    "split_counts": {
+      "bank": 150,
+      "test": 50,
+      "val": 50,
+      "held_out_test": 50
+    },
+    "duplicate_filenames": 0,
+    "duplicate_observation_ids": 0,
+    "held_out_in_bank": 0,
+    "held_out_in_val": 0,
+    "within_species_author_overlap": {
+      "bank_val": 0,
+      "bank_test": 0,
+      "val_test": 0
+    },
+    "within_species_loc_overlap": {
+      "bank_val": 0,
+      "bank_test": 0,
+      "val_test": 0
+    },
+    "missing_capture_date_rows": 300,
+    "license_counts": {
+      "Creative Commons Attribution-NonCommercial-ShareAlike 4.0": 261,
+      "Creative Commons Attribution-NonCommercial-ShareAlike 3.0": 24,
+      "Creative Commons Attribution-ShareAlike 4.0": 14,
+      "Creative Commons Attribution-ShareAlike 3.0": 1
+    },
+    "reuses_existing_person1_recordings": 5,
+    "grouping_note": "Grouped by connected components of (author, loc_key rounded to 2dp / 0.01-deg ~1.1km lat) per species; BirdCLEF 2024 train_metadata.csv omits capture dates/session timestamps."
+  },
+  "image_audit": {
+    "n_rows": 1440,
+    "n_classes_total": 12,
+    "n_known_classes": 10,
+    "n_held_out_classes": 2,
+    "held_out_classes_list": [
+      "cat",
+      "raccoon"
+    ],
+    "split_counts": {
+      "bank": 720,
+      "test": 240,
+      "val": 240,
+      "held_out_test": 240
+    },
+    "duplicate_filenames": 0,
+    "duplicate_seq_ids": 0,
+    "held_out_in_bank": 0,
+    "held_out_in_val": 0,
+    "within_class_location_overlap": {
+      "bank_val": 0,
+      "bank_test": 0,
+      "val_test": 0
+    },
+    "within_class_seq_overlap": {
+      "bank_val": 0,
+      "bank_test": 0,
+      "val_test": 0
+    },
+    "non_null_lat_lon": 0,
+    "fauna_region_note": "CCT20 is US California/Southwest camera-trap fauna \u2014 NOT Western Ghats biodiversity.",
+    "execution_status": "manifest_ready_inference_blocked_by_ram_and_missing_bioclip2_runtime"
+  }
+}

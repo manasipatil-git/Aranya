@@ -1,0 +1,265 @@
+{
+  "generated_at_utc": "2026-12-23T17:50:18Z",
+  "seed": 42,
+  "audio": {
+    "status": "complete",
+    "model_name": "BirdNET-v2.4-fp16-litert-fallback",
+    "is_perch": false,
+    "embedding_dim": 1024,
+    "manifest_path": "data/v2/audio_manifest.csv",
+    "bank_path": "outputs/v2/banks/audio_species_bank.npz",
+    "embeddings_cache_path": "outputs/v2/banks/audio_embeddings_v2.npz",
+    "val_predictions_path": "outputs/v2/eval/audio_val_predictions.csv",
+    "test_predictions_path": "outputs/v2/eval/audio_test_predictions.csv",
+    "confusion_matrix_path": "outputs/v2/eval/audio_confusion_matrix.csv",
+    "n_manifest_rows": 300,
+    "n_encoded_ok": 300,
+    "n_failed_or_missing": 0,
+    "n_bank_species": 25,
+    "n_bank_recordings": 150,
+    "n_held_out_species": 5,
+    "held_out_species": [
+      "grejun2",
+      "indpit1",
+      "mawthr1",
+      "rewbul",
+      "tibfly3"
+    ],
+    "min_support_per_species": 3,
+    "split_counts": {
+      "bank": 150,
+      "test": 50,
+      "val": 50,
+      "held_out_test": 50
+    },
+    "runtime_sec": {
+      "load": 0.03,
+      "encode": 530.51
+    },
+    "val_calibration": {
+      "method": "val_known_quantile_0.10",
+      "threshold_top1_proto_sim": 0.725101,
+      "val_known_count": 50,
+      "val_known_sim_min": 0.696048,
+      "val_known_sim_median": 0.821964,
+      "val_known_sim_max": 0.919095,
+      "val_known_accept_rate_at_threshold": 0.9,
+      "note": "Threshold calibrated strictly on known validation observations; held-out test species were never inspected during calibration."
+    },
+    "test_metrics": {
+      "n_known_test": 50,
+      "n_held_out_test": 50,
+      "known_closed_set_top1_accuracy": 0.9,
+      "known_closed_set_top5_accuracy": 0.98,
+      "known_closed_set_macro_f1": 0.8827,
+      "known_nn_top1_accuracy": 0.8,
+      "unknown_to_bank_detection": {
+        "threshold_top1_proto_sim": 0.725101,
+        "auroc": 0.7904,
+        "held_out_detected_as_unknown_tpr": 0.12,
+        "known_falsely_abstained_fpr": 0.04,
+        "unknown_precision": 0.75,
+        "unknown_f1": 0.2069,
+        "tp_unknown": 6,
+        "fn_missed_unknown": 44,
+        "fp_false_abstention": 2,
+        "tn_accepted_known": 48,
+        "selective_known_top1_accuracy": 0.9167,
+        "mean_known_top1_proto_sim": 0.8131,
+        "mean_held_out_top1_proto_sim": 0.7633
+      },
+      "per_species_metrics": [
+        {
+          "species_code": "ashpri1",
+          "support": 2,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        {
+          "species_code": "asikoe2",
+          "support": 2,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        {
+          "species_code": "bkcbul1",
+          "support": 2,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        {
+          "species_code": "blhori1",
+          "support": 2,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        {
+          "species_code": "brcful1",
+          "support": 2,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        {
+          "species_code": "brnhao1",
+          "support": 2,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        {
+          "species_code": "cohcuc1",
+          "support": 2,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        {
+          "species_code": "comior1",
+          "support": 2,
+          "precision": 1.0,
+          "recall": 0.5,
+          "f1": 0.6667
+        },
+        {
+          "species_code": "comtai1",
+          "support": 2,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        {
+          "species_code": "grecou1",
+          "support": 2,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        {
+          "species_code": "grewar3",
+          "support": 2,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        {
+          "species_code": "grtdro1",
+          "support": 2,
+          "precision": 0.5,
+          "recall": 1.0,
+          "f1": 0.6667
+        },
+        {
+          "species_code": "gybpri1",
+          "support": 2,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        {
+          "species_code": "insbab1",
+          "support": 2,
+          "precision": 0.6667,
+          "recall": 1.0,
+          "f1": 0.8
+        },
+        {
+          "species_code": "junbab2",
+          "support": 2,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        {
+          "species_code": "junowl1",
+          "support": 2,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        {
+          "species_code": "maghor2",
+          "support": 2,
+          "precision": 1.0,
+          "recall": 0.5,
+          "f1": 0.6667
+        },
+        {
+          "species_code": "placuc3",
+          "support": 2,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        {
+          "species_code": "putbab1",
+          "support": 2,
+          "precision": 0.6667,
+          "recall": 1.0,
+          "f1": 0.8
+        },
+        {
+          "species_code": "rewlap1",
+          "support": 2,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        {
+          "species_code": "ruftre2",
+          "support": 2,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        {
+          "species_code": "stbkin1",
+          "support": 2,
+          "precision": 1.0,
+          "recall": 0.5,
+          "f1": 0.6667
+        },
+        {
+          "species_code": "whbbul2",
+          "support": 2,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        {
+          "species_code": "whcbar1",
+          "support": 2,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        {
+          "species_code": "whtkin2",
+          "support": 2,
+          "precision": 0.6667,
+          "recall": 1.0,
+          "f1": 0.8
+        }
+      ]
+    }
+  },
+  "image": {
+    "status": "blocked_stop_condition_insufficient_ram_and_runtime",
+    "manifest_path": "data/v2/image_manifest.csv",
+    "bank_path": null,
+    "n_manifest_rows": 1440,
+    "n_classes_total": 12,
+    "n_held_out_classes": 2,
+    "held_out_classes": [
+      "cat",
+      "raccoon"
+    ],
+    "precomputed_bioclip2_crops_available_locally": 20,
+    "reason": "System physical RAM available was 1.06 GB / 11.70 GB vs BioCLIP 2 peak RSS 3.62 GB (Person 3 smoke test); open_clip_torch, timm, and BioCLIP 2 weights (1.71 GB) are not installed locally; MegaDetector V6 CPU cropping on 1,440 images requires ~60-70 min.",
+    "runner_script": "scripts/build_image_species_bank_v2.py"
+  }
+}

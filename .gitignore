@@ -36,9 +36,12 @@ models_cache/
 # Raw/source datasets and generated media binaries (excluded for size & licensing)
 data/audio/train_metadata.csv
 data/audio/sample_audio/
+data/v2/audio_files/
 data/images/caltech_images_20210113.json
 data/images/raw/
 data/images/crops/
+data/v2/image_raw/
+data/v2/image_crops/
 
 # OS junk
 .DS_Store
