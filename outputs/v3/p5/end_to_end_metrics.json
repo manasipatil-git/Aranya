@@ -1,0 +1,115 @@
+{
+  "generated_at_utc": "2026-12-23T20:10:21Z",
+  "image": {
+    "dataset": "cct20",
+    "fauna_region": "US_California_Southwest_CameraTraps (NOT Western Ghats)",
+    "overall_detection": {
+      "total_images": 1440,
+      "detected_ok": 1187,
+      "no_animal_detection": 253,
+      "detector_success_rate": 0.8243,
+      "detector_miss_abstention_rate": 0.1757,
+      "by_split": {
+        "bank": {
+          "total": 720,
+          "detected_ok": 591,
+          "no_animal_detection": 129,
+          "detector_success_rate": 0.8208
+        },
+        "held_out_test": {
+          "total": 240,
+          "detected_ok": 203,
+          "no_animal_detection": 37,
+          "detector_success_rate": 0.8458
+        },
+        "test": {
+          "total": 240,
+          "detected_ok": 191,
+          "no_animal_detection": 49,
+          "detector_success_rate": 0.7958
+        },
+        "val": {
+          "total": 240,
+          "detected_ok": 202,
+          "no_animal_detection": 38,
+          "detector_success_rate": 0.8417
+        }
+      }
+    },
+    "closed_set_recognition": {
+      "n_test_known_total": 240,
+      "n_test_known_detected": 191,
+      "n_test_known_missed_by_detector": 49,
+      "n_correct_top1": 133,
+      "accuracy_conditional_on_detection": 0.6963,
+      "accuracy_end_to_end_including_misses": 0.5542
+    },
+    "operating_points": {
+      "phase2_val_q10_proto_sim_0.85655": {
+        "known_selective_correct_e2e": 127,
+        "known_selective_acc_conditional_accepted": 0.7257,
+        "known_selective_acc_e2e_of_240": 0.5292,
+        "known_false_rejection_conditional_on_det": 0.0838,
+        "known_abstention_e2e_total": 0.2708,
+        "known_detector_miss_abstention_e2e": 0.2042,
+        "unknown_rejection_conditional_on_det_tpr": 0.133,
+        "unknown_acceptance_conditional_on_det": 0.867,
+        "unknown_acceptance_e2e_of_total": 0.7333,
+        "unknown_non_match_or_miss_e2e": 0.2667
+      },
+      "phase3_youden_loso_nn_sim_0.921625": {
+        "known_selective_correct_e2e": 92,
+        "known_selective_acc_conditional_accepted": 0.7667,
+        "known_selective_acc_e2e_of_240": 0.3833,
+        "known_false_rejection_conditional_on_det": 0.3717,
+        "known_abstention_e2e_total": 0.5,
+        "known_detector_miss_abstention_e2e": 0.2042,
+        "unknown_rejection_conditional_on_det_tpr": 0.5813,
+        "unknown_acceptance_conditional_on_det": 0.4187,
+        "unknown_acceptance_e2e_of_total": 0.3542,
+        "unknown_non_match_or_miss_e2e": 0.6458
+      }
+    }
+  },
+  "audio": {
+    "dataset": "birdclef2024_western_ghats_subset",
+    "n_eval_rows": 100,
+    "readable_rate": 1.0,
+    "frozen_operating_point": "proto_margin @ 0.036451",
+    "by_quality_tier": {
+      "caution": {
+        "n_total": 49,
+        "n_known": 23,
+        "n_unknown": 26,
+        "known_closed_top1_acc": 0.8261,
+        "known_selective_acc_of_matched": 1.0,
+        "known_false_rejection_rate": 0.3043,
+        "unknown_rejection_rate_tpr": 0.9615,
+        "unknown_acceptance_rate_fpr": 0.0385,
+        "quality_poor_or_unusable_count": 0
+      },
+      "clean": {
+        "n_total": 36,
+        "n_known": 19,
+        "n_unknown": 17,
+        "known_closed_top1_acc": 1.0,
+        "known_selective_acc_of_matched": 1.0,
+        "known_false_rejection_rate": 0.1579,
+        "unknown_rejection_rate_tpr": 1.0,
+        "unknown_acceptance_rate_fpr": 0.0,
+        "quality_poor_or_unusable_count": 0
+      },
+      "unusable": {
+        "n_total": 15,
+        "n_known": 8,
+        "n_unknown": 7,
+        "known_closed_top1_acc": 0.875,
+        "known_selective_acc_of_matched": 1.0,
+        "known_false_rejection_rate": 0.375,
+        "unknown_rejection_rate_tpr": 1.0,
+        "unknown_acceptance_rate_fpr": 0.0,
+        "quality_poor_or_unusable_count": 15
+      }
+    }
+  }
+}
