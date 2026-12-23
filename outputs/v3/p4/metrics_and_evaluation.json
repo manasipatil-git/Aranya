@@ -1,0 +1,174 @@
+{
+  "generated_at_utc": "2026-12-23T20:03:09Z",
+  "runtime_sec": 0.85,
+  "seed": 42,
+  "n_resamples": 25,
+  "cross_modal_links": 0,
+  "audio": {
+    "unseen_hdbscan_post_hoc": {
+      "n_observations": 100,
+      "n_clustered_non_noise": 93,
+      "noise_share": 0.07,
+      "purity_non_noise": 0.129,
+      "nmi_all": 0.1824,
+      "nmi_non_noise": 0.0926
+    },
+    "unseen_agglomerative_post_hoc": {
+      "n_observations": 100,
+      "n_clustered_non_noise": 30,
+      "noise_share": 0.7,
+      "purity_non_noise": 0.8667,
+      "nmi_all": 0.3713,
+      "nmi_non_noise": 0.8696
+    },
+    "exploratory_full_300_post_hoc": {
+      "clustering": {
+        "algorithm": "HDBSCAN",
+        "params": {
+          "min_cluster_size": 4,
+          "min_samples": 2,
+          "metric": "cosine_precomputed"
+        },
+        "n_observations": 300,
+        "n_clusters": 22,
+        "n_noise": 165,
+        "noise_share": 0.55,
+        "cluster_sizes": {
+          "0": 7,
+          "1": 7,
+          "2": 5,
+          "3": 4,
+          "4": 7,
+          "5": 5,
+          "6": 5,
+          "7": 6,
+          "8": 4,
+          "9": 4,
+          "10": 6,
+          "11": 5,
+          "12": 9,
+          "13": 4,
+          "14": 7,
+          "15": 10,
+          "16": 9,
+          "17": 4,
+          "18": 7,
+          "19": 8,
+          "20": 8,
+          "21": 4
+        },
+        "cluster_mean_cosine_sim": {
+          "0": 0.7128,
+          "1": 0.7134,
+          "2": 0.7202,
+          "3": 0.6916,
+          "4": 0.7743,
+          "5": 0.753,
+          "6": 0.7979,
+          "7": 0.7963,
+          "8": 0.7766,
+          "9": 0.7241,
+          "10": 0.7878,
+          "11": 0.8094,
+          "12": 0.8025,
+          "13": 0.7804,
+          "14": 0.7896,
+          "15": 0.7481,
+          "16": 0.8128,
+          "17": 0.7606,
+          "18": 0.7413,
+          "19": 0.7669,
+          "20": 0.7806,
+          "21": 0.7648
+        }
+      },
+      "post_hoc_metrics": {
+        "n_observations": 300,
+        "n_clustered_non_noise": 135,
+        "noise_share": 0.55,
+        "purity_non_noise": 0.8148,
+        "nmi_all": 0.5247,
+        "nmi_non_noise": 0.8862
+      }
+    },
+    "cluster_verdict_counts": {
+      "ambiguous_insufficient_evidence": 3
+    },
+    "n_candidates": 0
+  },
+  "image": {
+    "unseen_hdbscan_post_hoc": {
+      "n_observations": 394,
+      "n_clustered_non_noise": 178,
+      "noise_share": 0.5482,
+      "purity_non_noise": 0.8034,
+      "nmi_all": 0.3715,
+      "nmi_non_noise": 0.7137
+    },
+    "unseen_agglomerative_post_hoc": {
+      "n_observations": 394,
+      "n_clustered_non_noise": 388,
+      "noise_share": 0.0152,
+      "purity_non_noise": 0.3557,
+      "nmi_all": 0.2815,
+      "nmi_non_noise": 0.2848
+    },
+    "exploratory_full_1187_post_hoc": {
+      "clustering": {
+        "algorithm": "HDBSCAN",
+        "params": {
+          "min_cluster_size": 8,
+          "min_samples": 3,
+          "metric": "cosine_precomputed"
+        },
+        "n_observations": 1187,
+        "n_clusters": 13,
+        "n_noise": 669,
+        "noise_share": 0.5636,
+        "cluster_sizes": {
+          "0": 8,
+          "1": 11,
+          "2": 20,
+          "3": 61,
+          "4": 56,
+          "5": 37,
+          "6": 110,
+          "7": 36,
+          "8": 68,
+          "9": 42,
+          "10": 12,
+          "11": 43,
+          "12": 14
+        },
+        "cluster_mean_cosine_sim": {
+          "0": 0.8936,
+          "1": 0.9448,
+          "2": 0.946,
+          "3": 0.9207,
+          "4": 0.9044,
+          "5": 0.9375,
+          "6": 0.8729,
+          "7": 0.9107,
+          "8": 0.9308,
+          "9": 0.9303,
+          "10": 0.9489,
+          "11": 0.9276,
+          "12": 0.9445
+        }
+      },
+      "post_hoc_metrics": {
+        "n_observations": 1187,
+        "n_clustered_non_noise": 518,
+        "noise_share": 0.5636,
+        "purity_non_noise": 0.8398,
+        "nmi_all": 0.4213,
+        "nmi_non_noise": 0.7776
+      }
+    },
+    "cluster_verdict_counts": {
+      "ambiguous_insufficient_evidence": 4,
+      "known_species": 9
+    },
+    "n_candidates": 0
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "generated_at_utc": "2026-12-23T20:03:09Z",
+  "runtime_sec": 0.85,
+  "cross_modal_links": 0,
+  "synthetic_excluded_audio": 0,
+  "synthetic_excluded_image": 0,
+  "audio_n_clusters": 2,
+  "audio_n_candidates": 0,
+  "audio_verdict_counts": {
+    "ambiguous_insufficient_evidence": 3
+  },
+  "image_n_clusters": 12,
+  "image_n_candidates": 0,
+  "image_verdict_counts": {
+    "ambiguous_insufficient_evidence": 4,
+    "known_species": 9
+  },
+  "total_candidates": 0
+}
