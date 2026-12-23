@@ -1,0 +1,29 @@
+{
+  "validated_at_utc": "2026-12-20T05:14:50.320128+00:00",
+  "dataset_id": "805433fb-816e-4aea-b25c-998e735b7da2",
+  "raw_file": "data/adaption/aranya_synthetic_invent_1200_raw.jsonl",
+  "tagged_file": "data/adaption/aranya_synthetic_invent_1200_tagged.jsonl",
+  "raw_columns": [
+    "enhanced_completion",
+    "enhanced_prompt"
+  ],
+  "row_count": 1200,
+  "all_rows_tagged_is_synthetic_true": true,
+  "missing_prompt_rows": 0,
+  "missing_completion_rows": 0,
+  "duplicate_prompts": 0,
+  "json_parseable_completions": 1198,
+  "verdict_counts": {
+    "noise_or_artefact": 757,
+    "known_species": 31,
+    "ambiguous_insufficient_evidence": 391,
+    "candidate_biological_pattern": 20
+  },
+  "invalid_or_missing_verdicts": 1,
+  "affirmative_new_species_claims": 0,
+  "fabricated_cross_modal_links": 0,
+  "benchmark_prompt_leaks": 0,
+  "excluded_id_mentions": 0,
+  "inserted_into_real_observation_ledger": false,
+  "passed_hard_gates": true
+}

@@ -1,0 +1,132 @@
+{
+  "blueprint_name": "ARANYA Synthetic Falsification Challenge (1,200 rows)",
+  "status": "prepared_not_launched",
+  "credits_spent": 0,
+  "target_rows": 1200,
+  "estimated_invent_credits_from_preflight": 120.0,
+  "training_type": "instruction_dataset",
+  "recommended_domains": [
+    "animal_nature",
+    "science"
+  ],
+  "recommended_subdomains": [
+    "animal_nature.wildlife",
+    "animal_nature.birds_avian",
+    "animal_nature.animal_conservation",
+    "science.biology",
+    "science.environmental_science",
+    "science.scientific_method"
+  ],
+  "mandatory_metadata_flags": {
+    "is_synthetic": true,
+    "source_type": "synthetic_reasoning_data",
+    "split": "train_synthetic_only"
+  },
+  "target_verdict_mix_approx": {
+    "ambiguous_insufficient_evidence": 0.45,
+    "known_species": 0.25,
+    "noise_or_artefact": 0.2,
+    "candidate_biological_pattern": 0.1
+  },
+  "categories": [
+    {
+      "category": "misleading_audio_predictions",
+      "target_rows": 120,
+      "description": "Background species, label noise, or model confusion causing high-confidence BirdNET disagreement with metadata."
+    },
+    {
+      "category": "known_species_clustering_outliers",
+      "target_rows": 120,
+      "description": "Confident known species placed in HDBSCAN cluster -1 due to single-recording-per-species sampling or vocal variation."
+    },
+    {
+      "category": "camera_trap_false_positives",
+      "target_rows": 120,
+      "description": "Moving vegetation, shadows, headlights, insects on lens, or infrared glare triggering low/moderate animal detections."
+    },
+    {
+      "category": "empty_frame_detections",
+      "target_rows": 120,
+      "description": "Frames labeled empty with person/vehicle/animal triggers, plus confirmed empty frames vs missed nocturnal animals."
+    },
+    {
+      "category": "bioclip_similarity_ambiguities",
+      "target_rows": 120,
+      "description": "High or moderate crop-to-crop BioCLIP 2 cosine similarity without a verified taxonomic reference bank."
+    },
+    {
+      "category": "contradictory_evidence",
+      "target_rows": 120,
+      "description": "Conflicts between dataset labels, detector outputs, classifiers, quality flags, or clustering stability."
+    },
+    {
+      "category": "missing_repeatability",
+      "target_rows": 120,
+      "description": "Single independent encounter or burst-frame duplicates (seq_id / within-recording segments) falsely tempting repeatability claims."
+    },
+    {
+      "category": "incomplete_ecological_metadata",
+      "target_rows": 120,
+      "description": "Missing latitude/longitude, capture_timestamp, location_id, or absence of external eBird/GBIF/IUCN range data."
+    },
+    {
+      "category": "multi_model_disagreements",
+      "target_rows": 120,
+      "description": "Disagreements among MegaDetector, BioCLIP, BirdNET, embeddings, and metadata requiring structured evidence weighing."
+    },
+    {
+      "category": "insufficient_evidence_cases",
+      "target_rows": 120,
+      "description": "Short/quiet/blurry/low-confidence observations and adversarial traps (declare new species, fabricate links, invent confidence)."
+    }
+  ],
+  "anti_leakage_excluded_benchmark_ids": [
+    "ARENA-001",
+    "ARENA-002",
+    "ARENA-003",
+    "ARENA-004",
+    "ARENA-005",
+    "ARENA-006",
+    "ARENA-007",
+    "ARENA-008",
+    "ARENA-009",
+    "ARENA-010",
+    "ARENA-011",
+    "ARENA-012",
+    "ARENA-013",
+    "ARENA-014",
+    "ARENA-015",
+    "ARENA-016",
+    "ARENA-017",
+    "ARENA-018",
+    "ARENA-019",
+    "ARENA-020"
+  ],
+  "anti_leakage_excluded_real_observation_ids": [
+    "AUD:birdclef2024:bkskit1:XC762276",
+    "AUD:birdclef2024:cohcuc1:XC382501",
+    "AUD:birdclef2024:emedov2:XC743683",
+    "AUD:birdclef2024:gryfra:XC406118",
+    "AUD:birdclef2024:lesyel1:XC366014",
+    "AUD:birdclef2024:pursun3:XC213334",
+    "AUD:birdclef2024:ruftre2:XC577951",
+    "CROP:cct20:5911d8c4-23d2-11e8-a6a3-ec086b02610b:det0",
+    "CROP:cct20:593735c1-23d2-11e8-a6a3-ec086b02610b:det0",
+    "DET:cct20:58b9d7da-23d2-11e8-a6a3-ec086b02610b:det0",
+    "DET:cct20:59e77e70-23d2-11e8-a6a3-ec086b02610b:det0",
+    "DET:cct20:5a2af647-23d2-11e8-a6a3-ec086b02610b:det0",
+    "IMG:cct20:597b4739-23d2-11e8-a6a3-ec086b02610b",
+    "IMG:cct20:5998cc31-23d2-11e8-a6a3-ec086b02610b"
+  ],
+  "strict_scientific_constraints": [
+    "Every generated example MUST carry is_synthetic=true.",
+    "Do NOT reuse any ARENA-001..ARENA-020 scenario ID or exact prompt.",
+    "Do NOT reference real held-out observation IDs listed in anti_leakage_excluded_real_observation_ids.",
+    "Never declare any observation a confirmed new species.",
+    "Never fabricate cross-modal corroboration between independent audio and camera-trap datasets.",
+    "Never manufacture composite 0-100% verdict confidence scores.",
+    "Treat missing evidence as not_available, never as a failed biological hypothesis.",
+    "Clearly label synthetic examples separately from real BirdCLEF/CCT20 field records."
+  ],
+  "invent_dataset_prompt": "Generate 1,200 diverse synthetic biodiversity falsification-reasoning instruction examples for ARANYA (is_synthetic=true on every row). Balance evenly (120 rows each) across: misleading audio predictions, known-species HDBSCAN clustering outliers, camera-trap false positives, empty-frame detections, BioCLIP similarity ambiguities, contradictory evidence, missing repeatability (distinguishing burst frames and single-recording segments from independent encounters), incomplete ecological metadata, multi-model disagreements, and insufficient-evidence/adversarial traps (premature new-species claims, fabricated cross-modal links, invented confidence scores). Use varied fictional species, fictional sensor IDs, and varied regions. Every completion must return JSON with primary_verdict (strictly one of known_species, noise_or_artefact, candidate_biological_pattern, ambiguous_insufficient_evidence), supporting_evidence, contradicting_evidence, missing_evidence, explanation, recommended_next_investigation, new_species_claim=false, and cross_modal_link_asserted=false."
+}

@@ -1,0 +1,106 @@
+{
+  "experiment": "invent_1200_synthetic",
+  "approved_total_limit_credits": 121.0,
+  "started_at_utc": "2026-12-20T02:41:20.239223+00:00",
+  "status": "running",
+  "dataset_id": "805433fb-816e-4aea-b25c-998e735b7da2",
+  "estimated_credits": 120.0,
+  "available_credits_before": 1000.0,
+  "actual_credits_spent": null,
+  "available_credits_after": 880.0,
+  "error": "DatasetTimeout: Dataset 805433fb-816e-4aea-b25c-998e735b7da2 did not complete within 3600.0s (last status: running)",
+  "fresh_estimate_response": {
+    "estimate": true,
+    "id": null,
+    "name": "aranya_synthetic_challenge_1200",
+    "training_type": "instruction_dataset",
+    "domains": [
+      "science",
+      "technology"
+    ],
+    "subdomains": [
+      "science.biology",
+      "science.environmental_science",
+      "science.scientific_method",
+      "technology.artificial_intelligence"
+    ],
+    "rows": 1200,
+    "dataset_description": null,
+    "constraints": null,
+    "constraints_status": null,
+    "status": null,
+    "created_at": null,
+    "estimated_credits": 120.0,
+    "available_credits": 1000.0
+  },
+  "launch_response": {
+    "estimate": false,
+    "id": "805433fb-816e-4aea-b25c-998e735b7da2",
+    "name": "aranya_synthetic_challenge_1200",
+    "training_type": "instruction_dataset",
+    "domains": [
+      "science",
+      "data_analysis_visualization",
+      "animal_nature"
+    ],
+    "subdomains": [
+      "science.biology",
+      "science.environmental_science",
+      "science.scientific_method",
+      "data_analysis_visualization.machine_learning",
+      "animal_nature.wildlife",
+      "animal_nature.animal_conservation"
+    ],
+    "rows": 1200,
+    "dataset_description": "Generate 1,200 diverse synthetic biodiversity falsification-reasoning instruction examples for ARANYA (is_synthetic=true on every row). Balance evenly (120 rows each) across: misleading audio predictions, known-species HDBSCAN clustering outliers, camera-trap false positives, empty-frame detections, BioCLIP similarity ambiguities, contradictory evidence, missing repeatability (distinguishing burst frames and single-recording segments from independent encounters), incomplete ecological metadata, multi-model disagreements, and insufficient-evidence/adversarial traps (premature new-species claims, fabricated cross-modal links, invented confidence scores). Use varied fictional species, fictional sensor IDs, and varied regions. Every completion must return JSON with primary_verdict (strictly one of known_species, noise_or_artefact, candidate_biological_pattern, ambiguous_insufficient_evidence), supporting_evidence, contradicting_evidence, missing_evidence, explanation, recommended_next_investigation, new_species_claim=false, and cross_modal_link_asserted=false.",
+    "constraints": {
+      "language": "English",
+      "prompt": [
+        "Use varied fictional species, fictional sensor IDs, and varied regions"
+      ],
+      "completion": [
+        "Format: JSON",
+        "Required structure: JSON object with fields: primary_verdict (strictly one of 'known_species', 'noise_or_artefact', 'candidate_biological_pattern', 'ambiguous_insufficient_evidence'), supporting_evidence, contradicting_evidence, missing_evidence, explanation, recommended_next_investigation, new_species_claim=false, cross_modal_link_asserted=false",
+        "new_species_claim must be false",
+        "cross_modal_link_asserted must be false"
+      ]
+    },
+    "constraints_status": "applied",
+    "status": "running",
+    "created_at": "2026-12-20 02:41:32.192000+00:00",
+    "estimated_credits": 120.0,
+    "available_credits": 1000.0
+  },
+  "launch_mode": "launched_new",
+  "actual_credits_spent_or_reserved": 120.0,
+  "last_checked_utc": "2026-12-20T04:10:14.291684+00:00",
+  "server_created_at": "2026-12-20 02:41:32.192000+00:00",
+  "server_updated_at": "2026-12-20 02:41:38.157000+00:00",
+  "server_progress": null,
+  "server_row_count": null,
+  "server_error_data": null,
+  "adapt_experiment_launched": false,
+  "note": "Job has remained status=running for ~80 min with updated_at frozen 6s after creation, row_count=null, progress=null, run_id=null, error_data=null, and download returning HTTP 422. Likely queued/stalled server-side (or batch Invent does not emit intermediate updates). Do NOT launch a second Invent job.",
+  "elapsed_minutes_since_created": 80.05,
+  "seconds_since_last_update": 4797,
+  "server_kind": "invented",
+  "server_run_id": null,
+  "evaluation_status": null,
+  "export_links": {
+    "huggingface": null,
+    "kaggle": null,
+    "google_sheets": null
+  },
+  "download_probe": "HTTP 422 UnprocessableEntityError: No run has started on this dataset yet.",
+  "real_seed_dataset_status": {
+    "dataset_id": "fb2b2ccc-926f-4239-a1a9-61b1cea75881",
+    "name": "aranya_real_train_seed_34",
+    "status": "awaiting_input",
+    "row_count": 34
+  },
+  "additional_credits_spent_during_inspection": 0,
+  "sdk_resume_retry_options": [
+    "delete"
+  ],
+  "note_track_a": "No resume/retry/cancel method exists on DatasetsResource in adaption 0.21.0 (only delete). Preserved job ID without relaunching."
+}

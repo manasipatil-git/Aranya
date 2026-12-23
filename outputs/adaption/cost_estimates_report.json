@@ -1,0 +1,85 @@
+{
+  "generated_at_utc": "2026-12-20T02:37:56.448677+00:00",
+  "credits_spent": 0,
+  "paid_jobs_launched": false,
+  "autoscientist_create_called": false,
+  "seed_file": "data/adaption/aranya_train_seed.jsonl",
+  "seed_row_count": 34,
+  "heldout_benchmark_uploaded": false,
+  "dataset_id": "fb2b2ccc-926f-4239-a1a9-61b1cea75881",
+  "dataset_name": "aranya_real_train_seed_34",
+  "upload_status": "uploaded_new",
+  "upload_response": {
+    "dataset_id": "fb2b2ccc-926f-4239-a1a9-61b1cea75881",
+    "status": "pending"
+  },
+  "dataset_detail": {
+    "dataset_id": "fb2b2ccc-926f-4239-a1a9-61b1cea75881",
+    "kind": "uploaded",
+    "source_dataset_id": null,
+    "name": "aranya_real_train_seed_34",
+    "status": "pending",
+    "created_at": "2026-12-20 02:37:36.463000+00:00",
+    "created_by_user_id": "7e404277-45f1-4698-8753-07bc12bc605f",
+    "updated_at": "2026-12-20 02:37:40.645000+00:00",
+    "row_count": null,
+    "configured_column_mapping": null,
+    "evaluation_summary": null,
+    "run_id": null,
+    "progress": null,
+    "error_data": null,
+    "image_column_formats": null
+  },
+  "available_credits": 1000.0,
+  "estimates": {
+    "invent_1200_blueprint": {
+      "estimate": true,
+      "id": null,
+      "name": "aranya_synthetic_challenge_1200",
+      "training_type": "instruction_dataset",
+      "domains": [
+        "science",
+        "data_analysis_visualization",
+        "animal_nature"
+      ],
+      "subdomains": [
+        "science.biology",
+        "science.environmental_science",
+        "science.scientific_method",
+        "data_analysis_visualization.machine_learning",
+        "animal_nature.wildlife"
+      ],
+      "rows": 1200,
+      "dataset_description": null,
+      "constraints": null,
+      "constraints_status": null,
+      "status": null,
+      "created_at": null,
+      "estimated_credits": 120.0,
+      "available_credits": 1000.0
+    },
+    "adapt_real_seed_34": {
+      "run_id": null,
+      "dataset_id": null,
+      "estimated_minutes": 11.0,
+      "estimated_credits_consumed": 1.0,
+      "estimate": true,
+      "blueprint": null,
+      "multimodal_pricing_applied": false,
+      "credit_multiplier": null,
+      "estimatedMinutes": 11,
+      "estimatedCreditsConsumed": 1,
+      "multimodalPricingApplied": false
+    },
+    "augment_domain_500_general_500": {
+      "error": "ConflictError: Error code: 409 - {'statusCode': 409, 'error': 'Conflict', 'message': 'Dataset is not ready to augment (status: awaiting_column_selection). Poll GET /datasets/{dataset_id}/status until it is ready.'}"
+    },
+    "expand_500_rows": {
+      "error": "RateLimitError: Error code: 429 - {'statusCode': 429, 'error': 'Too Many Requests', 'message': 'Rate limit exceeded for launch requests. Retry after 1326 seconds.'}"
+    },
+    "extend_trajectories_seed_34": {
+      "error": "RateLimitError: Error code: 429 - {'statusCode': 429, 'error': 'Too Many Requests', 'message': 'Rate limit exceeded for launch requests. Retry after 1324 seconds.'}"
+    }
+  },
+  "recommended_next_operation": "1) Run `datasets.invent` (1,200 rows, blueprint prompt) first after verifying its exact credit estimate against available balance (`1,000.0` live credits) — remember to tag every output row `is_synthetic=true`. 2) Optionally run `datasets.adapt` on the 34-row real seed (`dataset_id`) if cost is tiny, keeping real vs synthetic separate. 3) Check exact AutoScientist SFT LoRA cost for `Qwen/Qwen3.5-2B` inside the Adaption web UI BEFORE launching training."
+}

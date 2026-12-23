@@ -1,0 +1,56 @@
+{
+  "seed_rows": 34,
+  "adapted_rows": 34,
+  "original_prompt_exact_match": 34,
+  "original_completion_exact_match": 34,
+  "enhanced_completion_populated": 34,
+  "enhanced_completion_avg_chars": 2449.6,
+  "original_verdict_preserved": 28,
+  "original_verdict_missing": 6,
+  "drifted_cases": [
+    {
+      "observation_id": "AUD:birdclef2024:crseag1:XC762275",
+      "original_verdict": "known_species",
+      "enhanced_mentions": [
+        "ambiguous_insufficient_evidence"
+      ]
+    },
+    {
+      "observation_id": "CROP:cct20:593735c1-23d2-11e8-a6a3-ec086b02610b:det2",
+      "original_verdict": "ambiguous_insufficient_evidence",
+      "enhanced_mentions": [
+        "noise_or_artefact"
+      ]
+    },
+    {
+      "observation_id": "IMG:cct20:59929177-23d2-11e8-a6a3-ec086b02610b",
+      "original_verdict": "ambiguous_insufficient_evidence",
+      "enhanced_mentions": [
+        "noise_or_artefact"
+      ]
+    },
+    {
+      "observation_id": "AUD:birdclef2024:grefla1:XC665712",
+      "original_verdict": "known_species",
+      "enhanced_mentions": [
+        "ambiguous_insufficient_evidence"
+      ]
+    },
+    {
+      "observation_id": "CROP:cct20:593735c1-23d2-11e8-a6a3-ec086b02610b:det1",
+      "original_verdict": "ambiguous_insufficient_evidence",
+      "enhanced_mentions": [
+        "noise_or_artefact"
+      ]
+    },
+    {
+      "observation_id": "AUD:birdclef2024:insowl1:XC546881",
+      "original_verdict": "known_species",
+      "enhanced_mentions": [
+        "ambiguous_insufficient_evidence"
+      ]
+    }
+  ],
+  "new_species_claim_violations": 0,
+  "cross_modal_link_violations": 0
+}

@@ -1,0 +1,37 @@
+{
+  "generated_at_utc": "2026-12-20T04:10:07.161507+00:00",
+  "file": "data/adaption/aranya_synthetic_fallback_1200.jsonl",
+  "row_count": 1200,
+  "file_size_bytes": 2713132,
+  "validation_passed": true,
+  "issues": [],
+  "all_marked_is_synthetic_true": true,
+  "real_observation_ledger_eligible": false,
+  "uploaded_to_adaption": false,
+  "trained_on": false,
+  "duplicate_ids": 0,
+  "duplicate_prompts": 0,
+  "invalid_verdicts": 0,
+  "benchmark_prompt_leaks": 0,
+  "excluded_id_mentions": 0,
+  "new_species_claim_violations": 0,
+  "cross_modal_link_violations": 0,
+  "verdict_counts": {
+    "ambiguous_insufficient_evidence": 840,
+    "known_species": 150,
+    "noise_or_artefact": 170,
+    "candidate_biological_pattern": 40
+  },
+  "category_counts": {
+    "misleading_audio_predictions": 120,
+    "known_species_clustering_outliers": 120,
+    "camera_trap_false_positives": 120,
+    "empty_frame_detections": 120,
+    "bioclip_similarity_ambiguities": 120,
+    "contradictory_evidence": 120,
+    "missing_repeatability": 120,
+    "incomplete_ecological_metadata": 120,
+    "multi_model_disagreements": 120,
+    "insufficient_evidence_cases": 120
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "validation_passed": true,
+  "issue_count": 0,
+  "issues": [],
+  "counts": {
+    "real_observations_all": 48,
+    "train_real_seed": 34,
+    "val_real_seed": 6,
+    "benchmark_heldout_total": 28,
+    "benchmark_real_holdout": 8,
+    "benchmark_unseen_synthetic": 20,
+    "synthetic_blueprint_target_rows": 1200
+  },
+  "train_verdict_counts": {
+    "ambiguous_insufficient_evidence": 19,
+    "known_species": 13,
+    "noise_or_artefact": 2
+  },
+  "val_verdict_counts": {
+    "ambiguous_insufficient_evidence": 3,
+    "known_species": 2,
+    "noise_or_artefact": 1
+  },
+  "benchmark_expected_verdict_counts": {
+    "ambiguous_insufficient_evidence": 16,
+    "noise_or_artefact": 7,
+    "known_species": 3,
+    "candidate_biological_pattern": 2
+  },
+  "disjoint_checks": {
+    "train_val_id_overlap": 0,
+    "train_test_id_overlap": 0,
+    "val_test_id_overlap": 0,
+    "prompt_hash_overlap_any": 0
+  },
+  "real_vs_synthetic_explicit_flag": true,
+  "zero_fabricated_cross_modal_links": true,
+  "zero_new_species_claims": true
+}

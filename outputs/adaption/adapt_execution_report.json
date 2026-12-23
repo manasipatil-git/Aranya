@@ -1,0 +1,41 @@
+{
+  "experiment": "adapt_real_train_seed_34",
+  "dataset_id": "fb2b2ccc-926f-4239-a1a9-61b1cea75881",
+  "approved_remaining_credit_cap": 1.0,
+  "started_at_utc": "2026-12-20T04:10:14.292528+00:00",
+  "status": "running_local_poll_timeout",
+  "run_id": "dataset-4ea5412a-4596-47ef-a7bd-9197c8118b67-1797739823022",
+  "estimated_credits": 1.0,
+  "available_credits_before": 880.0,
+  "available_credits_after": 879.0,
+  "actual_credits_spent": null,
+  "error": "DatasetTimeout: Dataset fb2b2ccc-926f-4239-a1a9-61b1cea75881 did not complete within 1800.0s (last status: running)",
+  "fresh_estimate_response": {
+    "run_id": null,
+    "dataset_id": null,
+    "estimated_minutes": 11.0,
+    "estimated_credits_consumed": 1.0,
+    "estimate": true,
+    "blueprint": null,
+    "multimodal_pricing_applied": false,
+    "credit_multiplier": null,
+    "estimatedMinutes": 11,
+    "estimatedCreditsConsumed": 1,
+    "multimodalPricingApplied": false
+  },
+  "launch_response": {
+    "run_id": "dataset-4ea5412a-4596-47ef-a7bd-9197c8118b67-1797739823022",
+    "dataset_id": "4ea5412a-4596-47ef-a7bd-9197c8118b67",
+    "estimated_minutes": 11.0,
+    "estimated_credits_consumed": 1.0,
+    "estimate": false,
+    "blueprint": null,
+    "multimodal_pricing_applied": false,
+    "credit_multiplier": null,
+    "estimatedMinutes": 11,
+    "estimatedCreditsConsumed": 1,
+    "multimodalPricingApplied": false
+  },
+  "last_checked_utc": "2026-12-20T04:41:12.544789+00:00",
+  "actual_credits_spent_or_reserved": 1.0
+}
