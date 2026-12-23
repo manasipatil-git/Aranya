@@ -222,7 +222,12 @@ def render_overview(data: dict) -> None:
     with c4:
         render_metric_card("Candidate Patterns", vc.get("candidate_biological_pattern", 0), "Not confirmed new species")
     with c5:
-        render_metric_card("Ambiguous / Insufficient", vc.get("ambiguous_insufficient_evidence", 0), "Needs review or BioCLIP 2")
+        c5_sub = (
+            "Needs taxonomic / human review"
+            if bc_avail
+            else "Needs review or BioCLIP 2"
+        )
+        render_metric_card("Ambiguous / Insufficient", vc.get("ambiguous_insufficient_evidence", 0), c5_sub)
 
     st.markdown("#### Verdict Distribution by Modality")
     vdf = data["verdicts_df"]
@@ -243,25 +248,75 @@ def render_overview(data: dict) -> None:
     st.plotly_chart(fig, use_container_width=True)
 
     st.markdown("#### Key Falsification Highlights (Real Data)")
+    aq = data["audio_queue"]
+    vdf_aud = vdf[vdf["modality"] == "audio"][["source_filename", "primary_verdict"]]
+    aq_v = aq.merge(vdf_aud, left_on="filename", right_on="source_filename", how="left")
+    known_outliers = aq_v[
+        (aq_v["ev5_hdbscan_cluster_id"] == -1) & (aq_v["primary_verdict"] == "known_species")
+    ].sort_values("ev3_birdnet_confidence", ascending=False)
+
+    img_det = data["img_det"]
+    empty_with_person = img_det[
+        (img_det["dataset_species_label"] == "empty") & (img_det["detection_category"] == "person")
+    ]
+    aud_mismatch = aq_v[
+        (aq_v["birdnet_matches_dataset_label"] == False) & (aq_v["birdnet_prediction"].notna())  # noqa: E712
+    ]
+    n_animal_crops = int(img_det["crop_filename"].notna().sum())
+    n_untested_rep = int(
+        (aq["ev7_repeatability_status"] == "untested_single_recording_per_species").sum()
+    )
+
     col_a, col_b, col_c = st.columns(3)
     with col_a:
-        st.info(
-            "**Outlier ≠ Unknown Species**\n\n"
-            "`gryfra` (Gray Francolin, BirdNET `0.9807`) and `emedov2` (Asian Emerald Dove, `0.9211`) "
-            "are both HDBSCAN outliers (`-1`), yet remain **`known_species`**."
-        )
+        if len(known_outliers) > 0:
+            examples = ", ".join(
+                f"`{r.primary_label}` ({r.dataset_common_name}, `{r.ev3_birdnet_confidence:.4f}`)"
+                for r in known_outliers.head(2).itertuples()
+            )
+            st.info(
+                "**Outlier ≠ Unknown Species**\n\n"
+                f"{len(known_outliers)} HDBSCAN outlier (`-1`) audio recordings remain **`known_species`** "
+                f"(e.g., {examples})."
+            )
+        else:
+            st.info("**Outlier ≠ Unknown Species**\n\nNo HDBSCAN outliers classified as `known_species` in current outputs.")
     with col_b:
+        parts = []
+        if len(empty_with_person) > 0:
+            ex_img = str(empty_with_person["image_filename"].iloc[0])[:8]
+            confs = ", ".join(f"`{float(c):.3f}`" for c in empty_with_person["detection_confidence"].tolist()[:2])
+            parts.append(
+                f"CCT20 frame `{ex_img}...` is labeled `empty`, yet MegaDetector detected "
+                f"**`{len(empty_with_person)}` person(s)** ({confs})."
+            )
+        if len(aud_mismatch) > 0:
+            r0 = aud_mismatch.sort_values("ev3_birdnet_confidence", ascending=False).iloc[0]
+            parts.append(
+                f"Audio `{r0['primary_label']}` ({r0['dataset_common_name']}) matched "
+                f"*{r0['birdnet_prediction']}* (`{float(r0['ev3_birdnet_confidence']):.3f}`)."
+            )
         st.warning(
             "**Dataset Labels ≠ Ground Truth**\n\n"
-            "CCT20 frame `5a2af647...` is labeled `empty`, yet MegaDetector detected **`2` persons** (`0.546`, `0.534`). "
-            "Audio `bkskit1` (Black-winged Kite) matched *Water Rail* (`0.710`)."
+            + (" ".join(parts) if parts else "No label/model disagreements detected in current outputs.")
         )
     with col_c:
-        st.error(
-            "**Missing Evidence ≠ Failure**\n\n"
-            "All `20` animal crops await Person 3's **BioCLIP 2** embeddings (`not_available`), "
-            "and `repeatability` is untested for `N=1` audio species — so ARANYA safely holds them as **`ambiguous_insufficient_evidence`**."
-        )
+        if not bc_avail:
+            st.error(
+                "**Missing Evidence ≠ Failure**\n\n"
+                f"All `{n_animal_crops}` animal crops await Person 3's **BioCLIP 2** embeddings (`not_available`), "
+                f"and repeatability is untested for `{n_untested_rep}` single-recording audio species — "
+                "so ARANYA holds them as **`ambiguous_insufficient_evidence`**."
+            )
+        else:
+            bc_model = status["bioclip_status"].get("model_name") or "BioCLIP 2"
+            bc_shape = status["bioclip_status"].get("shape")
+            st.info(
+                "**Missing Evidence ≠ Failure**\n\n"
+                f"**`{n_animal_crops}`** animal crops have `{bc_model}` embeddings (`{bc_shape}`), "
+                f"but no verified taxonomic reference bank is attached yet and repeatability is untested "
+                f"for `{n_untested_rep}` single-recording audio species — safely held as **`ambiguous_insufficient_evidence`**."
+            )
 
 
 def render_audio_observations(data: dict) -> None:
@@ -345,7 +400,14 @@ def render_audio_observations(data: dict) -> None:
     chosen_file = st.selectbox("Inspect recording segments", merged["filename"].tolist(), key="seg_file")
     segs = data["audio_seg"][data["audio_seg"]["filename"] == chosen_file].sort_values(["start_time", "confidence"], ascending=[True, False])
     if len(segs) == 0:
-        st.info(f"No BirdNET segment detections above threshold (0.05) for `{chosen_file}`.")
+        bnet_thr = (
+            float(data["audio_bnet"]["confidence_threshold"].dropna().iloc[0])
+            if "confidence_threshold" in data["audio_bnet"].columns
+            and data["audio_bnet"]["confidence_threshold"].notna().any()
+            else None
+        )
+        thr_note = f" ({bnet_thr:.2f})" if bnet_thr is not None else ""
+        st.info(f"No BirdNET segment detections above threshold{thr_note} for `{chosen_file}`.")
     else:
         fig_seg = px.scatter(
             segs,
@@ -392,7 +454,7 @@ def render_camera_trap_observations(data: dict) -> None:
     with c1:
         cat_counts = det["detection_category"].value_counts().reset_index()
         cat_counts.columns = ["category", "count"]
-        fig_cat = px.bar(cat_counts, x="category", y="count", text="count", color="category", title="MegaDetector Category Counts (28 rows)")
+        fig_cat = px.bar(cat_counts, x="category", y="count", text="count", color="category", title=f"MegaDetector Category Counts ({len(det)} rows)")
         fig_cat.update_layout(height=300, plot_bgcolor="white", showlegend=False)
         st.plotly_chart(fig_cat, use_container_width=True)
     with c2:
@@ -493,7 +555,24 @@ def render_similarity_and_clustering(data: dict) -> None:
     with c1:
         st.markdown("#### HDBSCAN Parameter Sensitivity (`audio_hdbscan_sensitivity.csv`)")
         st.dataframe(data["audio_sens"], use_container_width=True, hide_index=True)
-        st.caption("Across all 4 tested `(min_cluster_size, min_samples)` settings, HDBSCAN yielded `2` clusters (`{0: 3, 1: 6}`) and `11` outliers (`0.55`).")
+        sens_df = data["audio_sens"]
+        if len(sens_df) > 0:
+            n_runs = len(sens_df)
+            n_uniq_c = sens_df["n_clusters"].nunique()
+            n_uniq_o = sens_df["n_outliers"].nunique()
+            r0 = sens_df.iloc[0]
+            if n_uniq_c == 1 and n_uniq_o == 1:
+                st.caption(
+                    f"Across all `{n_runs}` tested `(min_cluster_size, min_samples)` settings, "
+                    f"HDBSCAN yielded `{int(r0['n_clusters'])}` clusters (`{r0['cluster_sizes']}`) "
+                    f"and `{int(r0['n_outliers'])}` outliers (`{float(r0['outlier_fraction']):.2f}`)."
+                )
+            else:
+                st.caption(
+                    f"Tested `{n_runs}` `(min_cluster_size, min_samples)` settings: "
+                    f"clusters ranged `{int(sens_df['n_clusters'].min())}–{int(sens_df['n_clusters'].max())}`, "
+                    f"outliers ranged `{int(sens_df['n_outliers'].min())}–{int(sens_df['n_outliers'].max())}`."
+                )
     with c2:
         st.markdown("#### Nearest-Neighbor Similarity vs BirdNET Confidence")
         aq_df = data["audio_queue"].copy()
@@ -669,8 +748,14 @@ def render_system_status(data: dict) -> None:
     s = data["system_status"]
 
     c1, c2, c3, c4 = st.columns(4)
+    audio_idx_df = data["audio_idx"]
+    aud_model_label = (
+        str(audio_idx_df["embedding_model"].dropna().iloc[0])
+        if "embedding_model" in audio_idx_df.columns and audio_idx_df["embedding_model"].notna().any()
+        else "Unknown"
+    )
     with c1:
-        render_metric_card("Audio Embeddings", "BirdNET v2.4", f"is_perch={s['audio_embedding_is_perch']}")
+        render_metric_card("Audio Embeddings", aud_model_label, f"is_perch={s['audio_embedding_is_perch']}")
     with c2:
         render_metric_card("BioCLIP 2 Status", "Available" if s["bioclip_status"].get("available") else "Pending", "Person 3 integration hook")
     with c3:

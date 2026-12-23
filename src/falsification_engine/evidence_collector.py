@@ -101,6 +101,13 @@ class EvidenceCollector:
             self.data_warnings.append(f"Failed to read {path.as_posix()}: {type(exc).__name__}: {exc}")
             return None
 
+    def _normalize_rel_path(self, path: Path) -> str:
+        """Normalize a path relative to project_root for reproducible cross-machine outputs."""
+        try:
+            return path.resolve().relative_to(self.project_root.resolve()).as_posix()
+        except ValueError:
+            return path.as_posix()
+
     def _validate_embeddings(
         self,
         npy_path: Path,
@@ -112,7 +119,7 @@ class EvidenceCollector:
         status: dict[str, Any] = {
             "label": label,
             "available": False,
-            "npy_path": npy_path.as_posix(),
+            "npy_path": self._normalize_rel_path(npy_path),
             "shape": None,
             "dtype": None,
             "all_finite": None,

@@ -1,5 +1,5 @@
 {
-  "audit_phase": "phase1_baseline_reproducibility",
+  "audit_phase": "phase1_1_baseline_stabilisation",
   "fresh_clone_verification_matrix": {
     "scripts/verify_audio_outputs.py": {
       "local_result": "PASS",
@@ -85,5 +85,64 @@
     "Normalize `npy_path` in EvidenceCollector relative to `project_root` so shadow runs and absolute-path invocations remain portable.",
     "Add `pyproject.toml` or `pytest.ini` configuring `testpaths = tests` and `norecursedirs = backups .venv models_cache` so bare `pytest` never collides with frozen backups.",
     "Add a frozen-manifest check (`--check-manifest backups/baseline_v1/MANIFEST_SHA256.txt`) to CI/pre-commit workflows."
-  ]
+  ],
+  "stabilisation_fixes_applied": {
+    "pytest_config": {
+      "file": "pytest.ini",
+      "fix": "Configured testpaths = tests and norecursedirs = backups .venv models_cache .pytest_cache __pycache__.",
+      "status": "VERIFIED_PASS"
+    },
+    "image_verification_modes": {
+      "files": [
+        "scripts/verify_image_outputs.py",
+        "scripts/verify_image_embeddings.py"
+      ],
+      "modes": [
+        "--metadata-only",
+        "--require-media (default)"
+      ],
+      "behavior": "Metadata-only passes on fresh clones without gitignored media; full-media never silently skips missing files and exits non-zero listing every missing or mismatched file.",
+      "status": "VERIFIED_PASS"
+    },
+    "media_restore_helper": {
+      "file": "scripts/restore_media_assets.py",
+      "pinned_megadetector_sha256": "daa6cd5d2e3fd52754889cd9c702f73c0349a8388318952e6eaf83e0667543e4",
+      "pinned_megadetector_bytes": 51572347,
+      "behavior": "Validates HTTPS source URLs from data/images/sample_image_metadata.csv and pinned MegaDetector checkpoint SHA-256; refuses overwriting mismatched files without --force; writes via .part temp file only after SHA-256 match. BirdCLEF audio remains gated behind Kaggle authentication.",
+      "status": "VERIFIED_PASS"
+    },
+    "relative_npy_path_normalization": {
+      "file": "src/falsification_engine/evidence_collector.py",
+      "fix": "Added _normalize_rel_path() relative to self.project_root for status['npy_path'].",
+      "shadow_run_vs_frozen": {
+        "evidence_records.json": {
+          "identical_json": true
+        },
+        "falsification_results.csv": {
+          "identical_lf": true
+        },
+        "verdicts.csv": {
+          "identical_lf": true
+        },
+        "investigation_queue.csv": {
+          "identical_lf": true
+        },
+        "system_status.json": {
+          "identical_ignoring_output_dir": true
+        }
+      },
+      "status": "VERIFIED_PASS"
+    },
+    "dashboard_correctness": {
+      "file": "src/dashboard/app.py",
+      "fix": "Removed stale unconditional BioCLIP pending st.error card in Section 1; replaced hard-coded highlights, metric card 5 subtitle, BirdNET threshold note, MegaDetector row count, HDBSCAN caption, and Section 9 audio embedding model label with values derived from loaded CSV/JSON outputs.",
+      "status": "VERIFIED_PASS"
+    },
+    "fresh_clone_remaining_limitations": [
+      "BirdCLEF 2024 audio files (data/audio/sample_audio/) still require authenticated Kaggle CLI and competition-rule acceptance.",
+      "MegaDetector crops (data/images/crops/) are regenerated locally via scripts/run_megadetector.py after restoring raw CCT20 images and MDV6-yolov9-c.pt; cross-CPU FP rounding delta of ~0.0001 was previously observed on borderline vehicle detection DET:cct20:58d61307-23d2-11e8-a6a3-ec086b02610b:det0.",
+      "open_clip_torch, timm, and BioCLIP 2 safetensors weights (1.71 GB) are not installed on this laptop; BioCLIP verification uses precomputed embeddings in outputs/images/bioclip_embeddings.npy.",
+      "requirements.txt intentionally remains unmodified until Phase 2 dependency consolidation; see requirements-pinned-proposed.txt for pinned versions and missing packages."
+    ]
+  }
 }

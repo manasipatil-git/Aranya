@@ -169,4 +169,59 @@ All **9 sections** rendered via Streamlit `AppTest` with **`0` exceptions** and 
 
 ---
 
-**Stopped after Phase 1 audit.** Awaiting explicit approval before starting Phase 2.
+**Stopped after Phase 1 audit.**
+
+---
+
+## 9. Phase 1.1 — Baseline Stabilisation
+
+Applied on branch `m2/p1-baseline` (on top of `23bdc30`) with zero changes to scientific verdict logic, Person 1/2/3 original outputs, frozen `outputs/falsification/`, Adaption datasets/records, or `requirements.txt` (`0` Adaption API calls / credits spent).
+
+### Fixes Implemented
+
+1. **Pytest collection (`pytest.ini`):** Added `testpaths = tests` and `norecursedirs = backups .venv models_cache .pytest_cache __pycache__`. Bare `pytest` no longer collides with `backups/baseline_v1/tests/` and runs all `24` tests cleanly (`19` original + `5` new stabilisation tests).
+2. **Image verification modes & restore helper:**
+   - Added `--metadata-only` and `--require-media` (default) flags to `scripts/verify_image_outputs.py` and `scripts/verify_image_embeddings.py`.
+   - `--metadata-only` passes on fresh clones without gitignored media binaries while preserving all CSV, schema, ID, bbox, no-invented-lat/lon, model-revision, L2-norm, and Person 1 backup checks.
+   - `--require-media` never silently skips missing files; it lists every missing/mismatched file and exits `1`.
+   - Added `scripts/restore_media_assets.py` using HTTPS URLs and `original_sha256` from `data/images/sample_image_metadata.csv` plus pinned MegaDetector V6 SHA-256 (`daa6cd5d2e3fd52754889cd9c702f73c0349a8388318952e6eaf83e0667543e4`, `51,572,347` bytes). Refuses to overwrite mismatched files without `--force`; writes via `.part` temp file only after SHA-256 match.
+3. **Dashboard correctness (`src/dashboard/app.py`):**
+   - Removed the stale unconditional BioCLIP `st.error` card in Section 1 (`col_c`); card now reflects `bioclip_status.available`, model name, and shape dynamically.
+   - Replaced hard-coded values across Section 1 (metric card 5 subtitle and all 3 highlight cards), Section 2 (BirdNET threshold caption), Section 3 (row count in bar-chart title), Section 4 (HDBSCAN summary caption), and Section 9 (audio embedding model label) with file-derived values.
+   - Preserved all 9 sections, layouts, and underlying scientific calculations.
+4. **Relative path reproducibility (`src/falsification_engine/evidence_collector.py`):**
+   - Added `_normalize_rel_path()` so `status["npy_path"]` is always normalized relative to `self.project_root`.
+   - Shadow run with absolute `project_root` now matches frozen `outputs/falsification/` identically across all 5 files (ignoring `output_dir`).
+5. **Dependency documentation (reviewed, `requirements.txt` unchanged):**
+   - Reviewed [`requirements-pinned-proposed.txt`](../requirements-pinned-proposed.txt) without modifying `requirements.txt`.
+   - Packages missing from `requirements.txt` and safe install commands (run inside `.venv` without heavyweight conflicting bundles like full `megadetector` or full `PytorchWildlife`):
+     - Dashboard & tests: `pip install streamlit==1.45.1 plotly==6.2.0 pytest==9.2.0`
+     - Optional Adaption scripts: `pip install adaption==0.21.0`
+     - Optional Person 3 BioCLIP 2 (separate laptop / env): `pip install open_clip_torch==4.3.0 timm==1.0.32 safetensors==0.8.0`
+     - Keep `--no-deps` for `torchvision==0.22.1`, `ultralytics`, and optional `PytorchWildlife==1.3.1` to prevent `protobuf` downgrades and redundant `torch` reinstalls.
+6. **New tests (`tests/test_baseline_stabilisation.py`):** `5` automated tests covering relative `npy_path` normalization, `--metadata-only` vs `--require-media` for both image verifiers, `restore_media_assets.py` hash/refusal checks, and 9-section dashboard `AppTest` with zero stale BioCLIP text.
+
+### Phase 1.1 Verification Results (`9/9` Passed)
+
+| Check | Command | Exit | Time | Result |
+| --- | --- | ---: | ---: | --- |
+| Bare `pytest` | `.venv\Scripts\python.exe -m pytest -v` | `0` | `8.53 s` | **PASS** — `24 passed` |
+| Person 1 audio verifier | `.venv\Scripts\python.exe scripts/verify_audio_outputs.py` | `0` | `1.36 s` | **PASS** |
+| Person 2 metadata-only | `.venv\Scripts\python.exe scripts/verify_image_outputs.py --metadata-only` | `0` | `1.13 s` | **PASS** |
+| Person 2 full-media | `.venv\Scripts\python.exe scripts/verify_image_outputs.py --require-media` | `0` | `1.34 s` | **PASS** |
+| Person 3 metadata-only | `.venv\Scripts\python.exe scripts/verify_image_embeddings.py --metadata-only` | `0` | `1.09 s` | **PASS** |
+| Person 3 full-media | `.venv\Scripts\python.exe scripts/verify_image_embeddings.py --require-media` | `0` | `1.34 s` | **PASS** |
+| Media restore check | `.venv\Scripts\python.exe scripts/restore_media_assets.py --verify-only --include-weights` | `0` | `1.62 s` | **PASS** (`25` images + weights SHA-256 OK) |
+| Falsification shadow run (abs root) | `run_falsification_pipeline(REPO.resolve(), <temp_dir>)` | `0` | `1.16 s` | **PASS** — identical across all 5 files |
+| Streamlit `AppTest` (9 sections) | `AppTest.from_file('src/dashboard/app.py')` | `0` | `3.77 s` | **PASS** — `0` exceptions, `0` stale hits |
+| Backup manifest `person1_audio_completed` | SHA-256 check | — | — | **`22` OK, `0` BAD** |
+| Backup manifest `baseline_v1` | SHA-256 check | — | — | **`87` OK, `0` BAD** |
+
+### Remaining Fresh-Clone Limitations
+
+- BirdCLEF 2024 `.ogg` recordings (`data/audio/sample_audio/`) still require authenticated Kaggle CLI and competition-rule acceptance.
+- Animal crops (`data/images/crops/`) are regenerated locally with `scripts/run_megadetector.py` after restoring raw CCT20 images and `MDV6-yolov9-c.pt`; a `0.0001` CPU FP delta (`0.2001` vs `0.2002`) was previously documented on borderline vehicle detection `58d61307`.
+- `open_clip_torch`, `timm`, and BioCLIP 2 weights (`1.71 GB`) are not installed on this laptop; Person 3 verification validates precomputed `outputs/images/bioclip_embeddings.npy`.
+- `requirements.txt` remains intentionally unchanged until Phase 2 dependency consolidation.
+
+**Stopped after Phase 1.1 stabilisation.** Awaiting explicit approval before starting Phase 2.
