@@ -1,0 +1,250 @@
+{
+  "executed_at_utc": "2026-12-23T17:17:21Z",
+  "python_version": "3.13.4",
+  "summary": {
+    "total_checks": 8,
+    "passed": 6,
+    "failed": 2,
+    "notes": "Both failed checks are infrastructure/path issues, not scientific regressions: (1) bare `pytest -v` collects backups/baseline_v1/tests/ (collision), whereas `pytest tests -v` passes 19/19; (2) shadow falsification run passed an absolute project_root, differing only in recorded npy_path strings while all 48 records, 288 tests, 48 verdicts, and 48 queue rows match identically."
+  },
+  "checks": [
+    {
+      "name": "pytest_suite",
+      "command": ".venv\\Scripts\\python.exe -m pytest -v",
+      "exit_code": 2,
+      "passed": false,
+      "duration_sec": 9.43,
+      "stdout": "============================= test session starts =============================\nplatform win32 -- Python 3.13.4, pytest-9.2.0, pluggy-1.7.0 -- <REPO_ROOT>\\.venv\\Scripts\\python.exe\ncachedir: .pytest_cache\nrootdir: <REPO_ROOT>\nplugins: anyio-4.9.0, Faker-38.2.0\ncollecting ... collected 19 items / 3 errors\n\n=================================== ERRORS ====================================\n______________ ERROR collecting tests/test_evidence_collector.py ______________\nimport file mismatch:\nimported module 'test_evidence_collector' has this __file__ attribute:\n  <REPO_ROOT>\\backups\\baseline_v1\\tests\\test_evidence_collector.py\nwhich is not the same as the test file we want to collect:\n  <REPO_ROOT>\\tests\\test_evidence_collector.py\nHINT: remove __pycache__ / .pyc files and/or use a unique basename for your test file modules\n_____________ ERROR collecting tests/test_falsification_tests.py ______________\nimport file mismatch:\nimported module 'test_falsification_tests' has this __file__ attribute:\n  <REPO_ROOT>\\backups\\baseline_v1\\tests\\test_falsification_tests.py\nwhich is not the same as the test file we want to collect:\n  <REPO_ROOT>\\tests\\test_falsification_tests.py\nHINT: remove __pycache__ / .pyc files and/or use a unique basename for your test file modules\n______________ ERROR collecting tests/test_verdict_generator.py _______________\nimport file mismatch:\nimported module 'test_verdict_generator' has this __file__ attribute:\n  <REPO_ROOT>\\backups\\baseline_v1\\tests\\test_verdict_generator.py\nwhich is not the same as the test file we want to collect:\n  <REPO_ROOT>\\tests\\test_verdict_generator.py\nHINT: remove __pycache__ / .pyc files and/or use a unique basename for your test file modules\n=========================== short test summary info ===========================\nERROR tests/test_evidence_collector.py\nERROR tests/test_falsification_tests.py\nERROR tests/test_verdict_generator.py\n!!!!!!!!!!!!!!!!!!! Interrupted: 3 errors during collection !!!!!!!!!!!!!!!!!!!\n============================== 3 errors in 1.85s ==============================\n",
+      "stderr": ""
+    },
+    {
+      "name": "verify_audio_outputs",
+      "command": ".venv\\Scripts\\python.exe scripts/verify_audio_outputs.py",
+      "exit_code": 0,
+      "passed": true,
+      "duration_sec": 3.35,
+      "stdout": "=== Software Versions ===\nPython: 3.13.4\nbirdnet: 1.7.0\nai-edge-litert: 2.5.0\nonnxruntime: 1.32.0\nkaggle: 2.2.5\npandas: 2.3.0\nnumpy: 2.5.4\nscipy: 1.16.0\nscikit-learn: 1.7.0\nsoundfile: 0.13.1\n\n=== Integrity Checks: ALL PASSED ===\nEmbedding file: outputs/audio/birdnet_embeddings.npy (is_perch=False)\nShape: (20, 1024), dtype: float32\nAll finite: True\nL2 norm range: [1.000000, 1.000000]\nExact filename alignment across all 5 CSVs: True (20 files)\nContiguous embedding_row 0..19: True\n\n=== HDBSCAN Cluster Composition (min_cluster_size=2, min_samples=1) ===\nOutliers (-1) [n=11]: bkskit1 (Black-winged Kite), gryfra (Gray Francolin), emedov2 (Asian Emerald Dove), crseag1 (Crested Serpent-Eagle), malpar1 (Malabar Parakeet), insowl1 (Indian Scops-Owl), gyhcaf1 (Gray-headed Canary-Flycatcher), grejun2 (Gray Junglefowl), plhpar1 (Plum-headed Parakeet), sttwoo1 (Streak-throated Woodpecker), grefla1 (Greater Flameback)\nCluster 0 [n=3]: ruftre2 (Rufous Treepie), goflea1 (Golden-fronted Leafbird), sqtbul1 (Square-tailed Bulbul)\nCluster 1 [n=6]: lesyel1 (Lesser Yellownape), insbab1 (Indian Scimitar-Babbler), sohmyn1 (Southern Hill Myna), cohcuc1 (Common Hawk-Cuckoo), pursun3 (Purple-rumped Sunbird), whbbul2 (White-browed Bulbul)\n\n=== Output Files Present ===\n  outputs/audio/audio_embedding_index.csv  (4,571 bytes)\n  outputs/audio/audio_hdbscan_sensitivity.csv  (203 bytes)\n  outputs/audio/audio_investigation_queue.csv  (10,466 bytes)\n  outputs/audio/audio_metadata.csv  (6,008 bytes)\n  outputs/audio/audio_quality_report.csv  (4,434 bytes)\n  outputs/audio/audio_similarity_matrix.csv  (3,568 bytes)\n  outputs/audio/audio_smoke_test.md  (7,952 bytes)\n  outputs/audio/birdnet_embeddings.npy  (82,048 bytes)\n  outputs/audio/birdnet_results.csv  (6,302 bytes)\n  outputs/audio/birdnet_segments.csv  (53,463 bytes)\n  outputs/audio/download_log.csv  (2,600 bytes)\n\n=== HDBSCAN Sensitivity ===\n min_cluster_size  min_samples  n_clusters  n_outliers  outlier_fraction cluster_sizes\n                2            1           2          11              0.55  {0: 3, 1: 6}\n                2            2           2          11              0.55  {0: 3, 1: 6}\n                3            1           2          11              0.55  {0: 3, 1: 6}\n                3            2           2          11              0.55  {0: 3, 1: 6}\n\n=== Disagreements / No-Detection Cases ===\n  - lesyel1/XC366014.ogg | label=Lesser Yellownape | birdnet=nan (0.0000) | cluster=1 | nn_sim=0.7344 | dur=5.07s | flags=short_clip_lt_6s\n  - bkskit1/XC762276.ogg | label=Black-winged Kite | birdnet=Water Rail (0.7100) | cluster=-1 | nn_sim=0.6335 | dur=8.47s | flags=none\n  - ruftre2/XC577951.ogg | label=Rufous Treepie | birdnet=Yellow-billed Babbler (0.6798) | cluster=0 | nn_sim=0.6988 | dur=16.25s | flags=none\n",
+      "stderr": ""
+    },
+    {
+      "name": "verify_image_outputs",
+      "command": ".venv\\Scripts\\python.exe scripts/verify_image_outputs.py",
+      "exit_code": 0,
+      "passed": true,
+      "duration_sec": 4.01,
+      "stdout": "=== Software Versions ===\nPython: 3.13.4\ntorch: 2.7.1\ntorchvision: 0.22.1\nultralytics: 8.4.250\nPytorchWildlife: 1.3.1\npillow: 11.2.1\nopencv-python: 5.0.0.93\npandas: 2.3.0\nnumpy: 2.5.4\nrequests: 2.32.3\n\n=== ALL PERSON 2 VERIFICATION CHECKS PASSED ===\nSource images downloaded/verified: 25 logged, 25 verified & SHA-256 unchanged\nImage processing statuses:         {'ok': 22, 'no_detection': 3}\nDetection rows:                    28\nDetection category counts:         {'animal': 20, 'empty': 3, 'vehicle': 3, 'person': 2}\nDetection status counts:           {'ok': 25, 'no_detection': 3}\nAnimal crops verified:             20\nCrop width range (px):             min=123, median=254, max=591\nCrop height range (px):            min=68, median=252, max=693\nZero invented lat/lon:             True\nPerson 1 backup untouched:         True (22 files, 0 mismatches)\n\n=== Exact Per-Image Summary ===\ndataset_species_label  location_id  n_detections  n_animal_detections  crop_count processing_status                           image_filename\n               bobcat           43             1                    1           1                ok 598f756c-23d2-11e8-a6a3-ec086b02610b.jpg\n               bobcat          130             3                    3           3                ok 593735c1-23d2-11e8-a6a3-ec086b02610b.jpg\n               coyote           57             1                    1           1                ok 599fbdfa-23d2-11e8-a6a3-ec086b02610b.jpg\n               coyote           36             1                    1           1                ok 5968c18b-23d2-11e8-a6a3-ec086b02610b.jpg\n              raccoon           57             1                    1           1                ok 59a49b78-23d2-11e8-a6a3-ec086b02610b.jpg\n              raccoon           38             1                    1           1                ok 598de77d-23d2-11e8-a6a3-ec086b02610b.jpg\n              opossum          105             1                    1           1                ok 586addf6-23d2-11e8-a6a3-ec086b02610b.jpg\n              opossum          112             1                    1           1                ok 58732d5a-23d2-11e8-a6a3-ec086b02610b.jpg\n             squirrel           38             1                    1           1                ok 599d7b2a-23d2-11e8-a6a3-ec086b02610b.jpg\n             squirrel          103             1                    1           1                ok 5946b9e5-23d2-11e8-a6a3-ec086b02610b.jpg\n               rabbit           61             1                    1           1                ok 5a116c2c-23d2-11e8-a6a3-ec086b02610b.jpg\n               rabbit          106             1                    1           1                ok 59452b3b-23d2-11e8-a6a3-ec086b02610b.jpg\n                 deer           34             1                    1           1                ok 599a59dc-23d2-11e8-a6a3-ec086b02610b.jpg\n                 deer           56             0                    0           0      no_detection 5998cc31-23d2-11e8-a6a3-ec086b02610b.jpg\n                  fox           72             1                    1           1                ok 594b5e22-23d2-11e8-a6a3-ec086b02610b.jpg\n                  fox           92             1                    1           1                ok 58910e8a-23d2-11e8-a6a3-ec086b02610b.jpg\n                skunk            6             0                    0           0      no_detection 597b4739-23d2-11e8-a6a3-ec086b02610b.jpg\n                skunk           32             0                    0           0      no_detection 59929177-23d2-11e8-a6a3-ec086b02610b.jpg\n                 bird           56             1                    1           1                ok 598de947-23d2-11e8-a6a3-ec086b02610b.jpg\n                 bird          106             1                    1           1                ok 58f293e9-23d2-11e8-a6a3-ec086b02610b.jpg\n                  car            0             1                    0           0                ok 59e77e70-23d2-11e8-a6a3-ec086b02610b.jpg\n                  car           76             1                    0           0                ok 58b9d7da-23d2-11e8-a6a3-ec086b02610b.jpg\n                  car          120             1                    0           0                ok 58d61307-23d2-11e8-a6a3-ec086b02610b.jpg\n                empty           96             1                    1           1                ok 5911d8c4-23d2-11e8-a6a3-ec086b02610b.jpg\n                empty           57             2                    0           0                ok 5a2af647-23d2-11e8-a6a3-ec086b02610b.jpg\n\n=== Interesting / Disagreement Cases ===\nDataset 'empty' images vs MegaDetector:\n                          image_filename  n_detections  n_animal_detections processing_status\n5911d8c4-23d2-11e8-a6a3-ec086b02610b.jpg             1                    1                ok\n5a2af647-23d2-11e8-a6a3-ec086b02610b.jpg             2                    0                ok\n\nDataset 'car' images vs MegaDetector:\n                          image_filename detection_category  detection_confidence crop_filename processing_status\n59e77e70-23d2-11e8-a6a3-ec086b02610b.jpg            vehicle                0.6678           NaN                ok\n58b9d7da-23d2-11e8-a6a3-ec086b02610b.jpg            vehicle                0.8367           NaN                ok\n58d61307-23d2-11e8-a6a3-ec086b02610b.jpg            vehicle                0.2001           NaN                ok\n\nAnimal-labeled images with 0 detections:\n                          image_filename dataset_species_label  n_detections processing_status\n5998cc31-23d2-11e8-a6a3-ec086b02610b.jpg                  deer             0      no_detection\n597b4739-23d2-11e8-a6a3-ec086b02610b.jpg                 skunk             0      no_detection\n59929177-23d2-11e8-a6a3-ec086b02610b.jpg                 skunk             0      no_detection\n",
+      "stderr": ""
+    },
+    {
+      "name": "verify_image_embeddings",
+      "command": ".venv\\Scripts\\python.exe scripts/verify_image_embeddings.py",
+      "exit_code": 0,
+      "passed": true,
+      "duration_sec": 2.06,
+      "stdout": "=== Software Versions ===\nPython: 3.13.4\ntorch: 2.7.1\ntorchvision: 0.22.1\nopen_clip_torch: NOT INSTALLED\ntimm: NOT INSTALLED\nsafetensors: 0.5.3\nhuggingface_hub: 0.33.2\npandas: 2.3.0\nnumpy: 2.5.4\npillow: 11.2.1\n\n=== ALL PERSON 3 VERIFICATION CHECKS PASSED ===\nEmbedding file:         outputs/images/bioclip_embeddings.npy (61,568 bytes)\nIndex file:             outputs/images/image_embedding_index.csv (20 rows)\nSmoke test report:      PRESENT (outputs/images/image_embedding_smoke_test.md)\nModel / revision:       imageomics/bioclip-2 @ 2957b322090f9cb17ae72c71981c7218a28d81e0\nShape / dtype:          (20, 768) / float32\nAll finite:             True\nL2 norm range:          [1.000000, 1.000000]\nOff-diag cosine sim:    min=0.5666, median=0.7286, max=0.9619\nBobcat multi-crop IDs:  3/3 preserved (CROP:cct20:593735c1-23d2-11e8-a6a3-ec086b02610b:det0, CROP:cct20:593735c1-23d2-11e8-a6a3-ec086b02610b:det1, CROP:cct20:593735c1-23d2-11e8-a6a3-ec086b02610b:det2)\nStatus counts:          {'ok': 20}\nPerson 1 backup intact: True (22 files, 0 mismatches)\n",
+      "stderr": ""
+    },
+    {
+      "name": "falsification_engine_shadow_run",
+      "command": "python -c \"run_falsification_pipeline('.', <temp_dir>)\" (non-destructive)",
+      "exit_code": 1,
+      "passed": false,
+      "duration_sec": 0.21,
+      "summary": {
+        "total_observations": 48,
+        "audio_observations": 20,
+        "image_observations": 28,
+        "cross_modal_links": 0,
+        "audio_embedding_is_perch": false,
+        "bioclip_available": true,
+        "validation_issue_count": 0,
+        "verdict_counts": {
+          "ambiguous_insufficient_evidence": 26,
+          "known_species": 17,
+          "noise_or_artefact": 5
+        },
+        "investigation_queue_count": 48
+      },
+      "comparison_vs_frozen": {
+        "evidence_records.json": {
+          "identical_text": false,
+          "identical_lf": false
+        },
+        "falsification_results.csv": {
+          "identical_text": true,
+          "identical_lf": true
+        },
+        "verdicts.csv": {
+          "identical_text": true,
+          "identical_lf": true
+        },
+        "investigation_queue.csv": {
+          "identical_text": true,
+          "identical_lf": true
+        },
+        "system_status.json": {
+          "identical": false,
+          "note": "compared ignoring output_dir"
+        }
+      },
+      "diff_details": [
+        "system_status.json $.audio_embedding_status.npy_path: frozen relative vs shadow absolute path (passed Path.cwd().resolve())",
+        "system_status.json $.bioclip_status.npy_path: frozen relative vs shadow absolute path (passed Path.cwd().resolve())",
+        "system_status.json $.output_dir: frozen 'outputs/falsification' vs shadow temp dir",
+        "evidence_records.json $.system_status.{audio_embedding_status,bioclip_status}.npy_path: relative vs absolute path only",
+        "All 48 evidence records, 288 test rows, 48 verdicts, and 48 queue rows are 100% identical."
+      ]
+    },
+    {
+      "name": "streamlit_apptest_all_9_sections",
+      "command": "AppTest.from_file('src/dashboard/app.py') across all 9 radio sections",
+      "exit_code": 0,
+      "passed": true,
+      "duration_sec": 9.33,
+      "section_count": 9,
+      "sections": [
+        {
+          "section": "1. Project Overview",
+          "exceptions": [],
+          "st_error_widgets": 1,
+          "st_warning_widgets": 1,
+          "st_info_widgets": 1,
+          "stale_text_hits": [
+            "await Person 3",
+            "Needs review or BioCLIP 2"
+          ],
+          "dataframes": 0,
+          "sidebar_captions": [
+            "Beyond the Canopy \u00b7 OOTY HACKS 2026",
+            "**Observations:** 48 (20 audio, 28 image)\n\n**Audio embeddings:** BirdNET v2.4 (`is_perch=False`)\n\n**BioCLIP 2:** Connected\n\n**Cross-modal links:** 0 (independent)"
+          ]
+        },
+        {
+          "section": "2. Audio Observations",
+          "exceptions": [],
+          "st_error_widgets": 0,
+          "st_warning_widgets": 0,
+          "st_info_widgets": 1,
+          "stale_text_hits": [],
+          "dataframes": 1,
+          "sidebar_captions": [
+            "Beyond the Canopy \u00b7 OOTY HACKS 2026",
+            "**Observations:** 48 (20 audio, 28 image)\n\n**Audio embeddings:** BirdNET v2.4 (`is_perch=False`)\n\n**BioCLIP 2:** Connected\n\n**Cross-modal links:** 0 (independent)"
+          ]
+        },
+        {
+          "section": "3. Camera-Trap Observations",
+          "exceptions": [],
+          "st_error_widgets": 0,
+          "st_warning_widgets": 0,
+          "st_info_widgets": 0,
+          "stale_text_hits": [],
+          "dataframes": 1,
+          "sidebar_captions": [
+            "Beyond the Canopy \u00b7 OOTY HACKS 2026",
+            "**Observations:** 48 (20 audio, 28 image)\n\n**Audio embeddings:** BirdNET v2.4 (`is_perch=False`)\n\n**BioCLIP 2:** Connected\n\n**Cross-modal links:** 0 (independent)"
+          ]
+        },
+        {
+          "section": "4. Similarity & Clustering",
+          "exceptions": [],
+          "st_error_widgets": 0,
+          "st_warning_widgets": 1,
+          "st_info_widgets": 0,
+          "stale_text_hits": [],
+          "dataframes": 1,
+          "sidebar_captions": [
+            "Beyond the Canopy \u00b7 OOTY HACKS 2026",
+            "**Observations:** 48 (20 audio, 28 image)\n\n**Audio embeddings:** BirdNET v2.4 (`is_perch=False`)\n\n**BioCLIP 2:** Connected\n\n**Cross-modal links:** 0 (independent)"
+          ]
+        },
+        {
+          "section": "5. Falsification Test Results",
+          "exceptions": [],
+          "st_error_widgets": 0,
+          "st_warning_widgets": 0,
+          "st_info_widgets": 0,
+          "stale_text_hits": [],
+          "dataframes": 1,
+          "sidebar_captions": [
+            "Beyond the Canopy \u00b7 OOTY HACKS 2026",
+            "**Observations:** 48 (20 audio, 28 image)\n\n**Audio embeddings:** BirdNET v2.4 (`is_perch=False`)\n\n**BioCLIP 2:** Connected\n\n**Cross-modal links:** 0 (independent)"
+          ]
+        },
+        {
+          "section": "6. Evidence Ledger",
+          "exceptions": [],
+          "st_error_widgets": 0,
+          "st_warning_widgets": 4,
+          "st_info_widgets": 6,
+          "stale_text_hits": [],
+          "dataframes": 0,
+          "sidebar_captions": [
+            "Beyond the Canopy \u00b7 OOTY HACKS 2026",
+            "**Observations:** 48 (20 audio, 28 image)\n\n**Audio embeddings:** BirdNET v2.4 (`is_perch=False`)\n\n**BioCLIP 2:** Connected\n\n**Cross-modal links:** 0 (independent)"
+          ]
+        },
+        {
+          "section": "7. Investigation Queue",
+          "exceptions": [],
+          "st_error_widgets": 0,
+          "st_warning_widgets": 0,
+          "st_info_widgets": 0,
+          "stale_text_hits": [],
+          "dataframes": 1,
+          "sidebar_captions": [
+            "Beyond the Canopy \u00b7 OOTY HACKS 2026",
+            "**Observations:** 48 (20 audio, 28 image)\n\n**Audio embeddings:** BirdNET v2.4 (`is_perch=False`)\n\n**BioCLIP 2:** Connected\n\n**Cross-modal links:** 0 (independent)"
+          ]
+        },
+        {
+          "section": "8. Verdict Explorer",
+          "exceptions": [],
+          "st_error_widgets": 0,
+          "st_warning_widgets": 0,
+          "st_info_widgets": 0,
+          "stale_text_hits": [
+            "pending"
+          ],
+          "dataframes": 30,
+          "sidebar_captions": [
+            "Beyond the Canopy \u00b7 OOTY HACKS 2026",
+            "**Observations:** 48 (20 audio, 28 image)\n\n**Audio embeddings:** BirdNET v2.4 (`is_perch=False`)\n\n**BioCLIP 2:** Connected\n\n**Cross-modal links:** 0 (independent)"
+          ]
+        },
+        {
+          "section": "9. Data Quality & System Status",
+          "exceptions": [],
+          "st_error_widgets": 0,
+          "st_warning_widgets": 0,
+          "st_info_widgets": 0,
+          "stale_text_hits": [],
+          "dataframes": 0,
+          "sidebar_captions": [
+            "Beyond the Canopy \u00b7 OOTY HACKS 2026",
+            "**Observations:** 48 (20 audio, 28 image)\n\n**Audio embeddings:** BirdNET v2.4 (`is_perch=False`)\n\n**BioCLIP 2:** Connected\n\n**Cross-modal links:** 0 (independent)"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "pytest_suite_scoped_to_tests",
+      "command": ".venv\\Scripts\\python.exe -m pytest tests -v",
+      "exit_code": 0,
+      "passed": true,
+      "duration_sec": 2.9,
+      "stdout": "collected 19 items \u2014 19 passed in 2.90s",
+      "stderr": "",
+      "note": "Passes cleanly when scoped to tests/. Bare `pytest -v` fails only because backups/baseline_v1/tests/ is also discovered."
+    },
+    {
+      "name": "megadetector_dry_run_determinism",
+      "command": ".venv\\Scripts\\python.exe scripts/run_megadetector.py --dry-output",
+      "exit_code": 0,
+      "passed": true,
+      "duration_sec": 83.0,
+      "stdout": "Finished 25 images in 69.5s (model load 0.3s, conf=0.2, imgsz=1280). Total detection rows: 28. Categories: {'animal': 20, 'empty': 3, 'vehicle': 3, 'person': 2}. Statuses: {'ok': 25, 'no_detection': 3}. Animal crops generated: 20. All 28 rows match outputs/images/megadetector_detections.csv identically (including 0.2001 on DET:cct20:58d61307-23d2-11e8-a6a3-ec086b02610b:det0).",
+      "stderr": ""
+    }
+  ]
+}

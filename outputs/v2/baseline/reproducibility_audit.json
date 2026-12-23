@@ -1,0 +1,89 @@
+{
+  "audit_phase": "phase1_baseline_reproducibility",
+  "fresh_clone_verification_matrix": {
+    "scripts/verify_audio_outputs.py": {
+      "local_result": "PASS",
+      "expected_fresh_clone_result": "PASS",
+      "requires_gitignored_media": false,
+      "requires_model_weights": false,
+      "reason": "Reads only tracked CSV/NPY files under outputs/audio/. Never opens data/audio/sample_audio/*.ogg.",
+      "checked_paths": [
+        "outputs/audio/birdnet_embeddings.npy",
+        "outputs/audio/audio_embedding_index.csv",
+        "outputs/audio/audio_metadata.csv",
+        "outputs/audio/audio_quality_report.csv",
+        "outputs/audio/birdnet_results.csv",
+        "outputs/audio/audio_investigation_queue.csv",
+        "outputs/audio/audio_hdbscan_sensitivity.csv"
+      ]
+    },
+    "scripts/verify_image_outputs.py": {
+      "local_result": "PASS",
+      "expected_fresh_clone_result": "FAIL",
+      "requires_gitignored_media": true,
+      "requires_model_weights": false,
+      "reason": "Hard-asserts existence, PIL readability, and SHA-256 of gitignored data/images/raw/*.jpg (lines 46-53) and existence/dimensions of gitignored data/images/crops/*.jpg (lines 77-87). No metadata-only mode exists.",
+      "gitignored_dependencies": [
+        "data/images/raw/",
+        "data/images/crops/"
+      ]
+    },
+    "scripts/verify_image_embeddings.py": {
+      "local_result": "PASS",
+      "expected_fresh_clone_result": "FAIL",
+      "requires_gitignored_media": true,
+      "requires_model_weights": false,
+      "reason": "Hard-asserts every indexed crop exists and opens with PIL from gitignored data/images/crops/ (lines 87-91). Also verifies backups/person1_audio_completed/MANIFEST_SHA256.txt (tracked). Note: does NOT require open_clip_torch or timm at verification time.",
+      "gitignored_dependencies": [
+        "data/images/crops/"
+      ]
+    }
+  },
+  "image_pipeline_rerun_investigation": {
+    "cct20_selection_determinism": {
+      "script": "scripts/select_and_download_cct20.py",
+      "local_check_result": "EXACT_MATCH",
+      "exact_order_match": true,
+      "set_match": true,
+      "selected_count": 25,
+      "notes": "Re-running selection logic on data/images/caltech_images_20210113.json with SEED=42 matched data/images/sample_image_metadata.csv 25/25 in exact order. However, determinism depends on JSON input order and pandas sample() RNG stability."
+    },
+    "megadetector_rerun_determinism": {
+      "script": "scripts/run_megadetector.py",
+      "local_dry_run_command": ".venv\\Scripts\\python.exe scripts/run_megadetector.py --dry-output",
+      "local_dry_run_result": "EXACT_MATCH_28_OF_28",
+      "observed_deltas_on_this_machine": 0,
+      "observed_deltas_cross_machine": "outputs/images/image_embedding_smoke_test.md records a 0.0001 CPU FP rounding delta (0.2001 vs 0.2002) on non-animal vehicle detection DET:cct20:58d61307-23d2-11e8-a6a3-ec086b02610b:det0 when reproduced on Person 3's CPU (Python 3.13.1, 16 cores).",
+      "reported_20_image_record_change_assessment": "Not reproduced on this machine: all 28 detection rows (including all 20 animal CROP records) matched outputs/images/megadetector_detections.csv identically. The 20-record count matches the 20 animal crops/BioCLIP embeddings; cross-machine drift risks and commit a9c7004 (which updated outputs/falsification/ rows across the 20 BioCLIP-embedded crops) are the plausible sources to distinguish from local non-determinism."
+    },
+    "identified_reproducibility_risks": [
+      "Missing gitignored assets on fresh clones: data/images/raw/, data/images/crops/, data/images/caltech_images_20210113.json, data/audio/sample_audio/, data/audio/train_metadata.csv, models_cache/.",
+      "download_megadetector_weights.py checks only file size > 10,000,000 bytes; no SHA-256 checksum verification for MDV6-yolov9-c.pt.",
+      "run_megadetector.py does not pin torch random seed, CPU thread count, or ultralytics/opencv versions; DET:cct20:58d61307...:det0 sits at 0.2001 vs conf=0.20 threshold.",
+      "Crop JPEG re-encoding (PIL quality=95) is not guaranteed byte-identical across libjpeg/Pillow builds.",
+      "run_megadetector.py writes missing_file errors for all 25 rows if run on a fresh clone without data/images/raw/.",
+      "src/falsification_engine/evidence_collector.py stores absolute npy_path strings if called with an absolute project_root instead of normalizing relative to project_root.",
+      "pytest without testpaths/norecursedirs discovers backups/baseline_v1/tests/ and fails with 3 import file mismatch errors."
+    ]
+  },
+  "path_and_environment_assumptions": {
+    "tracked_files_scanned": 110,
+    "personal_absolute_path_hits": 0,
+    "secret_hits": 0,
+    "local_gitignored_assets_present": {
+      "data_images_raw_jpg": 25,
+      "data_images_crops_jpg": 20,
+      "data_audio_sample_ogg": 20,
+      "models_cache_megadetector_present": true
+    },
+    "dashboard_src_safety_note": "src/dashboard/app.py auto-invokes run_falsification_pipeline(PROJECT_ROOT, FALS_DIR) if evidence_records.json is missing, and its sidebar button overwrites outputs/falsification/ directly."
+  },
+  "proposed_recovery_mechanism": [
+    "Add CLI flags `--metadata-only` (default for fresh-clone CI) and `--require-media` to verify_image_outputs.py and verify_image_embeddings.py so schema/alignment checks pass without gitignored binaries while local full checks still validate media bytes.",
+    "Add a single checksum-verified asset-restore helper script (`scripts/restore_media_assets.py`) that re-downloads only the 25 CCT20 JPEGs (verified against sample_image_metadata.csv original_sha256) and MDV6-yolov9-c.pt (pinned SHA-256), leaving BirdCLEF gated behind user Kaggle auth.",
+    "Pin MDV6-yolov9-c.pt SHA-256 in download_megadetector_weights.py and record torch/ultralytics/CPU thread counts in MegaDetector outputs; add a tolerance-aware diff checker (e.g., 1e-3 on conf/bbox) for cross-CPU reproduction audits.",
+    "Normalize `npy_path` in EvidenceCollector relative to `project_root` so shadow runs and absolute-path invocations remain portable.",
+    "Add `pyproject.toml` or `pytest.ini` configuring `testpaths = tests` and `norecursedirs = backups .venv models_cache` so bare `pytest` never collides with frozen backups.",
+    "Add a frozen-manifest check (`--check-manifest backups/baseline_v1/MANIFEST_SHA256.txt`) to CI/pre-commit workflows."
+  ]
+}

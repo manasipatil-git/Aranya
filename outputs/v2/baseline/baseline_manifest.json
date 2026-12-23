@@ -1,0 +1,482 @@
+{
+  "backup_path": "backups/baseline_v1",
+  "manifest_txt_path": "backups/baseline_v1/MANIFEST_SHA256.txt",
+  "created_at_utc": "2026-12-23T17:16:51Z",
+  "git_info": {
+    "branch": "m2/p1-baseline",
+    "head_commit": "5eed662c518794ea29d8302e96c650a4e4a7dd62",
+    "main_commit": "5eed662c518794ea29d8302e96c650a4e4a7dd62",
+    "status_short": "?? backups/baseline_v1/",
+    "tracked_file_count": 110,
+    "recent_commits": [
+      "5eed662 feat: add Adaption AI datasets, Invent/Adapt results, and scientific audit",
+      "a0f2485 fix: alias imported test helpers for pytest and update BioCLIP dashboard banner",
+      "a9c7004 feat: integrate Person 3 BioCLIP 2 embeddings into falsification outputs",
+      "3fffb8c feat: add central falsification engine, tests, and streamlit dashboard",
+      "ad1790e feat: add verified BioCLIP 2 image embeddings",
+      "8b5d36c chore: replace absolute paths in birdnet_segments.csv and update backup manifest",
+      "10c24fe feat: add verified audio and camera-trap image pipelines"
+    ]
+  },
+  "file_count": 87,
+  "total_bytes": 12560067,
+  "verification_mismatches": 0,
+  "person1_backup_check": {
+    "manifest": "backups/person1_audio_completed/MANIFEST_SHA256.txt",
+    "ok": 22,
+    "bad": 0
+  },
+  "excluded_patterns": [
+    ".env",
+    ".env.*",
+    "kaggle.json",
+    "access_token*",
+    ".venv/",
+    "models_cache/",
+    "__pycache__/",
+    "*.pyc",
+    "data/audio/sample_audio/",
+    "data/audio/train_metadata.csv",
+    "data/images/raw/",
+    "data/images/crops/",
+    "data/images/caltech_images_20210113.json",
+    "backups/person1_audio_completed/"
+  ],
+  "files": [
+    {
+      "relative_path": "README.md",
+      "size_bytes": 5375,
+      "sha256": "d5f1230e115e066857edd13ea6ba6f168117617aeedb52582d89ef3f3b886b89"
+    },
+    {
+      "relative_path": "requirements.txt",
+      "size_bytes": 847,
+      "sha256": "cf6ca147d00264fc9979f90bbffa7f89664798b643d7c99a67ca839b256f9316"
+    },
+    {
+      "relative_path": ".gitignore",
+      "size_bytes": 639,
+      "sha256": "b1cba86c5fb8b91d9cb9ea0cec10c6bf61ce7d379e631f24e4dd91b0ca5b6d1e"
+    },
+    {
+      "relative_path": ".gitattributes",
+      "size_bytes": 129,
+      "sha256": "f89b40cf698137ae94d24f11d620ea9152466f71234c9b35da64b68a7466a420"
+    },
+    {
+      "relative_path": "src/dashboard/app.py",
+      "size_bytes": 33130,
+      "sha256": "2ade6e9294a52a7552cbbf7690087241d2d290f3873c3334efd41bb7de46895c"
+    },
+    {
+      "relative_path": "src/falsification_engine/__init__.py",
+      "size_bytes": 771,
+      "sha256": "a84297ec5260eb174bdf1222bd7711e5e293edf7f65e6b5e4e179f3e9c3623d2"
+    },
+    {
+      "relative_path": "src/falsification_engine/evidence_collector.py",
+      "size_bytes": 38181,
+      "sha256": "6180371b1b6774ab9be6cd6ffee0f28bd42b22a088181e0347b3397f2374acf4"
+    },
+    {
+      "relative_path": "src/falsification_engine/falsification_tests.py",
+      "size_bytes": 30541,
+      "sha256": "817911c847e24fd6d2211a4ea7d28846af18768cea990eba2e48366f47603fe1"
+    },
+    {
+      "relative_path": "src/falsification_engine/models.py",
+      "size_bytes": 5236,
+      "sha256": "4c6e9a6a5a5a9adf6fee9a02f1e4fcaa0b46d8a4d4467ca02ddba60311edf998"
+    },
+    {
+      "relative_path": "src/falsification_engine/pipeline.py",
+      "size_bytes": 5593,
+      "sha256": "e5c124802551815994636f01ad501bc2fce2d5e6739a3ac7d05190d6dac17238"
+    },
+    {
+      "relative_path": "src/falsification_engine/verdict_generator.py",
+      "size_bytes": 17061,
+      "sha256": "33072ec432533d5e94bee6da3ebda6cd3307b5ffb80c3335ce123ee2d34a84ed"
+    },
+    {
+      "relative_path": "tests/test_evidence_collector.py",
+      "size_bytes": 9355,
+      "sha256": "2592c4fb472c9e6332190dc44cdceaf5020a8efaed3bb30cee802aceb6a30385"
+    },
+    {
+      "relative_path": "tests/test_falsification_tests.py",
+      "size_bytes": 9356,
+      "sha256": "1663c6760c8f9fc214d3f3a88a76046b74cc2b6cd5a5fbe56d391f46ee4ba371"
+    },
+    {
+      "relative_path": "tests/test_verdict_generator.py",
+      "size_bytes": 6214,
+      "sha256": "04657236546cf75db2ed28a3fca6b6614e392e4ca318997f59ab2490d804e32e"
+    },
+    {
+      "relative_path": "scripts/adaption_build_datasets.py",
+      "size_bytes": 31865,
+      "sha256": "2087f14d78dfb2b3e9c802101546a910e1b8a9ac6fdf2a2416201720feab9f69"
+    },
+    {
+      "relative_path": "scripts/adaption_estimate_costs.py",
+      "size_bytes": 8807,
+      "sha256": "677b6cbf72a589342393b844d9a619e57931970f1d4e14041bbb5397e3e87869"
+    },
+    {
+      "relative_path": "scripts/adaption_inspect_adapt_results.py",
+      "size_bytes": 6711,
+      "sha256": "e173146ff60e1f86b9356e8a5c27bf34a64222adcf962cb54879589e69156d0b"
+    },
+    {
+      "relative_path": "scripts/adaption_preflight.py",
+      "size_bytes": 16595,
+      "sha256": "f9f54712b2e85e2dcd174af3dbe0a4bd445889175f9ea1535980b594845ee0a2"
+    },
+    {
+      "relative_path": "scripts/adaption_recovery.py",
+      "size_bytes": 10551,
+      "sha256": "773c82d6c0a057156fb517a3dda5195e6278a88a7eb555206b493d65741fa8ee"
+    },
+    {
+      "relative_path": "scripts/adaption_run_approved.py",
+      "size_bytes": 26220,
+      "sha256": "86bd15d91814f56ec2f44592032992a10ccda0cb640de719ccfc73169111f290"
+    },
+    {
+      "relative_path": "scripts/analyze_audio.py",
+      "size_bytes": 13978,
+      "sha256": "fdfad44b124fd8484ed95c0e5962f497174b900774bbd9611348013d7f217724"
+    },
+    {
+      "relative_path": "scripts/audio_quality_check.py",
+      "size_bytes": 6056,
+      "sha256": "40b95a72efa7741204844bb80652b83236b9735830998dc90ea177fd864f49fc"
+    },
+    {
+      "relative_path": "scripts/audit_adaption_outputs.py",
+      "size_bytes": 8833,
+      "sha256": "04c778ab78bf1448b0f04db1346e8255fe6d4a0c666652b511b51505350ed604"
+    },
+    {
+      "relative_path": "scripts/build_local_synthetic_fallback.py",
+      "size_bytes": 32378,
+      "sha256": "36d5a99770b0d8c31ab74eb3ca968e80840ebcf3a26150f34cbd87b58b423265"
+    },
+    {
+      "relative_path": "scripts/download_megadetector_weights.py",
+      "size_bytes": 2133,
+      "sha256": "6ee5143ad272ebaabe879199197d981175b07724d4c5de0a5efea13b840446a2"
+    },
+    {
+      "relative_path": "scripts/download_sample_audio.py",
+      "size_bytes": 6072,
+      "sha256": "972d4445907d8341499301375d66874ce8c8dac2c3488e24eb96eba5b4006625"
+    },
+    {
+      "relative_path": "scripts/generate_embeddings.py",
+      "size_bytes": 7229,
+      "sha256": "ee8b0ec4b40274d328ee0932160d0050fab05fea7fe4f1e02d4a4d4a8a6089f7"
+    },
+    {
+      "relative_path": "scripts/inspect_bioclip_models.py",
+      "size_bytes": 761,
+      "sha256": "d255680369b0fd752877e505393171995c71e44e8876258e41917c876f6b36a5"
+    },
+    {
+      "relative_path": "scripts/inspect_cct20_urls.py",
+      "size_bytes": 425,
+      "sha256": "251b6dc16d8abaf8f96ddfe78a227b003588e91f98d1a5178e8dda8a0f1451bd"
+    },
+    {
+      "relative_path": "scripts/run_bioclip2.py",
+      "size_bytes": 13394,
+      "sha256": "1fc530331d0f1a90b506c60fb1e057fe0d97a2c2878827458e4973ff8e12f22f"
+    },
+    {
+      "relative_path": "scripts/run_birdnet.py",
+      "size_bytes": 9684,
+      "sha256": "1156ab69204426672876b0e9a32c41907d998502b9e316d46157d6d465edf400"
+    },
+    {
+      "relative_path": "scripts/run_megadetector.py",
+      "size_bytes": 19421,
+      "sha256": "c9e0f58ce4a9d4a0d6ea5c3ab967589cedc370fa6685c421ff0ee6b67dc707e6"
+    },
+    {
+      "relative_path": "scripts/select_and_download_cct20.py",
+      "size_bytes": 7238,
+      "sha256": "2f157a35665369c13a1510e53b0c7b47644bf22b791f50d847820b2b06ce5a86"
+    },
+    {
+      "relative_path": "scripts/select_sample_audio.py",
+      "size_bytes": 3484,
+      "sha256": "85f456b879f41b4a7f39d369ace33129f5acd49944f370bc889c682448ee2059"
+    },
+    {
+      "relative_path": "scripts/verify_audio_outputs.py",
+      "size_bytes": 3782,
+      "sha256": "c53de826488d106d71819d57dc661ff9f3ca26e8cccad77a3cd22249a443d052"
+    },
+    {
+      "relative_path": "scripts/verify_image_embeddings.py",
+      "size_bytes": 7764,
+      "sha256": "034f1db82bb0ab79879ae2a3e720c82256bd33446aa3e217aed860865262f022"
+    },
+    {
+      "relative_path": "scripts/verify_image_outputs.py",
+      "size_bytes": 7494,
+      "sha256": "abed80e15d30169d73f6717e3dbf8bd3c329a5823996d29235f43411db074dad"
+    },
+    {
+      "relative_path": "docs/adaption_experiment_results.md",
+      "size_bytes": 8300,
+      "sha256": "48815828a4f3feff668de991dcb623e26001b4d48370077aaa6b4c30168d5dae"
+    },
+    {
+      "relative_path": "docs/adaption_integration_plan.md",
+      "size_bytes": 6800,
+      "sha256": "7ee0d7709a8dd7c2562d21d65137a67f63b5ae49a18228c86a3217db38d4aa41"
+    },
+    {
+      "relative_path": "docs/aranya_integration_schema.md",
+      "size_bytes": 20248,
+      "sha256": "27d7396404d6da79cff84d6f6fa992704419d3ed3c05f057c120a0ed00244012"
+    },
+    {
+      "relative_path": "docs/falsification_engine_design.md",
+      "size_bytes": 6743,
+      "sha256": "8b0faa20326a6b311fd747fb634b5b37dbda8242b52e7f4e062ba27e77dfa24a"
+    },
+    {
+      "relative_path": "docs/falsification_engine_input_schema.md",
+      "size_bytes": 9782,
+      "sha256": "2ad80d1554c81831d4327f684869bef4c6b19fb72e93f04ce9f2114e49bb3a53"
+    },
+    {
+      "relative_path": "docs/person3_setup_guide.md",
+      "size_bytes": 6718,
+      "sha256": "74a900601eb99aa4e141042feac16fe34f1183d701c6fefc5ee6c4d0b69e4e5c"
+    },
+    {
+      "relative_path": "outputs/audio/audio_embedding_index.csv",
+      "size_bytes": 4571,
+      "sha256": "f4007b86a7488676d634388a65393bd9ee36018a2eb75ba938b395b296c089d5"
+    },
+    {
+      "relative_path": "outputs/audio/audio_hdbscan_sensitivity.csv",
+      "size_bytes": 203,
+      "sha256": "085aa84b15b6514173c020788dc0d33c32b9a3209b177e45531015bb7aae4d5d"
+    },
+    {
+      "relative_path": "outputs/audio/audio_investigation_queue.csv",
+      "size_bytes": 10466,
+      "sha256": "9df8b19a88b11bcbbee18976a5b08fbeaf4fab0e71115a88f8293c238bd5fdd1"
+    },
+    {
+      "relative_path": "outputs/audio/audio_metadata.csv",
+      "size_bytes": 6008,
+      "sha256": "5ba8bbec1cf315ea418c8d9b20cc793a686308b8edebad8264fd4ade8262af9b"
+    },
+    {
+      "relative_path": "outputs/audio/audio_quality_report.csv",
+      "size_bytes": 4434,
+      "sha256": "602159fa57f4d89d826402c4cf6fc27a125413de78d597ecaebb4d7929dc2be8"
+    },
+    {
+      "relative_path": "outputs/audio/audio_similarity_matrix.csv",
+      "size_bytes": 3568,
+      "sha256": "b342de1758c37d72e3f404d5713b450324ac683d370f9e86f1f7e77a024353e3"
+    },
+    {
+      "relative_path": "outputs/audio/audio_smoke_test.md",
+      "size_bytes": 7952,
+      "sha256": "5e54b34d078bd6d57f56c75230fd24de5424544716da100ff47612dd85832c62"
+    },
+    {
+      "relative_path": "outputs/audio/birdnet_embeddings.npy",
+      "size_bytes": 82048,
+      "sha256": "91002cd7694d1fb6d0ef5b11eddf3c35718e73f917dec8afa8bf072902ede345"
+    },
+    {
+      "relative_path": "outputs/audio/birdnet_results.csv",
+      "size_bytes": 6302,
+      "sha256": "d80334bc2c699b3f12f3935963769539829bf5f0d3c4edb93bc3200ce223da1b"
+    },
+    {
+      "relative_path": "outputs/audio/birdnet_segments.csv",
+      "size_bytes": 53463,
+      "sha256": "460e04cfe84f9ed99ff0bd5d288a8aa165e46f8e304a53af624b5c34fdcbd385"
+    },
+    {
+      "relative_path": "outputs/audio/download_log.csv",
+      "size_bytes": 2600,
+      "sha256": "2189c997bf6e599449708559e91364d1a171b9b0d12026cd05142d91dde3b864"
+    },
+    {
+      "relative_path": "outputs/images/bioclip_embeddings.npy",
+      "size_bytes": 61568,
+      "sha256": "da3b3bb0242c180c56cd4f0687314ea536f148135c74790c242c98664d866c58"
+    },
+    {
+      "relative_path": "outputs/images/image_detection_smoke_test.md",
+      "size_bytes": 6412,
+      "sha256": "7c93e366e036a75581113bc3d952801bb3fb069da11dfb1cf31b44b69267a5ac"
+    },
+    {
+      "relative_path": "outputs/images/image_download_log.csv",
+      "size_bytes": 9162,
+      "sha256": "a9d631073ae9d2f9ad380ada1a5e10bc041cbccd69d9b32dc38f83d21875f743"
+    },
+    {
+      "relative_path": "outputs/images/image_embedding_index.csv",
+      "size_bytes": 6279,
+      "sha256": "ca83285dc7412bf55415c965f6311646ecbd17fad0e60a15c43b63bab6925622"
+    },
+    {
+      "relative_path": "outputs/images/image_embedding_smoke_test.md",
+      "size_bytes": 6400,
+      "sha256": "edce2735166891d5d61a167807fcad915e17d1140fe2cfd5015990a1c7e32c76"
+    },
+    {
+      "relative_path": "outputs/images/image_metadata.csv",
+      "size_bytes": 13510,
+      "sha256": "2e84aedd6463bb0ab338c1af31b30098bf66358ffb412089ce49f33c9ada365e"
+    },
+    {
+      "relative_path": "outputs/images/megadetector_detections.csv",
+      "size_bytes": 9170,
+      "sha256": "145a77f115c1befcc177d21f5ee4dc2931adfceea2202587e108605aedca3993"
+    },
+    {
+      "relative_path": "outputs/falsification/evidence_records.json",
+      "size_bytes": 553167,
+      "sha256": "2b6f5682845c433b89f0da4a668137d0023ff5f78e96a3619d9421fdf350a49a"
+    },
+    {
+      "relative_path": "outputs/falsification/falsification_results.csv",
+      "size_bytes": 188486,
+      "sha256": "248e555a53238f42d2b54310f745f1d0d8fb03a07703da96f7d45b2854d2a7f4"
+    },
+    {
+      "relative_path": "outputs/falsification/investigation_queue.csv",
+      "size_bytes": 21324,
+      "sha256": "1970edab418609afff257c470ffa561cb03fd256e4e33490412aacd01241e98b"
+    },
+    {
+      "relative_path": "outputs/falsification/system_status.json",
+      "size_bytes": 2576,
+      "sha256": "2f45d237950ecb534c110c4d3061334f1c7ad7d3b35883b6eaf4ffe2b2624c36"
+    },
+    {
+      "relative_path": "outputs/falsification/verdicts.csv",
+      "size_bytes": 42083,
+      "sha256": "a2c0ddcd850e117f722c4ba38bfcba3ee80dda5ca23e7a55f4d814dd8fd18be3"
+    },
+    {
+      "relative_path": "outputs/adaption/adapt_evaluation.json",
+      "size_bytes": 3584,
+      "sha256": "0d3f3c1dbcadb21ef7d0d57491aca34de26b97a70da101a0aaa6022c4d748dc0"
+    },
+    {
+      "relative_path": "outputs/adaption/adapt_execution_report.json",
+      "size_bytes": 1537,
+      "sha256": "6d6bbc36df834955067ce57806e50efd4c7ae00de786408a02ad012031f243c2"
+    },
+    {
+      "relative_path": "outputs/adaption/adapt_investigation_snapshot.json",
+      "size_bytes": 16476,
+      "sha256": "a29a89291edd692a3a0916ce17f70e67622d9e6ce62ef79a3d4092e1ff58669a"
+    },
+    {
+      "relative_path": "outputs/adaption/adapt_scientific_audit.json",
+      "size_bytes": 1664,
+      "sha256": "abe05d1b58e8ecf7f4edb0d5c27f5ba1b24ecb4d45d806307abfe9a2a4c347c1"
+    },
+    {
+      "relative_path": "outputs/adaption/cost_estimates_report.json",
+      "size_bytes": 3573,
+      "sha256": "76bae9b3f565ffb4fc0f0fdf87960320cd2a95e23325812feada46d203e8cccf"
+    },
+    {
+      "relative_path": "outputs/adaption/dataset_quality_report.json",
+      "size_bytes": 1066,
+      "sha256": "20277608b051a0e6264d24751e1ba6c8af194987e5d112fa1b40e59c8072ea21"
+    },
+    {
+      "relative_path": "outputs/adaption/invent_execution_report.json",
+      "size_bytes": 5206,
+      "sha256": "9f6c29e463f969d52a81bbf4748fc44aa5ef53d989df22b34edd2099d71f2c65"
+    },
+    {
+      "relative_path": "outputs/adaption/local_synthetic_fallback_validation.json",
+      "size_bytes": 1191,
+      "sha256": "6be1cca227d788dedd0f2191f8bcd08cee8cef6b7ffb7513ab3ff3270199923a"
+    },
+    {
+      "relative_path": "outputs/adaption/preflight_report.json",
+      "size_bytes": 105672,
+      "sha256": "76bcf7915f894ab764356b8a702d1d0f5b3325f78346c7ac14cc79161ff26ca3"
+    },
+    {
+      "relative_path": "outputs/adaption/synthetic_dataset_validation.json",
+      "size_bytes": 969,
+      "sha256": "6e8113c41a8ff8752ae5a6208797ad751f883bd8a2f4fc5ac349eec1fb492457"
+    },
+    {
+      "relative_path": "data/adaption/aranya_benchmark_heldout.jsonl",
+      "size_bytes": 105127,
+      "sha256": "44eae1e96426491c317a6ce9661143c5536ab0b3ac87182994d88723ea3324e2"
+    },
+    {
+      "relative_path": "data/adaption/aranya_real_observations_all.jsonl",
+      "size_bytes": 334071,
+      "sha256": "33a7bfae6dbf8915896c643003ebd80fe4154ddddc9c74cd95c675ceeef1548a"
+    },
+    {
+      "relative_path": "data/adaption/aranya_real_train_adapted_34.jsonl",
+      "size_bytes": 339110,
+      "sha256": "734949f290854e428b49f139f6f59758d9ab2becead81d3ef750bc7286a3f8ae"
+    },
+    {
+      "relative_path": "data/adaption/aranya_synthetic_fallback_1200.jsonl",
+      "size_bytes": 2713132,
+      "sha256": "0f5ae51513cde0d38c49658a4da572c9c4b531bf4f2644b8f682626d3bab9b30"
+    },
+    {
+      "relative_path": "data/adaption/aranya_synthetic_invent_1200_raw.jsonl",
+      "size_bytes": 3416360,
+      "sha256": "fd181a9525a348332288f2f95799fc576cdff060500ec3cc19fe6cd85f6760c5"
+    },
+    {
+      "relative_path": "data/adaption/aranya_synthetic_invent_1200_tagged.jsonl",
+      "size_bytes": 3637160,
+      "sha256": "1c6a974703aa7dca59c47e6979db40ca242685c515ffe0de01d22cf2a3c95481"
+    },
+    {
+      "relative_path": "data/adaption/aranya_train_seed.jsonl",
+      "size_bytes": 234443,
+      "sha256": "7de7feb6237cf979941a3e74a9dc2fa2772c6ebed65d700f92fb28de6b3a607f"
+    },
+    {
+      "relative_path": "data/adaption/aranya_val_seed.jsonl",
+      "size_bytes": 42698,
+      "sha256": "9ca8530b98fe03c4062776c30a66dee75abef158d03df264040ed25ec07bdeac"
+    },
+    {
+      "relative_path": "data/adaption/synthetic_challenge_blueprint.json",
+      "size_bytes": 6226,
+      "sha256": "39d4f444bad8b497912c7fe7d32a9cec3b965892fdc186ae5196f47923916a05"
+    },
+    {
+      "relative_path": "data/audio/sample_metadata.csv",
+      "size_bytes": 5098,
+      "sha256": "e29f97cdc14cd6e15cc50960d64b36eb791c8ed84fa485b39c504f570ac44800"
+    },
+    {
+      "relative_path": "data/images/sample_image_metadata.csv",
+      "size_bytes": 12058,
+      "sha256": "e43d7fd1eea460d9979a8ea9fc072d03dfbde61ab3c8ec0a2c7bfb8d496e8f01"
+    }
+  ]
+}

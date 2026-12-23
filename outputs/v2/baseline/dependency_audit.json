@@ -1,0 +1,356 @@
+{
+  "python_version": "3.13.4",
+  "python_executable_rel": ".venv/Scripts/python.exe",
+  "venv_system_site_packages": true,
+  "requirements_txt_entries": {
+    "ai-edge-litert": {
+      "spec": ">=2.0.2",
+      "installed_version": "2.5.0",
+      "install_location": "venv",
+      "directly_imported": false
+    },
+    "birdnet": {
+      "spec": ">=1.7.0",
+      "installed_version": "1.7.0",
+      "install_location": "venv",
+      "directly_imported": true
+    },
+    "kaggle": {
+      "spec": ">=2.0.0",
+      "installed_version": "2.2.5",
+      "install_location": "system_site_packages",
+      "directly_imported": false
+    },
+    "numpy": {
+      "spec": ">=2.0.0",
+      "installed_version": "2.5.4",
+      "install_location": "system_site_packages",
+      "directly_imported": true
+    },
+    "onnxruntime": {
+      "spec": ">=1.18.0",
+      "installed_version": "1.32.0",
+      "install_location": "venv",
+      "directly_imported": false
+    },
+    "opencv-python": {
+      "spec": ">=4.8.0",
+      "installed_version": "5.0.0.93",
+      "install_location": "system_site_packages",
+      "directly_imported": false
+    },
+    "ordered-set": {
+      "spec": ">=4.1.0",
+      "installed_version": "4.1.0",
+      "install_location": "venv",
+      "directly_imported": false
+    },
+    "pandas": {
+      "spec": ">=2.0.0",
+      "installed_version": "2.3.0",
+      "install_location": "system_site_packages",
+      "directly_imported": true
+    },
+    "pillow": {
+      "spec": ">=10.0.0",
+      "installed_version": "11.2.1",
+      "install_location": "system_site_packages",
+      "directly_imported": true
+    },
+    "psutil": {
+      "spec": ">=5.9.0",
+      "installed_version": "7.2.2",
+      "install_location": "venv",
+      "directly_imported": false
+    },
+    "requests": {
+      "spec": ">=2.28.0",
+      "installed_version": "2.32.3",
+      "install_location": "system_site_packages",
+      "directly_imported": true
+    },
+    "scikit-learn": {
+      "spec": ">=1.5.0",
+      "installed_version": "1.7.0",
+      "install_location": "system_site_packages",
+      "directly_imported": true
+    },
+    "scipy": {
+      "spec": ">=1.11.0",
+      "installed_version": "1.16.0",
+      "install_location": "system_site_packages",
+      "directly_imported": false
+    },
+    "soundfile": {
+      "spec": ">=0.12.0",
+      "installed_version": "0.13.1",
+      "install_location": "system_site_packages",
+      "directly_imported": true
+    },
+    "torch": {
+      "spec": ">=2.6.0",
+      "installed_version": "2.7.1",
+      "install_location": "system_site_packages",
+      "directly_imported": true
+    },
+    "torchvision": {
+      "spec": "==0.22.1",
+      "installed_version": "0.22.1",
+      "install_location": "venv",
+      "directly_imported": false
+    },
+    "tqdm": {
+      "spec": ">=4.64.0",
+      "installed_version": "4.67.1",
+      "install_location": "system_site_packages",
+      "directly_imported": false
+    },
+    "ultralytics": {
+      "spec": ">=8.3.0",
+      "installed_version": "8.4.250",
+      "install_location": "venv",
+      "directly_imported": true
+    }
+  },
+  "imported_third_party_packages": {
+    "PIL": {
+      "distribution": "pillow",
+      "installed_version": "11.2.1",
+      "install_location": "system_site_packages",
+      "declared_in_requirements_txt": true,
+      "requirements_spec": ">=10.0.0",
+      "used_in_files": [
+        "scripts/run_bioclip2.py",
+        "scripts/run_megadetector.py",
+        "scripts/verify_image_embeddings.py",
+        "scripts/verify_image_outputs.py",
+        "src/dashboard/app.py"
+      ]
+    },
+    "adaption": {
+      "distribution": "adaption",
+      "installed_version": "0.21.0",
+      "install_location": "venv",
+      "declared_in_requirements_txt": false,
+      "requirements_spec": null,
+      "used_in_files": [
+        "scripts/adaption_estimate_costs.py",
+        "scripts/adaption_inspect_adapt_results.py",
+        "scripts/adaption_preflight.py",
+        "scripts/adaption_recovery.py",
+        "scripts/adaption_run_approved.py"
+      ]
+    },
+    "birdnet": {
+      "distribution": "birdnet",
+      "installed_version": "1.7.0",
+      "install_location": "venv",
+      "declared_in_requirements_txt": true,
+      "requirements_spec": ">=1.7.0",
+      "used_in_files": [
+        "scripts/generate_embeddings.py",
+        "scripts/run_birdnet.py"
+      ]
+    },
+    "numpy": {
+      "distribution": "numpy",
+      "installed_version": "2.5.4",
+      "install_location": "system_site_packages",
+      "declared_in_requirements_txt": true,
+      "requirements_spec": ">=2.0.0",
+      "used_in_files": [
+        "scripts/analyze_audio.py",
+        "scripts/audio_quality_check.py",
+        "scripts/generate_embeddings.py",
+        "scripts/run_bioclip2.py",
+        "scripts/verify_audio_outputs.py",
+        "scripts/verify_image_embeddings.py",
+        "tests/test_evidence_collector.py",
+        "src/dashboard/app.py",
+        "src/falsification_engine/evidence_collector.py"
+      ]
+    },
+    "open_clip": {
+      "distribution": "open_clip_torch",
+      "installed_version": null,
+      "install_location": "NOT_INSTALLED",
+      "declared_in_requirements_txt": false,
+      "requirements_spec": null,
+      "used_in_files": [
+        "scripts/run_bioclip2.py"
+      ]
+    },
+    "pandas": {
+      "distribution": "pandas",
+      "installed_version": "2.3.0",
+      "install_location": "system_site_packages",
+      "declared_in_requirements_txt": true,
+      "requirements_spec": ">=2.0.0",
+      "used_in_files": [
+        "scripts/adaption_build_datasets.py",
+        "scripts/adaption_preflight.py",
+        "scripts/analyze_audio.py",
+        "scripts/audio_quality_check.py",
+        "scripts/download_sample_audio.py",
+        "scripts/generate_embeddings.py",
+        "scripts/run_bioclip2.py",
+        "scripts/run_birdnet.py",
+        "scripts/run_megadetector.py",
+        "scripts/select_and_download_cct20.py",
+        "scripts/select_sample_audio.py",
+        "scripts/verify_audio_outputs.py",
+        "scripts/verify_image_embeddings.py",
+        "scripts/verify_image_outputs.py",
+        "tests/test_evidence_collector.py",
+        "src/dashboard/app.py",
+        "src/falsification_engine/evidence_collector.py",
+        "src/falsification_engine/pipeline.py"
+      ]
+    },
+    "plotly": {
+      "distribution": "plotly",
+      "installed_version": "6.2.0",
+      "install_location": "system_site_packages",
+      "declared_in_requirements_txt": false,
+      "requirements_spec": null,
+      "used_in_files": [
+        "src/dashboard/app.py"
+      ]
+    },
+    "requests": {
+      "distribution": "requests",
+      "installed_version": "2.32.3",
+      "install_location": "system_site_packages",
+      "declared_in_requirements_txt": true,
+      "requirements_spec": ">=2.28.0",
+      "used_in_files": [
+        "scripts/download_megadetector_weights.py",
+        "scripts/inspect_bioclip_models.py",
+        "scripts/inspect_cct20_urls.py",
+        "scripts/select_and_download_cct20.py"
+      ]
+    },
+    "sklearn": {
+      "distribution": "scikit-learn",
+      "installed_version": "1.7.0",
+      "install_location": "system_site_packages",
+      "declared_in_requirements_txt": true,
+      "requirements_spec": ">=1.5.0",
+      "used_in_files": [
+        "scripts/analyze_audio.py"
+      ]
+    },
+    "soundfile": {
+      "distribution": "soundfile",
+      "installed_version": "0.13.1",
+      "install_location": "system_site_packages",
+      "declared_in_requirements_txt": true,
+      "requirements_spec": ">=0.12.0",
+      "used_in_files": [
+        "scripts/audio_quality_check.py"
+      ]
+    },
+    "streamlit": {
+      "distribution": "streamlit",
+      "installed_version": "1.45.1",
+      "install_location": "system_site_packages",
+      "declared_in_requirements_txt": false,
+      "requirements_spec": null,
+      "used_in_files": [
+        "src/dashboard/app.py"
+      ]
+    },
+    "torch": {
+      "distribution": "torch",
+      "installed_version": "2.7.1",
+      "install_location": "system_site_packages",
+      "declared_in_requirements_txt": true,
+      "requirements_spec": ">=2.6.0",
+      "used_in_files": [
+        "scripts/run_bioclip2.py"
+      ]
+    },
+    "ultralytics": {
+      "distribution": "ultralytics",
+      "installed_version": "8.4.250",
+      "install_location": "venv",
+      "declared_in_requirements_txt": true,
+      "requirements_spec": ">=8.3.0",
+      "used_in_files": [
+        "scripts/run_megadetector.py"
+      ]
+    }
+  },
+  "missing_from_requirements_txt": [
+    {
+      "import": "adaption",
+      "distribution": "adaption",
+      "installed_version": "0.21.0",
+      "install_location": "venv",
+      "declared_in_requirements_txt": false,
+      "requirements_spec": null,
+      "used_in_files": [
+        "scripts/adaption_estimate_costs.py",
+        "scripts/adaption_inspect_adapt_results.py",
+        "scripts/adaption_preflight.py",
+        "scripts/adaption_recovery.py",
+        "scripts/adaption_run_approved.py"
+      ]
+    },
+    {
+      "import": "open_clip",
+      "distribution": "open_clip_torch",
+      "installed_version": null,
+      "install_location": "NOT_INSTALLED",
+      "declared_in_requirements_txt": false,
+      "requirements_spec": null,
+      "used_in_files": [
+        "scripts/run_bioclip2.py"
+      ]
+    },
+    {
+      "import": "plotly",
+      "distribution": "plotly",
+      "installed_version": "6.2.0",
+      "install_location": "system_site_packages",
+      "declared_in_requirements_txt": false,
+      "requirements_spec": null,
+      "used_in_files": [
+        "src/dashboard/app.py"
+      ]
+    },
+    {
+      "import": "streamlit",
+      "distribution": "streamlit",
+      "installed_version": "1.45.1",
+      "install_location": "system_site_packages",
+      "declared_in_requirements_txt": false,
+      "requirements_spec": null,
+      "used_in_files": [
+        "src/dashboard/app.py"
+      ]
+    }
+  ],
+  "missing_in_local_env": [
+    {
+      "import": "open_clip",
+      "distribution": "open_clip_torch",
+      "installed_version": null,
+      "install_location": "NOT_INSTALLED",
+      "declared_in_requirements_txt": false,
+      "requirements_spec": null,
+      "used_in_files": [
+        "scripts/run_bioclip2.py"
+      ]
+    }
+  ],
+  "known_compatibility_notes": [
+    "Installing full `megadetector` package attempts to downgrade `protobuf` (to 3.20.1) and reinstall `torch 2.16` (~132 MB).",
+    "Installing full `PytorchWildlife` pulls `gradio` and `torchaudio`; package emits FutureWarning deprecating maintenance in favor of `sparrow-engine`.",
+    "`open_clip_torch` and `timm` are NOT installed on this laptop (used on Person 3's laptop for BioCLIP 2).",
+    "`pytest`, `streamlit`, `plotly`, and `adaption` are used by repo scripts/tests/dashboard but omitted from `requirements.txt`.",
+    "`.venv` was created with `include-system-site-packages = true`, so several packages resolve from global Python site-packages rather than `.venv`.",
+    "`scripts/run_bioclip2.py` imports `open_clip` at top level, so it cannot be imported on machines lacking `open_clip_torch`.",
+    "`scripts/adaption_*.py` import `adaption` (0.21.0), which is omitted from `requirements.txt`."
+  ]
+}
