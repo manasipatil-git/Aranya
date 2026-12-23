@@ -1,0 +1,1453 @@
+{
+  "generated_at_utc": "2026-12-23T19:49:41Z",
+  "seed": 42,
+  "bootstrap_resamples": 2000,
+  "cross_modal_links": 0,
+  "runtime_sec": 91.57,
+  "audio": {
+    "modality": "audio",
+    "model_name": "BirdNET-v2.4-fp16-litert-fallback",
+    "is_perch": false,
+    "fauna_region": "Western_Ghats_BirdCLEF2024",
+    "n_bank_classes": 25,
+    "n_bank_rows": 150,
+    "n_val_known": 50,
+    "n_test_known": 50,
+    "n_test_held_out": 50,
+    "n_non_ok_manifest_rows": 0,
+    "non_ok_status_counts": {},
+    "non_ok_verdict_counts": {},
+    "known_closed_set_top1": 0.9,
+    "calibration": {
+      "calibration_source": "val_known_vs_bank_LOSO_pseudo_unknown",
+      "uses_test_or_held_out": false,
+      "selected_score_name": "proto_margin",
+      "selected_threshold": 0.036451,
+      "scores": {
+        "top1_proto_sim": {
+          "val_known_n": 50,
+          "loso_pseudo_unknown_n": 150,
+          "val_known_mean": 0.8117,
+          "val_known_median": 0.822,
+          "loso_unknown_mean": 0.7575,
+          "loso_unknown_median": 0.7566,
+          "val_q10_threshold": 0.725101,
+          "val_q20_threshold": 0.762843,
+          "youden": {
+            "threshold": 0.791445,
+            "calib_auroc": 0.7865,
+            "calib_tpr": 0.7933,
+            "calib_fpr": 0.28,
+            "calib_youden_j": 0.5133
+          }
+        },
+        "nn_sim": {
+          "val_known_n": 50,
+          "loso_pseudo_unknown_n": 150,
+          "val_known_mean": 0.7779,
+          "val_known_median": 0.7816,
+          "loso_unknown_mean": 0.729,
+          "loso_unknown_median": 0.7263,
+          "val_q10_threshold": 0.707631,
+          "val_q20_threshold": 0.735663,
+          "youden": {
+            "threshold": 0.771174,
+            "calib_auroc": 0.7639,
+            "calib_tpr": 0.8533,
+            "calib_fpr": 0.38,
+            "calib_youden_j": 0.4733
+          }
+        },
+        "proto_margin": {
+          "val_known_n": 50,
+          "loso_pseudo_unknown_n": 150,
+          "val_known_mean": 0.0636,
+          "val_known_median": 0.0626,
+          "loso_unknown_mean": 0.0122,
+          "loso_unknown_median": 0.01,
+          "val_q10_threshold": 0.011349,
+          "val_q20_threshold": 0.024583,
+          "youden": {
+            "threshold": 0.036451,
+            "calib_auroc": 0.8849,
+            "calib_tpr": 0.98,
+            "calib_fpr": 0.24,
+            "calib_youden_j": 0.74
+          }
+        },
+        "top1_zscore": {
+          "val_known_n": 50,
+          "loso_pseudo_unknown_n": 150,
+          "val_known_mean": 0.1444,
+          "val_known_median": 0.3775,
+          "loso_unknown_mean": -1.0653,
+          "loso_unknown_median": -0.9581,
+          "val_q10_threshold": -2.173774,
+          "val_q20_threshold": -0.940444,
+          "youden": {
+            "threshold": -0.215708,
+            "calib_auroc": 0.7519,
+            "calib_tpr": 0.74,
+            "calib_fpr": 0.24,
+            "calib_youden_j": 0.5
+          }
+        }
+      }
+    },
+    "selected_operating_point": {
+      "score_name": "proto_margin",
+      "method": "youden_loso",
+      "threshold": 0.036451,
+      "test_metrics": {
+        "threshold": 0.036451,
+        "auroc": 0.8816,
+        "auroc_ci95": [
+          0.8084,
+          0.9484
+        ],
+        "tpr_unknown": 0.98,
+        "tpr_ci95": [
+          0.92,
+          1.0
+        ],
+        "fpr_known": 0.26,
+        "fpr_ci95": [
+          0.14,
+          0.38
+        ],
+        "balanced_accuracy": 0.86,
+        "balanced_accuracy_ci95": [
+          0.8,
+          0.92
+        ],
+        "selective_known_top1": 1.0,
+        "selective_known_top1_ci95": [
+          1.0,
+          1.0
+        ],
+        "paired_delta_vs_p2_baseline": {
+          "delta_auroc": 0.0912,
+          "delta_auroc_ci95": [
+            0.0092,
+            0.1816
+          ],
+          "delta_balanced_accuracy": 0.32,
+          "delta_balanced_accuracy_ci95": [
+            0.24,
+            0.39
+          ],
+          "statistically_clear_auroc_gain": true,
+          "statistically_clear_bal_acc_gain": true
+        }
+      }
+    },
+    "p2_baseline_operating_point": {
+      "score_name": "top1_proto_sim",
+      "method": "val_q10",
+      "threshold": 0.725101,
+      "test_metrics": {
+        "threshold": 0.725101,
+        "auroc": 0.7904,
+        "auroc_ci95": [
+          0.6912,
+          0.8728
+        ],
+        "tpr_unknown": 0.12,
+        "tpr_ci95": [
+          0.04,
+          0.22
+        ],
+        "fpr_known": 0.04,
+        "fpr_ci95": [
+          0.0,
+          0.1
+        ],
+        "balanced_accuracy": 0.54,
+        "balanced_accuracy_ci95": [
+          0.49,
+          0.59
+        ],
+        "selective_known_top1": 0.9167,
+        "selective_known_top1_ci95": [
+          0.8333,
+          0.98
+        ],
+        "paired_delta_vs_p2_baseline": {
+          "delta_auroc": 0.0,
+          "delta_auroc_ci95": [
+            0.0,
+            0.0
+          ],
+          "delta_balanced_accuracy": 0.0,
+          "delta_balanced_accuracy_ci95": [
+            0.0,
+            0.0
+          ],
+          "statistically_clear_auroc_gain": false,
+          "statistically_clear_bal_acc_gain": false
+        }
+      }
+    },
+    "all_scores_and_operating_points": {
+      "top1_proto_sim": {
+        "val_q10": {
+          "threshold": 0.725101,
+          "auroc": 0.7904,
+          "auroc_ci95": [
+            0.6912,
+            0.8728
+          ],
+          "tpr_unknown": 0.12,
+          "tpr_ci95": [
+            0.04,
+            0.22
+          ],
+          "fpr_known": 0.04,
+          "fpr_ci95": [
+            0.0,
+            0.1
+          ],
+          "balanced_accuracy": 0.54,
+          "balanced_accuracy_ci95": [
+            0.49,
+            0.59
+          ],
+          "selective_known_top1": 0.9167,
+          "selective_known_top1_ci95": [
+            0.8333,
+            0.98
+          ],
+          "paired_delta_vs_p2_baseline": {
+            "delta_auroc": 0.0,
+            "delta_auroc_ci95": [
+              0.0,
+              0.0
+            ],
+            "delta_balanced_accuracy": 0.0,
+            "delta_balanced_accuracy_ci95": [
+              0.0,
+              0.0
+            ],
+            "statistically_clear_auroc_gain": false,
+            "statistically_clear_bal_acc_gain": false
+          }
+        },
+        "val_q20": {
+          "threshold": 0.762843,
+          "auroc": 0.7904,
+          "auroc_ci95": [
+            0.6912,
+            0.8728
+          ],
+          "tpr_unknown": 0.5,
+          "tpr_ci95": [
+            0.36,
+            0.64
+          ],
+          "fpr_known": 0.2,
+          "fpr_ci95": [
+            0.1,
+            0.32
+          ],
+          "balanced_accuracy": 0.65,
+          "balanced_accuracy_ci95": [
+            0.56,
+            0.74
+          ],
+          "selective_known_top1": 0.975,
+          "selective_known_top1_ci95": [
+            0.9211,
+            1.0
+          ],
+          "paired_delta_vs_p2_baseline": {
+            "delta_auroc": 0.0,
+            "delta_auroc_ci95": [
+              0.0,
+              0.0
+            ],
+            "delta_balanced_accuracy": 0.11,
+            "delta_balanced_accuracy_ci95": [
+              0.03,
+              0.19
+            ],
+            "statistically_clear_auroc_gain": false,
+            "statistically_clear_bal_acc_gain": true
+          }
+        },
+        "youden_loso": {
+          "threshold": 0.791445,
+          "auroc": 0.7904,
+          "auroc_ci95": [
+            0.6912,
+            0.8728
+          ],
+          "tpr_unknown": 0.76,
+          "tpr_ci95": [
+            0.6395,
+            0.88
+          ],
+          "fpr_known": 0.32,
+          "fpr_ci95": [
+            0.2,
+            0.46
+          ],
+          "balanced_accuracy": 0.72,
+          "balanced_accuracy_ci95": [
+            0.62,
+            0.8002
+          ],
+          "selective_known_top1": 0.9706,
+          "selective_known_top1_ci95": [
+            0.9062,
+            1.0
+          ],
+          "paired_delta_vs_p2_baseline": {
+            "delta_auroc": 0.0,
+            "delta_auroc_ci95": [
+              0.0,
+              0.0
+            ],
+            "delta_balanced_accuracy": 0.18,
+            "delta_balanced_accuracy_ci95": [
+              0.09,
+              0.27
+            ],
+            "statistically_clear_auroc_gain": false,
+            "statistically_clear_bal_acc_gain": true
+          }
+        }
+      },
+      "nn_sim": {
+        "val_q10": {
+          "threshold": 0.707631,
+          "auroc": 0.7012,
+          "auroc_ci95": [
+            0.5968,
+            0.7988
+          ],
+          "tpr_unknown": 0.22,
+          "tpr_ci95": [
+            0.12,
+            0.34
+          ],
+          "fpr_known": 0.1,
+          "fpr_ci95": [
+            0.02,
+            0.18
+          ],
+          "balanced_accuracy": 0.56,
+          "balanced_accuracy_ci95": [
+            0.49,
+            0.63
+          ],
+          "selective_known_top1": 0.9333,
+          "selective_known_top1_ci95": [
+            0.8511,
+            1.0
+          ],
+          "paired_delta_vs_p2_baseline": {
+            "delta_auroc": -0.0892,
+            "delta_auroc_ci95": [
+              -0.1512,
+              -0.0224
+            ],
+            "delta_balanced_accuracy": 0.02,
+            "delta_balanced_accuracy_ci95": [
+              -0.05,
+              0.09
+            ],
+            "statistically_clear_auroc_gain": false,
+            "statistically_clear_bal_acc_gain": false
+          }
+        },
+        "val_q20": {
+          "threshold": 0.735663,
+          "auroc": 0.7012,
+          "auroc_ci95": [
+            0.5968,
+            0.7988
+          ],
+          "tpr_unknown": 0.5,
+          "tpr_ci95": [
+            0.36,
+            0.64
+          ],
+          "fpr_known": 0.28,
+          "fpr_ci95": [
+            0.16,
+            0.4
+          ],
+          "balanced_accuracy": 0.61,
+          "balanced_accuracy_ci95": [
+            0.51,
+            0.7
+          ],
+          "selective_known_top1": 0.9722,
+          "selective_known_top1_ci95": [
+            0.9091,
+            1.0
+          ],
+          "paired_delta_vs_p2_baseline": {
+            "delta_auroc": -0.0892,
+            "delta_auroc_ci95": [
+              -0.1512,
+              -0.0224
+            ],
+            "delta_balanced_accuracy": 0.07,
+            "delta_balanced_accuracy_ci95": [
+              -0.03,
+              0.17
+            ],
+            "statistically_clear_auroc_gain": false,
+            "statistically_clear_bal_acc_gain": false
+          }
+        },
+        "youden_loso": {
+          "threshold": 0.771174,
+          "auroc": 0.7012,
+          "auroc_ci95": [
+            0.5968,
+            0.7988
+          ],
+          "tpr_unknown": 0.76,
+          "tpr_ci95": [
+            0.64,
+            0.88
+          ],
+          "fpr_known": 0.46,
+          "fpr_ci95": [
+            0.32,
+            0.6
+          ],
+          "balanced_accuracy": 0.65,
+          "balanced_accuracy_ci95": [
+            0.56,
+            0.74
+          ],
+          "selective_known_top1": 0.963,
+          "selective_known_top1_ci95": [
+            0.875,
+            1.0
+          ],
+          "paired_delta_vs_p2_baseline": {
+            "delta_auroc": -0.0892,
+            "delta_auroc_ci95": [
+              -0.1512,
+              -0.0224
+            ],
+            "delta_balanced_accuracy": 0.11,
+            "delta_balanced_accuracy_ci95": [
+              0.01,
+              0.21
+            ],
+            "statistically_clear_auroc_gain": false,
+            "statistically_clear_bal_acc_gain": true
+          }
+        }
+      },
+      "proto_margin": {
+        "val_q10": {
+          "threshold": 0.011349,
+          "auroc": 0.8816,
+          "auroc_ci95": [
+            0.8084,
+            0.9484
+          ],
+          "tpr_unknown": 0.64,
+          "tpr_ci95": [
+            0.5,
+            0.76
+          ],
+          "fpr_known": 0.14,
+          "fpr_ci95": [
+            0.06,
+            0.24
+          ],
+          "balanced_accuracy": 0.75,
+          "balanced_accuracy_ci95": [
+            0.67,
+            0.83
+          ],
+          "selective_known_top1": 1.0,
+          "selective_known_top1_ci95": [
+            1.0,
+            1.0
+          ],
+          "paired_delta_vs_p2_baseline": {
+            "delta_auroc": 0.0912,
+            "delta_auroc_ci95": [
+              0.0092,
+              0.1816
+            ],
+            "delta_balanced_accuracy": 0.21,
+            "delta_balanced_accuracy_ci95": [
+              0.12,
+              0.3
+            ],
+            "statistically_clear_auroc_gain": true,
+            "statistically_clear_bal_acc_gain": true
+          }
+        },
+        "val_q20": {
+          "threshold": 0.024583,
+          "auroc": 0.8816,
+          "auroc_ci95": [
+            0.8084,
+            0.9484
+          ],
+          "tpr_unknown": 0.94,
+          "tpr_ci95": [
+            0.86,
+            1.0
+          ],
+          "fpr_known": 0.22,
+          "fpr_ci95": [
+            0.1,
+            0.34
+          ],
+          "balanced_accuracy": 0.86,
+          "balanced_accuracy_ci95": [
+            0.79,
+            0.92
+          ],
+          "selective_known_top1": 1.0,
+          "selective_known_top1_ci95": [
+            1.0,
+            1.0
+          ],
+          "paired_delta_vs_p2_baseline": {
+            "delta_auroc": 0.0912,
+            "delta_auroc_ci95": [
+              0.0092,
+              0.1816
+            ],
+            "delta_balanced_accuracy": 0.32,
+            "delta_balanced_accuracy_ci95": [
+              0.24,
+              0.39
+            ],
+            "statistically_clear_auroc_gain": true,
+            "statistically_clear_bal_acc_gain": true
+          }
+        },
+        "youden_loso": {
+          "threshold": 0.036451,
+          "auroc": 0.8816,
+          "auroc_ci95": [
+            0.8084,
+            0.9484
+          ],
+          "tpr_unknown": 0.98,
+          "tpr_ci95": [
+            0.92,
+            1.0
+          ],
+          "fpr_known": 0.26,
+          "fpr_ci95": [
+            0.14,
+            0.38
+          ],
+          "balanced_accuracy": 0.86,
+          "balanced_accuracy_ci95": [
+            0.8,
+            0.92
+          ],
+          "selective_known_top1": 1.0,
+          "selective_known_top1_ci95": [
+            1.0,
+            1.0
+          ],
+          "paired_delta_vs_p2_baseline": {
+            "delta_auroc": 0.0912,
+            "delta_auroc_ci95": [
+              0.0092,
+              0.1816
+            ],
+            "delta_balanced_accuracy": 0.32,
+            "delta_balanced_accuracy_ci95": [
+              0.24,
+              0.39
+            ],
+            "statistically_clear_auroc_gain": true,
+            "statistically_clear_bal_acc_gain": true
+          }
+        }
+      },
+      "top1_zscore": {
+        "val_q10": {
+          "threshold": -2.173774,
+          "auroc": 0.7044,
+          "auroc_ci95": [
+            0.5888,
+            0.8036
+          ],
+          "tpr_unknown": 0.2,
+          "tpr_ci95": [
+            0.1,
+            0.32
+          ],
+          "fpr_known": 0.06,
+          "fpr_ci95": [
+            0.0,
+            0.14
+          ],
+          "balanced_accuracy": 0.57,
+          "balanced_accuracy_ci95": [
+            0.51,
+            0.64
+          ],
+          "selective_known_top1": 0.9149,
+          "selective_known_top1_ci95": [
+            0.8298,
+            0.9796
+          ],
+          "paired_delta_vs_p2_baseline": {
+            "delta_auroc": -0.086,
+            "delta_auroc_ci95": [
+              -0.1652,
+              -0.0112
+            ],
+            "delta_balanced_accuracy": 0.03,
+            "delta_balanced_accuracy_ci95": [
+              -0.03,
+              0.09
+            ],
+            "statistically_clear_auroc_gain": false,
+            "statistically_clear_bal_acc_gain": false
+          }
+        },
+        "val_q20": {
+          "threshold": -0.940444,
+          "auroc": 0.7044,
+          "auroc_ci95": [
+            0.5888,
+            0.8036
+          ],
+          "tpr_unknown": 0.52,
+          "tpr_ci95": [
+            0.38,
+            0.66
+          ],
+          "fpr_known": 0.22,
+          "fpr_ci95": [
+            0.12,
+            0.34
+          ],
+          "balanced_accuracy": 0.65,
+          "balanced_accuracy_ci95": [
+            0.56,
+            0.74
+          ],
+          "selective_known_top1": 0.9231,
+          "selective_known_top1_ci95": [
+            0.8333,
+            1.0
+          ],
+          "paired_delta_vs_p2_baseline": {
+            "delta_auroc": -0.086,
+            "delta_auroc_ci95": [
+              -0.1652,
+              -0.0112
+            ],
+            "delta_balanced_accuracy": 0.11,
+            "delta_balanced_accuracy_ci95": [
+              0.02,
+              0.2
+            ],
+            "statistically_clear_auroc_gain": false,
+            "statistically_clear_bal_acc_gain": true
+          }
+        },
+        "youden_loso": {
+          "threshold": -0.215708,
+          "auroc": 0.7044,
+          "auroc_ci95": [
+            0.5888,
+            0.8036
+          ],
+          "tpr_unknown": 0.68,
+          "tpr_ci95": [
+            0.54,
+            0.8
+          ],
+          "fpr_known": 0.34,
+          "fpr_ci95": [
+            0.2,
+            0.48
+          ],
+          "balanced_accuracy": 0.67,
+          "balanced_accuracy_ci95": [
+            0.57,
+            0.76
+          ],
+          "selective_known_top1": 0.9394,
+          "selective_known_top1_ci95": [
+            0.8485,
+            1.0
+          ],
+          "paired_delta_vs_p2_baseline": {
+            "delta_auroc": -0.086,
+            "delta_auroc_ci95": [
+              -0.1652,
+              -0.0112
+            ],
+            "delta_balanced_accuracy": 0.13,
+            "delta_balanced_accuracy_ci95": [
+              0.03,
+              0.22
+            ],
+            "statistically_clear_auroc_gain": false,
+            "statistically_clear_bal_acc_gain": true
+          }
+        }
+      }
+    },
+    "test_verdict_breakdown_eval_only": [
+      {
+        "eval_only_is_held_out": false,
+        "primary_verdict": "ambiguous_insufficient_evidence",
+        "count": 13
+      },
+      {
+        "eval_only_is_held_out": false,
+        "primary_verdict": "known_species",
+        "count": 37
+      },
+      {
+        "eval_only_is_held_out": true,
+        "primary_verdict": "ambiguous_insufficient_evidence",
+        "count": 49
+      },
+      {
+        "eval_only_is_held_out": true,
+        "primary_verdict": "known_species",
+        "count": 1
+      }
+    ]
+  },
+  "image": {
+    "modality": "image",
+    "model_name": "imageomics/bioclip-2",
+    "is_perch": null,
+    "fauna_region": "US_California_Southwest_CameraTraps (NOT Western Ghats)",
+    "n_bank_classes": 10,
+    "n_bank_rows": 591,
+    "n_val_known": 202,
+    "n_test_known": 191,
+    "n_test_held_out": 203,
+    "n_non_ok_manifest_rows": 253,
+    "non_ok_status_counts": {
+      "no_animal_detection": 253
+    },
+    "non_ok_verdict_counts": {
+      "noise_or_artefact": 253
+    },
+    "known_closed_set_top1": 0.6963,
+    "calibration": {
+      "calibration_source": "val_known_vs_bank_LOSO_pseudo_unknown",
+      "uses_test_or_held_out": false,
+      "selected_score_name": "nn_sim",
+      "selected_threshold": 0.921625,
+      "scores": {
+        "top1_proto_sim": {
+          "val_known_n": 202,
+          "loso_pseudo_unknown_n": 591,
+          "val_known_mean": 0.9052,
+          "val_known_median": 0.9041,
+          "loso_unknown_mean": 0.8766,
+          "loso_unknown_median": 0.8796,
+          "val_q10_threshold": 0.85655,
+          "val_q20_threshold": 0.87242,
+          "youden": {
+            "threshold": 0.917937,
+            "calib_auroc": 0.6983,
+            "calib_tpr": 0.9103,
+            "calib_fpr": 0.5792,
+            "calib_youden_j": 0.3311
+          }
+        },
+        "nn_sim": {
+          "val_known_n": 202,
+          "loso_pseudo_unknown_n": 591,
+          "val_known_mean": 0.9298,
+          "val_known_median": 0.9339,
+          "loso_unknown_mean": 0.8956,
+          "loso_unknown_median": 0.9026,
+          "val_q10_threshold": 0.881594,
+          "val_q20_threshold": 0.902331,
+          "youden": {
+            "threshold": 0.921625,
+            "calib_auroc": 0.7245,
+            "calib_tpr": 0.6988,
+            "calib_fpr": 0.3515,
+            "calib_youden_j": 0.3473
+          }
+        },
+        "proto_margin": {
+          "val_known_n": 202,
+          "loso_pseudo_unknown_n": 591,
+          "val_known_mean": 0.0368,
+          "val_known_median": 0.0329,
+          "loso_unknown_mean": 0.0184,
+          "loso_unknown_median": 0.0106,
+          "val_q10_threshold": 0.0039,
+          "val_q20_threshold": 0.010463,
+          "youden": {
+            "threshold": 0.028414,
+            "calib_auroc": 0.7136,
+            "calib_tpr": 0.8156,
+            "calib_fpr": 0.4505,
+            "calib_youden_j": 0.3651
+          }
+        },
+        "top1_zscore": {
+          "val_known_n": 202,
+          "loso_pseudo_unknown_n": 591,
+          "val_known_mean": 0.1054,
+          "val_known_median": 0.3076,
+          "loso_unknown_mean": -0.4017,
+          "loso_unknown_median": -0.3583,
+          "val_q10_threshold": -0.967698,
+          "val_q20_threshold": -0.465664,
+          "youden": {
+            "threshold": -0.173317,
+            "calib_auroc": 0.6696,
+            "calib_tpr": 0.5854,
+            "calib_fpr": 0.2921,
+            "calib_youden_j": 0.2934
+          }
+        }
+      }
+    },
+    "selected_operating_point": {
+      "score_name": "nn_sim",
+      "method": "youden_loso",
+      "threshold": 0.921625,
+      "test_metrics": {
+        "threshold": 0.921625,
+        "auroc": 0.6505,
+        "auroc_ci95": [
+          0.5951,
+          0.7055
+        ],
+        "tpr_unknown": 0.5813,
+        "tpr_ci95": [
+          0.5171,
+          0.6502
+        ],
+        "fpr_known": 0.3717,
+        "fpr_ci95": [
+          0.3037,
+          0.4398
+        ],
+        "balanced_accuracy": 0.6048,
+        "balanced_accuracy_ci95": [
+          0.5567,
+          0.653
+        ],
+        "selective_known_top1": 0.7667,
+        "selective_known_top1_ci95": [
+          0.691,
+          0.8407
+        ],
+        "paired_delta_vs_p2_baseline": {
+          "delta_auroc": -0.0158,
+          "delta_auroc_ci95": [
+            -0.0655,
+            0.034
+          ],
+          "delta_balanced_accuracy": 0.0802,
+          "delta_balanced_accuracy_ci95": [
+            0.032,
+            0.1288
+          ],
+          "statistically_clear_auroc_gain": false,
+          "statistically_clear_bal_acc_gain": true
+        }
+      }
+    },
+    "p2_baseline_operating_point": {
+      "score_name": "top1_proto_sim",
+      "method": "val_q10",
+      "threshold": 0.85655,
+      "test_metrics": {
+        "threshold": 0.85655,
+        "auroc": 0.6663,
+        "auroc_ci95": [
+          0.6114,
+          0.7209
+        ],
+        "tpr_unknown": 0.133,
+        "tpr_ci95": [
+          0.0887,
+          0.1823
+        ],
+        "fpr_known": 0.0838,
+        "fpr_ci95": [
+          0.0471,
+          0.1257
+        ],
+        "balanced_accuracy": 0.5246,
+        "balanced_accuracy_ci95": [
+          0.4946,
+          0.5573
+        ],
+        "selective_known_top1": 0.7257,
+        "selective_known_top1_ci95": [
+          0.6609,
+          0.7919
+        ],
+        "paired_delta_vs_p2_baseline": {
+          "delta_auroc": 0.0,
+          "delta_auroc_ci95": [
+            0.0,
+            0.0
+          ],
+          "delta_balanced_accuracy": 0.0,
+          "delta_balanced_accuracy_ci95": [
+            0.0,
+            0.0
+          ],
+          "statistically_clear_auroc_gain": false,
+          "statistically_clear_bal_acc_gain": false
+        }
+      }
+    },
+    "all_scores_and_operating_points": {
+      "top1_proto_sim": {
+        "val_q10": {
+          "threshold": 0.85655,
+          "auroc": 0.6663,
+          "auroc_ci95": [
+            0.6114,
+            0.7209
+          ],
+          "tpr_unknown": 0.133,
+          "tpr_ci95": [
+            0.0887,
+            0.1823
+          ],
+          "fpr_known": 0.0838,
+          "fpr_ci95": [
+            0.0471,
+            0.1257
+          ],
+          "balanced_accuracy": 0.5246,
+          "balanced_accuracy_ci95": [
+            0.4946,
+            0.5573
+          ],
+          "selective_known_top1": 0.7257,
+          "selective_known_top1_ci95": [
+            0.6609,
+            0.7919
+          ],
+          "paired_delta_vs_p2_baseline": {
+            "delta_auroc": 0.0,
+            "delta_auroc_ci95": [
+              0.0,
+              0.0
+            ],
+            "delta_balanced_accuracy": 0.0,
+            "delta_balanced_accuracy_ci95": [
+              0.0,
+              0.0
+            ],
+            "statistically_clear_auroc_gain": false,
+            "statistically_clear_bal_acc_gain": false
+          }
+        },
+        "val_q20": {
+          "threshold": 0.87242,
+          "auroc": 0.6663,
+          "auroc_ci95": [
+            0.6114,
+            0.7209
+          ],
+          "tpr_unknown": 0.2365,
+          "tpr_ci95": [
+            0.1773,
+            0.3005
+          ],
+          "fpr_known": 0.178,
+          "fpr_ci95": [
+            0.1255,
+            0.2356
+          ],
+          "balanced_accuracy": 0.5292,
+          "balanced_accuracy_ci95": [
+            0.4889,
+            0.5714
+          ],
+          "selective_known_top1": 0.7325,
+          "selective_known_top1_ci95": [
+            0.6644,
+            0.8024
+          ],
+          "paired_delta_vs_p2_baseline": {
+            "delta_auroc": 0.0,
+            "delta_auroc_ci95": [
+              0.0,
+              0.0
+            ],
+            "delta_balanced_accuracy": 0.0046,
+            "delta_balanced_accuracy_ci95": [
+              -0.0259,
+              0.0348
+            ],
+            "statistically_clear_auroc_gain": false,
+            "statistically_clear_bal_acc_gain": false
+          }
+        },
+        "youden_loso": {
+          "threshold": 0.917937,
+          "auroc": 0.6663,
+          "auroc_ci95": [
+            0.6114,
+            0.7209
+          ],
+          "tpr_unknown": 0.8571,
+          "tpr_ci95": [
+            0.8079,
+            0.9016
+          ],
+          "fpr_known": 0.5445,
+          "fpr_ci95": [
+            0.4712,
+            0.6126
+          ],
+          "balanced_accuracy": 0.6563,
+          "balanced_accuracy_ci95": [
+            0.6154,
+            0.6999
+          ],
+          "selective_known_top1": 0.8506,
+          "selective_known_top1_ci95": [
+            0.7777,
+            0.9222
+          ],
+          "paired_delta_vs_p2_baseline": {
+            "delta_auroc": 0.0,
+            "delta_auroc_ci95": [
+              0.0,
+              0.0
+            ],
+            "delta_balanced_accuracy": 0.1317,
+            "delta_balanced_accuracy_ci95": [
+              0.083,
+              0.178
+            ],
+            "statistically_clear_auroc_gain": false,
+            "statistically_clear_bal_acc_gain": true
+          }
+        }
+      },
+      "nn_sim": {
+        "val_q10": {
+          "threshold": 0.881594,
+          "auroc": 0.6505,
+          "auroc_ci95": [
+            0.5951,
+            0.7055
+          ],
+          "tpr_unknown": 0.2414,
+          "tpr_ci95": [
+            0.1823,
+            0.3005
+          ],
+          "fpr_known": 0.1099,
+          "fpr_ci95": [
+            0.0681,
+            0.1571
+          ],
+          "balanced_accuracy": 0.5657,
+          "balanced_accuracy_ci95": [
+            0.5285,
+            0.6033
+          ],
+          "selective_known_top1": 0.7176,
+          "selective_known_top1_ci95": [
+            0.6514,
+            0.7861
+          ],
+          "paired_delta_vs_p2_baseline": {
+            "delta_auroc": -0.0158,
+            "delta_auroc_ci95": [
+              -0.0655,
+              0.034
+            ],
+            "delta_balanced_accuracy": 0.0411,
+            "delta_balanced_accuracy_ci95": [
+              0.0085,
+              0.0739
+            ],
+            "statistically_clear_auroc_gain": false,
+            "statistically_clear_bal_acc_gain": true
+          }
+        },
+        "val_q20": {
+          "threshold": 0.902331,
+          "auroc": 0.6505,
+          "auroc_ci95": [
+            0.5951,
+            0.7055
+          ],
+          "tpr_unknown": 0.4039,
+          "tpr_ci95": [
+            0.3399,
+            0.4729
+          ],
+          "fpr_known": 0.2408,
+          "fpr_ci95": [
+            0.178,
+            0.3037
+          ],
+          "balanced_accuracy": 0.5816,
+          "balanced_accuracy_ci95": [
+            0.5363,
+            0.6293
+          ],
+          "selective_known_top1": 0.7517,
+          "selective_known_top1_ci95": [
+            0.6828,
+            0.8217
+          ],
+          "paired_delta_vs_p2_baseline": {
+            "delta_auroc": -0.0158,
+            "delta_auroc_ci95": [
+              -0.0655,
+              0.034
+            ],
+            "delta_balanced_accuracy": 0.0569,
+            "delta_balanced_accuracy_ci95": [
+              0.0138,
+              0.1002
+            ],
+            "statistically_clear_auroc_gain": false,
+            "statistically_clear_bal_acc_gain": true
+          }
+        },
+        "youden_loso": {
+          "threshold": 0.921625,
+          "auroc": 0.6505,
+          "auroc_ci95": [
+            0.5951,
+            0.7055
+          ],
+          "tpr_unknown": 0.5813,
+          "tpr_ci95": [
+            0.5171,
+            0.6502
+          ],
+          "fpr_known": 0.3717,
+          "fpr_ci95": [
+            0.3037,
+            0.4398
+          ],
+          "balanced_accuracy": 0.6048,
+          "balanced_accuracy_ci95": [
+            0.5567,
+            0.653
+          ],
+          "selective_known_top1": 0.7667,
+          "selective_known_top1_ci95": [
+            0.691,
+            0.8407
+          ],
+          "paired_delta_vs_p2_baseline": {
+            "delta_auroc": -0.0158,
+            "delta_auroc_ci95": [
+              -0.0655,
+              0.034
+            ],
+            "delta_balanced_accuracy": 0.0802,
+            "delta_balanced_accuracy_ci95": [
+              0.032,
+              0.1288
+            ],
+            "statistically_clear_auroc_gain": false,
+            "statistically_clear_bal_acc_gain": true
+          }
+        }
+      },
+      "proto_margin": {
+        "val_q10": {
+          "threshold": 0.0039,
+          "auroc": 0.7643,
+          "auroc_ci95": [
+            0.7127,
+            0.8084
+          ],
+          "tpr_unknown": 0.2315,
+          "tpr_ci95": [
+            0.1724,
+            0.2857
+          ],
+          "fpr_known": 0.089,
+          "fpr_ci95": [
+            0.0524,
+            0.1309
+          ],
+          "balanced_accuracy": 0.5713,
+          "balanced_accuracy_ci95": [
+            0.5355,
+            0.6062
+          ],
+          "selective_known_top1": 0.7414,
+          "selective_known_top1_ci95": [
+            0.678,
+            0.8066
+          ],
+          "paired_delta_vs_p2_baseline": {
+            "delta_auroc": 0.098,
+            "delta_auroc_ci95": [
+              0.0284,
+              0.1618
+            ],
+            "delta_balanced_accuracy": 0.0466,
+            "delta_balanced_accuracy_ci95": [
+              -0.0019,
+              0.0911
+            ],
+            "statistically_clear_auroc_gain": true,
+            "statistically_clear_bal_acc_gain": false
+          }
+        },
+        "val_q20": {
+          "threshold": 0.010463,
+          "auroc": 0.7643,
+          "auroc_ci95": [
+            0.7127,
+            0.8084
+          ],
+          "tpr_unknown": 0.4877,
+          "tpr_ci95": [
+            0.4187,
+            0.5567
+          ],
+          "fpr_known": 0.1832,
+          "fpr_ci95": [
+            0.1309,
+            0.2408
+          ],
+          "balanced_accuracy": 0.6522,
+          "balanced_accuracy_ci95": [
+            0.6083,
+            0.6924
+          ],
+          "selective_known_top1": 0.7821,
+          "selective_known_top1_ci95": [
+            0.7181,
+            0.8491
+          ],
+          "paired_delta_vs_p2_baseline": {
+            "delta_auroc": 0.098,
+            "delta_auroc_ci95": [
+              0.0284,
+              0.1618
+            ],
+            "delta_balanced_accuracy": 0.1276,
+            "delta_balanced_accuracy_ci95": [
+              0.0725,
+              0.1776
+            ],
+            "statistically_clear_auroc_gain": true,
+            "statistically_clear_bal_acc_gain": true
+          }
+        },
+        "youden_loso": {
+          "threshold": 0.028414,
+          "auroc": 0.7643,
+          "auroc_ci95": [
+            0.7127,
+            0.8084
+          ],
+          "tpr_unknown": 0.9212,
+          "tpr_ci95": [
+            0.8818,
+            0.9557
+          ],
+          "fpr_known": 0.4974,
+          "fpr_ci95": [
+            0.4241,
+            0.5707
+          ],
+          "balanced_accuracy": 0.7119,
+          "balanced_accuracy_ci95": [
+            0.6705,
+            0.7517
+          ],
+          "selective_known_top1": 0.9062,
+          "selective_known_top1_ci95": [
+            0.8469,
+            0.9615
+          ],
+          "paired_delta_vs_p2_baseline": {
+            "delta_auroc": 0.098,
+            "delta_auroc_ci95": [
+              0.0284,
+              0.1618
+            ],
+            "delta_balanced_accuracy": 0.1873,
+            "delta_balanced_accuracy_ci95": [
+              0.1374,
+              0.2332
+            ],
+            "statistically_clear_auroc_gain": true,
+            "statistically_clear_bal_acc_gain": true
+          }
+        }
+      },
+      "top1_zscore": {
+        "val_q10": {
+          "threshold": -0.967698,
+          "auroc": 0.6672,
+          "auroc_ci95": [
+            0.6142,
+            0.7203
+          ],
+          "tpr_unknown": 0.1281,
+          "tpr_ci95": [
+            0.0837,
+            0.1773
+          ],
+          "fpr_known": 0.0628,
+          "fpr_ci95": [
+            0.0314,
+            0.0995
+          ],
+          "balanced_accuracy": 0.5326,
+          "balanced_accuracy_ci95": [
+            0.5051,
+            0.5608
+          ],
+          "selective_known_top1": 0.7207,
+          "selective_known_top1_ci95": [
+            0.6575,
+            0.7845
+          ],
+          "paired_delta_vs_p2_baseline": {
+            "delta_auroc": 0.001,
+            "delta_auroc_ci95": [
+              -0.0334,
+              0.0354
+            ],
+            "delta_balanced_accuracy": 0.008,
+            "delta_balanced_accuracy_ci95": [
+              -0.0123,
+              0.0286
+            ],
+            "statistically_clear_auroc_gain": false,
+            "statistically_clear_bal_acc_gain": false
+          }
+        },
+        "val_q20": {
+          "threshold": -0.465664,
+          "auroc": 0.6672,
+          "auroc_ci95": [
+            0.6142,
+            0.7203
+          ],
+          "tpr_unknown": 0.33,
+          "tpr_ci95": [
+            0.266,
+            0.399
+          ],
+          "fpr_known": 0.178,
+          "fpr_ci95": [
+            0.1257,
+            0.2356
+          ],
+          "balanced_accuracy": 0.576,
+          "balanced_accuracy_ci95": [
+            0.5329,
+            0.6188
+          ],
+          "selective_known_top1": 0.7389,
+          "selective_known_top1_ci95": [
+            0.671,
+            0.8077
+          ],
+          "paired_delta_vs_p2_baseline": {
+            "delta_auroc": 0.001,
+            "delta_auroc_ci95": [
+              -0.0334,
+              0.0354
+            ],
+            "delta_balanced_accuracy": 0.0514,
+            "delta_balanced_accuracy_ci95": [
+              0.0134,
+              0.0885
+            ],
+            "statistically_clear_auroc_gain": false,
+            "statistically_clear_bal_acc_gain": true
+          }
+        },
+        "youden_loso": {
+          "threshold": -0.173317,
+          "auroc": 0.6672,
+          "auroc_ci95": [
+            0.6142,
+            0.7203
+          ],
+          "tpr_unknown": 0.5271,
+          "tpr_ci95": [
+            0.4581,
+            0.5961
+          ],
+          "fpr_known": 0.2513,
+          "fpr_ci95": [
+            0.1885,
+            0.3141
+          ],
+          "balanced_accuracy": 0.6379,
+          "balanced_accuracy_ci95": [
+            0.5923,
+            0.6844
+          ],
+          "selective_known_top1": 0.7622,
+          "selective_known_top1_ci95": [
+            0.6978,
+            0.8288
+          ],
+          "paired_delta_vs_p2_baseline": {
+            "delta_auroc": 0.001,
+            "delta_auroc_ci95": [
+              -0.0334,
+              0.0354
+            ],
+            "delta_balanced_accuracy": 0.1133,
+            "delta_balanced_accuracy_ci95": [
+              0.0695,
+              0.1559
+            ],
+            "statistically_clear_auroc_gain": false,
+            "statistically_clear_bal_acc_gain": true
+          }
+        }
+      }
+    },
+    "test_verdict_breakdown_eval_only": [
+      {
+        "eval_only_is_held_out": false,
+        "primary_verdict": "ambiguous_insufficient_evidence",
+        "count": 71
+      },
+      {
+        "eval_only_is_held_out": false,
+        "primary_verdict": "known_species",
+        "count": 120
+      },
+      {
+        "eval_only_is_held_out": true,
+        "primary_verdict": "ambiguous_insufficient_evidence",
+        "count": 118
+      },
+      {
+        "eval_only_is_held_out": true,
+        "primary_verdict": "known_species",
+        "count": 85
+      }
+    ]
+  }
+}
