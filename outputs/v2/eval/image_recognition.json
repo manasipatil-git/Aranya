@@ -1,0 +1,116 @@
+{
+  "generated_at_utc": "2026-12-23T18:51:58Z",
+  "dataset": "cct20",
+  "fauna_region": "US_California_Southwest_CameraTraps (NOT Western Ghats)",
+  "model_name": "imageomics/bioclip-2",
+  "model_revision": "2957b322090f9cb17ae72c71981c7218a28d81e0",
+  "device": "cuda",
+  "n_manifest_rows": 1440,
+  "n_encoded_ok": 1187,
+  "status_counts": {
+    "ok": 1187,
+    "no_animal_detection": 253
+  },
+  "bank_class_counts": {
+    "bird": 56,
+    "bobcat": 61,
+    "coyote": 62,
+    "deer": 66,
+    "fox": 54,
+    "opossum": 65,
+    "rabbit": 62,
+    "rodent": 56,
+    "skunk": 54,
+    "squirrel": 55
+  },
+  "val_calibration": {
+    "method": "val_known_quantile_0.10",
+    "threshold_top1_proto_sim": 0.85655
+  },
+  "test_metrics": {
+    "n_known_test": 191,
+    "n_held_out_test": 203,
+    "known_closed_set_top1_accuracy": 0.6963,
+    "known_closed_set_top5_accuracy": 0.911,
+    "known_closed_set_macro_f1": 0.7091,
+    "unknown_to_bank_auroc": 0.6663,
+    "unknown_to_bank_tpr_at_val_thr": 0.133,
+    "unknown_to_bank_fpr_at_val_thr": 0.0838,
+    "per_class": [
+      {
+        "class": "bird",
+        "support": 18,
+        "precision": 0.9333,
+        "recall": 0.7778,
+        "f1": 0.8485
+      },
+      {
+        "class": "bobcat",
+        "support": 20,
+        "precision": 1.0,
+        "recall": 0.55,
+        "f1": 0.7097
+      },
+      {
+        "class": "coyote",
+        "support": 17,
+        "precision": 0.8125,
+        "recall": 0.7647,
+        "f1": 0.7879
+      },
+      {
+        "class": "deer",
+        "support": 21,
+        "precision": 0.9048,
+        "recall": 0.9048,
+        "f1": 0.9048
+      },
+      {
+        "class": "fox",
+        "support": 22,
+        "precision": 0.7619,
+        "recall": 0.7273,
+        "f1": 0.7442
+      },
+      {
+        "class": "opossum",
+        "support": 22,
+        "precision": 0.5714,
+        "recall": 0.7273,
+        "f1": 0.64
+      },
+      {
+        "class": "rabbit",
+        "support": 22,
+        "precision": 1.0,
+        "recall": 0.4545,
+        "f1": 0.625
+      },
+      {
+        "class": "rodent",
+        "support": 13,
+        "precision": 0.2667,
+        "recall": 0.9231,
+        "f1": 0.4138
+      },
+      {
+        "class": "skunk",
+        "support": 18,
+        "precision": 1.0,
+        "recall": 0.3889,
+        "f1": 0.56
+      },
+      {
+        "class": "squirrel",
+        "support": 18,
+        "precision": 0.8824,
+        "recall": 0.8333,
+        "f1": 0.8571
+      }
+    ]
+  },
+  "runtime_sec": {
+    "bioclip_load": 5.4,
+    "bioclip_encode": 82.65
+  }
+}
