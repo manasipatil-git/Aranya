@@ -1,0 +1,60 @@
+{
+  "generated_at_utc": "2026-12-24T04:55:53Z",
+  "allowed_verdicts": [
+    "known_species",
+    "noise_or_artefact",
+    "candidate_biological_pattern",
+    "ambiguous_insufficient_evidence"
+  ],
+  "audio_observations": {
+    "total": 100,
+    "original_p3_verdicts": {
+      "ambiguous_insufficient_evidence": 62,
+      "known_species": 38
+    },
+    "integrated_verdicts": {
+      "ambiguous_insufficient_evidence": 60,
+      "known_species": 38,
+      "noise_or_artefact": 2
+    },
+    "downgraded_count": 2,
+    "quality_available_count": 100,
+    "quality_not_available_count": 0
+  },
+  "image_observations": {
+    "total": 480,
+    "detected_count": 394,
+    "detector_miss_count": 86,
+    "original_p3_verdicts": {
+      "ambiguous_insufficient_evidence": 275,
+      "known_species": 205
+    },
+    "integrated_verdicts": {
+      "ambiguous_insufficient_evidence": 480
+    },
+    "downgraded_count": 205,
+    "reference_match_unconfirmed_count": 205,
+    "quality_available_count": 5,
+    "quality_not_available_count": 475
+  },
+  "clusters": {
+    "audio_total": 3,
+    "audio_integrated_verdicts": {
+      "ambiguous_insufficient_evidence": 3
+    },
+    "image_total": 13,
+    "image_original_p4_verdicts": {
+      "ambiguous_insufficient_evidence": 4,
+      "known_species": 9
+    },
+    "image_integrated_verdicts": {
+      "ambiguous_insufficient_evidence": 13
+    },
+    "image_downgraded_count": 9,
+    "all_seven_gates_preserved": true
+  },
+  "downgrade_audit_trail_rows": 216,
+  "cross_modal_links_created": 0,
+  "dataset_labels_used_for_verdicts": false,
+  "thresholds_modified": false
+}
