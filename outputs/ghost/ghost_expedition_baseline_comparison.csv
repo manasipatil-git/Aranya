@@ -1,0 +1,9 @@
+partition,strategy,n_sites_selected,total_cost,remaining_budget,central_sites,north_sites,south_sites,total_eig_current_bits,eig_per_cost_unit,weighted_objective,species_covered_ge_0_05_bit,mean_param_uncertainty_selected,mean_ssi_selected,mean_hist_entropy_w0_w2,jaccard_vs_optimised,eig_sd,eig_min,eig_max,eig_p95
+CAL,A_random_feasible_mean_500_trials_seed42,10.02,30.0,0.0,3.38,3.39,3.25,37.6235,1.2541,37.6235,10.0,0.0437,0.5879,0.2647,0.1501,6.5632,22.1162,60.6364,49.0305
+CAL,B_cheapest_first,19.0,29.0,1.0,4.0,7.0,8.0,71.4024,2.4622,71.4024,10.0,0.0432,0.5823,0.2377,0.6087,,,,
+CAL,C_highest_uncertainty_first,10.0,30.0,0.0,4.0,4.0,2.0,57.5666,1.9189,57.5666,10.0,0.0668,0.6736,0.3553,0.2727,,,,
+CAL,D_ghost_expedition_milp_optimised,18.0,30.0,0.0,4.0,10.0,4.0,80.9469,2.6982,80.9469,10.0,0.052,0.6329,0.2559,1.0,,,,
+BLIND,A_random_feasible_mean_500_trials_seed42,10.63,30.0,0.0,3.44,3.55,3.64,35.0115,1.167,35.0115,10.0,0.0371,0.5649,0.253,0.1559,5.8582,19.6227,56.7793,44.5759
+BLIND,B_cheapest_first,21.0,29.0,1.0,4.0,9.0,8.0,70.8864,2.4444,70.8864,10.0,0.0383,0.5655,0.2482,0.7826,,,,
+BLIND,C_highest_uncertainty_first,9.0,30.0,0.0,3.0,4.0,2.0,46.0607,1.5354,46.0607,10.0,0.0536,0.6944,0.3274,0.16,,,,
+BLIND,D_ghost_expedition_milp_optimised,20.0,30.0,0.0,5.0,8.0,7.0,76.0421,2.5347,76.0421,10.0,0.0425,0.5972,0.273,1.0,,,,
