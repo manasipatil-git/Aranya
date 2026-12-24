@@ -12,8 +12,9 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import sys
-import tempfile
+import time
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[1]
@@ -53,18 +54,48 @@ def live_vector(modality: str, path: Path) -> np.ndarray | None:
     return vector / np.linalg.norm(vector)
 
 
+def live_audio_vectors_batched(paths: list[Path], batch_size: int = 4) -> list[np.ndarray | None]:
+    """Run batched BirdNET encode() mapped by resolved input path (birdnet may reorder enc.inputs)."""
+    model = engine._birdnet()
+    encoded = model.encode(paths, n_producers=1, n_workers=1, batch_size=batch_size, device="CPU")
+    unproc_raw = getattr(encoded, "unprocessable_inputs", None)
+    if callable(unproc_raw):
+        unproc_raw = unproc_raw()
+    unproc_set = {str(Path(str(p)).resolve()).lower() for p in (unproc_raw if unproc_raw is not None else [])}
+    input_idx_map = {str(Path(str(p)).resolve()).lower(): i for i, p in enumerate(encoded.inputs)}
+    pool_fn = engine._pool_function()
+    out: list[np.ndarray | None] = []
+    for p in paths:
+        key = str(p.resolve()).lower()
+        if key in unproc_set or key not in input_idx_map:
+            out.append(None)
+            continue
+        vector, segments, _ = pool_fn(encoded, input_idx_map[key])
+        out.append(vector if segments else None)
+    return out
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("modality", choices=["audio", "image"])
     parser.add_argument("--stored-only", action="store_true")
     parser.add_argument("--limit", type=int, default=0, help="files per split (0 = all)")
+    parser.add_argument("--precision", choices=["fp16", "fp32"], default=None, help="override BirdNET precision")
+    parser.add_argument("--batch-size", type=int, default=4, help="batched audio encode size")
+    parser.add_argument("--no-batch", action="store_true", help="use legacy per-file predict()+encode() loop")
     args = parser.parse_args()
+    if args.precision:
+        os.environ["ARANYA_BIRDNET_PRECISION"] = args.precision
+        engine._birdnet.cache_clear()
+        engine._close_audio_sessions()
+    started = time.perf_counter()
     m = args.modality
     folder = REPO / ("data/v2/audio_files" if m == "audio" else "data/v2/image_raw")
     column = "filename" if m == "audio" else "image_filename"
     manifest = pd.read_csv(REPO / f"data/v2/{m}_manifest.csv")
     bank, (score_name, threshold), stored = engine._bank(m), engine._threshold(m), saved(m)
     rows, missing = [], 0
+    pending: list[tuple[dict, Path, np.ndarray]] = []
     for split in SPLITS:
         part = manifest[manifest["split"] == split]
         for _, row in (part.head(args.limit) if args.limit else part).iterrows():
@@ -78,6 +109,9 @@ def main() -> int:
                 if not path.is_file():
                     missing += 1
                     continue
+                if m == "audio" and not args.no_batch:
+                    pending.append((record, path, old))
+                    continue
                 try:
                     vector = live_vector(m, path)
                 except engine.ModelUnavailable as exc:
@@ -90,12 +124,30 @@ def main() -> int:
                     record.update(cosine=round(float(np.dot(vector, old)), 4),
                                   live_accepts=bool(new_score[score_name] >= threshold))
             rows.append(record)
+    if pending:
+        try:
+            vectors = live_audio_vectors_batched([p for _, p, _ in pending], batch_size=args.batch_size)
+        except engine.ModelUnavailable as exc:
+            print(f"STOPPED: {exc}")
+            return 2
+        for (record, _, old), vector in zip(pending, vectors):
+            if vector is None:
+                record.update(cosine=None, live_accepts=None)
+            else:
+                vector = vector / np.linalg.norm(vector)
+                new_score = score_queries_label_free(vector[None, :], bank)[0]
+                record.update(cosine=round(float(np.dot(vector, old)), 4),
+                              live_accepts=bool(new_score[score_name] >= threshold))
+            rows.append(record)
     if not rows:
         print(f"STOPPED: none of the held-out files were found in {folder} ({missing} missing).")
         return 2
 
     key = "saved_accepts" if args.stored_only else "live_accepts"
     summary = {"modality": m, "mode": "saved fingerprints (no model run)" if args.stored_only else "LIVE model run",
+               "precision": engine._precision() if m == "audio" else None,
+               "batched": bool(m == "audio" and not args.stored_only and not args.no_batch),
+               "elapsed_sec": round(time.perf_counter() - started, 2),
                "files_checked": len(rows), "files_missing": missing}
     for split, meaning in (("test", "known species accepted (higher is better)"),
                            ("held_out_test", "unseen species wrongly accepted (lower is better)")):
@@ -110,7 +162,8 @@ def main() -> int:
                        reproduces_saved_model=bool(cosines) and min(cosines) >= SAME_MODEL_COSINE)
     out = REPO / "outputs/live"
     out.mkdir(parents=True, exist_ok=True)
-    (out / f"verification_{m}{'_stored' if args.stored_only else ''}.json").write_text(
+    suffix = "_stored" if args.stored_only else (f"_{args.precision}" if args.precision else "")
+    (out / f"verification_{m}{suffix}.json").write_text(
         json.dumps({"summary": summary, "files": rows}, indent=2), encoding="utf-8")
     print(json.dumps(summary, indent=2))
     return 0

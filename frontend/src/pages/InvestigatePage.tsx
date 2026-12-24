@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { Link } from "react-router-dom";
 import { ErrorState } from "../components/ui/ErrorState";
 import { LoadingState } from "../components/ui/LoadingState";
 import { PartitionToggle } from "../components/ui/PartitionToggle";
@@ -38,7 +39,12 @@ export function InvestigatePage() {
       <p className="mt-3 max-w-2xl text-sm leading-relaxed text-ink-muted">
         A 30-unit visit budget, spent where a visit is expected to reduce the most uncertainty. BLIND is the operational plan; CAL is for validation. They are alternatives and are never added together.
       </p>
-      <div className="mt-5"><PartitionToggle value={partition} onChange={setPartition} /></div>
+      <div className="mt-5 flex flex-wrap items-center justify-between gap-3">
+        <PartitionToggle value={partition} onChange={setPartition} />
+        <Link to="/lab" className="font-mono text-xs text-forest underline hover:text-moss">
+          ← Mission 02 Live Evidence Lab (real audio &amp; detection)
+        </Link>
+      </div>
 
       {!data || !site ? <LoadingState /> : (
         <>

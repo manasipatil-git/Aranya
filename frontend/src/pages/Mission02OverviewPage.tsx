@@ -60,9 +60,17 @@ export function Mission02OverviewPage() {
           <p className="font-mono text-xs uppercase tracking-[0.15em] text-ink-muted">Biodiversity discovery · evidence review</p>
           <h1 className="mt-4 max-w-3xl text-5xl leading-[0.95] text-ink sm:text-6xl lg:text-7xl">Biodiversity,<br /><span className="text-ink-muted">examined with care.</span></h1>
           <p className="mt-6 max-w-xl text-base leading-relaxed text-ink-muted sm:text-lg">Independent sound and camera-trap observations move through explicit checks. An unusual embedding alone is never treated as a discovery.</p>
-          <Link to="/mission02/falsification" className="mt-7 inline-flex items-center gap-2 border-b border-moss pb-1 text-sm font-medium text-forest hover:text-moss focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-moss">
-            Review evidence <ArrowRight className="h-4 w-4" aria-hidden="true" />
-          </Link>
+          <div className="mt-7 flex flex-wrap items-center gap-6">
+            <Link to="/lab" className="inline-flex items-center gap-2 rounded-full bg-forest px-5 py-2.5 text-sm font-semibold text-white hover:bg-moss focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-moss">
+              Try live Evidence Lab <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </Link>
+            <Link to="/mission02/falsification" className="inline-flex items-center gap-2 border-b border-moss pb-1 text-sm font-medium text-forest hover:text-moss focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-moss">
+              Review precomputed evidence <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </Link>
+            <Link to="/investigate" className="inline-flex items-center gap-2 border-b border-amber pb-1 text-sm font-medium text-[#6D4C12] hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber">
+              Mission 12 expedition plan (synthetic) <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </Link>
+          </div>
         </div>
         <ForestStudy />
       </div>

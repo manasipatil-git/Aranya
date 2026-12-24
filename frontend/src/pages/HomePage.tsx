@@ -107,6 +107,10 @@ export function HomePage() {
                 Explore Mission 12 (Synthetic)
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </LinkButton>
+              <LinkButton to="/lab" variant="secondary" className="border-white/40 text-white hover:bg-white/10">
+                Try Live Evidence Lab (Mission 02)
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </LinkButton>
             </div>
           </div>
         </div>

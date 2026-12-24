@@ -64,17 +64,20 @@ export function Footer() {
               <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-amber" aria-hidden="true" />
               {mode === "live" ? (
                 <p>
-                  <strong>Live local AI inference:</strong> Audio uses BirdNET v2.4 and photos use
-                  MegaDetector V6 on this computer. Image species comparison requires BioCLIP 2 and
-                  reports explicitly when unavailable. Predictions are probabilistic, live results
-                  stay in memory only, and similarity clusters are not confirmed species discoveries.
+                  <strong>Live local AI inference:</strong> Audio uses real BirdNET v2.4 inference
+                  and photos use MegaDetector V6 detection on this computer. Image species
+                  comparison requires BioCLIP 2 (deferred on low-RAM CPUs) and reports explicitly
+                  when unavailable. Similarity scores are not calibrated probabilities, live results
+                  stay in memory only, and candidate patterns or similarity clusters are not
+                  confirmed species discoveries.
                 </p>
               ) : mode === "mission02" ? (
                 <p>
-                  <strong>Precomputed Mission 02 evidence:</strong> Exported from validated Phase 6
-                  conservative falsification outputs (BirdNET v2.4 audio, MegaDetector V6 and
-                  BioCLIP 2 images). Western Ghats audio and CCT20 camera-trap records stay strictly
-                  separate with zero cross-modal links and zero qualifying new-species candidates.
+                  <strong>Precomputed Mission 02 evidence:</strong> Read-only Phase 6 conservative
+                  falsification archive across independent BirdCLEF 2024 (Western Ghats) audio and
+                  CCT20 (US California/Southwest) camera-trap images (BirdNET v2.4, MegaDetector
+                  V6, and BioCLIP 2). Zero cross-modal links, zero qualifying new-species
+                  candidates, and zero confirmed new-species claims.
                 </p>
               ) : (
                 <p>
@@ -94,7 +97,7 @@ export function Footer() {
             {mode === "live"
               ? "ARANYA · Mission 02: Evidence Lab · Live local inference"
               : mode === "mission02"
-                ? "ARANYA · Mission 02: Beyond the Canopy · Precomputed Phase 6 evidence"
+                ? "ARANYA · Mission 02: Beyond the Canopy · Precomputed Phase 6 archive"
                 : "ARANYA · Mission 12: The Ghost Population · Synthetic monitoring data"}
           </p>
           <p>
