@@ -142,7 +142,7 @@ def load_ghost_platform_data(out_dir: Path = GHOST_OUT) -> dict[str, pd.DataFram
     # Strict CAL/BLIND disjointness invariant
     cal_ids = set(data["manifest"][data["manifest"]["partition"] == "CAL"]["site_id"])
     blind_ids = set(data["manifest"][data["manifest"]["partition"] == "BLIND"]["site_id"])
-    assert len(cal_ids) == 60 and len(blind_ids) == 60 and not (cal_ids & blind_ids)
+    assert len(cal_ids) > 0 and len(blind_ids) > 0 and not (cal_ids & blind_ids)
     assert set(data["ledger_cal"]["site_id"]) == cal_ids
     assert set(data["ledger_blind"]["site_id"]) == blind_ids
     assert set(data["ssi_cal"]["site_id"]) == cal_ids

@@ -116,10 +116,28 @@ npm --prefix frontend run build
 ```
 
 ## Key Documentation
+- [`docs/evaluator/EVALUATOR_RUNBOOK.md`](docs/evaluator/EVALUATOR_RUNBOOK.md) — Complete evaluator guide (Windows/macOS/Linux, model checksums, dataset validation, Mission 02 & Mission 12 execution)
+- [`docs/evaluator/HACKATHON_EVIDENCE_MATRIX.md`](docs/evaluator/HACKATHON_EVIDENCE_MATRIX.md) — Five-criteria Adaption AI evidence matrix (honest audit)
 - [`docs/aranya_integration_schema.md`](docs/aranya_integration_schema.md) — Data contracts & separation rules
 - [`docs/phase6_scientific_limitations.md`](docs/phase6_scientific_limitations.md) — Mission 02 limitations
 - [`docs/mission12_reproducibility.md`](docs/mission12_reproducibility.md) — Mission 12 reproducibility & `CAL`/`BLIND` rules
 - [`docs/phase2_1_image_bank_setup.md`](docs/phase2_1_image_bank_setup.md) — Colab GPU setup for BioCLIP 2
+
+### Cross-Platform Startup & Setup Commands
+```bash
+# 1. Verify dependencies, RAM, disk, model checksums & datasets
+.venv/bin/python scripts/verify_environment.py   # Windows: .venv\Scripts\python.exe
+
+# 2. Download & verify BirdNET + MegaDetector weights (with optional real CPU smoke test)
+.venv/bin/python scripts/setup_models.py --smoke-test
+
+# 3. Validate any custom audio, image, or Mission 12 input folder
+.venv/bin/python scripts/validate_dataset.py --modality mission12 --dir path/to/raw
+
+# 4. Launch (Windows / macOS / Linux)
+start_aranya.bat          # Windows
+bash start_aranya.sh      # macOS / Linux
+```
 
 ## Known Limitations
 1. **BioCLIP 2** live photo species matching is deferred on low-RAM laptops (`>= 4 GB` free RAM required); MegaDetector V6 box detection runs locally and honestly reports the missing species encoder.

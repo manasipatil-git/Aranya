@@ -226,7 +226,7 @@ def run_stage4_dynamic_occupancy(ghost_out_dir: Path, raw_dir: Path) -> dict[str
     part_df = pd.read_csv(ghost_out_dir / "site_partition_manifest.csv")
     cal_sites = set(part_df[part_df["partition"] == "CAL"]["site_id"])
     blind_sites = set(part_df[part_df["partition"] == "BLIND"]["site_id"])
-    assert len(cal_sites) == 60 and len(blind_sites) == 60 and not (cal_sites & blind_sites)
+    assert len(cal_sites) > 0 and len(blind_sites) > 0 and not (cal_sites & blind_sites)
 
     sites = pd.read_csv(raw_dir / "sites.csv")
     sites["site_id"] = sites["site_id"].str.strip().str.upper()
@@ -265,7 +265,8 @@ def run_stage4_dynamic_occupancy(ghost_out_dir: Path, raw_dir: Path) -> dict[str
         how="inner",
     )
     blind_panel = all_grid[all_grid["site_id"].isin(blind_sites)].copy().reset_index(drop=True)
-    assert len(cal_panel) == 2400 and len(blind_panel) == 2400
+    assert len(cal_panel) == len(cal_sites) * len(species) * len(WAVES)
+    assert len(blind_panel) == len(blind_sites) * len(species) * len(WAVES)
 
     # Prepare valid survey-species observations (strictly valid_for_detection == True!)
     dt_val = dt[dt["valid_for_detection"] == True].copy()  # noqa: E712

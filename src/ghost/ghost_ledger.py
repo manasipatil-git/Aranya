@@ -134,12 +134,13 @@ def run_stage5_ghost_ledger(ghost_out_dir: Path, raw_dir: Path) -> dict[str, Any
     cal_sites = sorted(part_df[part_df["partition"] == "CAL"]["site_id"].astype(str).tolist())
     blind_sites = sorted(part_df[part_df["partition"] == "BLIND"]["site_id"].astype(str).tolist())
     cal_set, blind_set = set(cal_sites), set(blind_sites)
-    assert len(cal_set) == 60 and len(blind_set) == 60 and not (cal_set & blind_set)
+    assert len(cal_set) > 0 and len(blind_set) > 0 and not (cal_set & blind_set)
 
     # Load frozen Stage 4 occupancy estimates (traceable backbone!)
     st4_cal = pd.read_csv(ghost_out_dir / "occupancy_estimates_cal.csv")
     st4_blind = pd.read_csv(ghost_out_dir / "occupancy_estimates_blind.csv")
-    assert len(st4_cal) == 2400 and len(st4_blind) == 2400
+    assert len(st4_cal) > 0 and len(st4_blind) > 0
+    assert set(st4_cal["site_id"]) == cal_set and set(st4_blind["site_id"]) == blind_set
 
     sites = pd.read_csv(raw_dir / "sites.csv")
     sites["site_id"] = sites["site_id"].str.strip().str.upper()
@@ -449,7 +450,7 @@ def run_stage5_ghost_ledger(ghost_out_dir: Path, raw_dir: Path) -> dict[str, Any
 
     led_cal = _assemble_ledger(st4_cal, alt_cal, cal_boot_vals, "CAL")
     led_blind = _assemble_ledger(st4_blind, alt_blind, blind_boot_vals, "BLIND")
-    assert len(led_cal) == 2400 and len(led_blind) == 2400
+    assert len(led_cal) == len(st4_cal) and len(led_blind) == len(st4_blind)
 
     led_cal.to_csv(ghost_out_dir / "ghost_ledger_cal.csv", index=False)
     led_blind.to_csv(ghost_out_dir / "ghost_ledger_blind.csv", index=False)

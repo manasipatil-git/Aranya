@@ -32,8 +32,9 @@ def _maybe_reexec_venv() -> None:
     missing = [p for p in ("birdnet", "ultralytics") if importlib.util.find_spec(p) is None]
     if not missing:
         return
-    venv_py = REPO / ".venv" / "Scripts" / "python.exe"
-    if not venv_py.is_file():
+    candidates = [REPO / ".venv" / "Scripts" / "python.exe", REPO / ".venv" / "bin" / "python"]
+    venv_py = next((c for c in candidates if c.is_file()), None)
+    if venv_py is None:
         return
     try:
         if Path(sys.executable).resolve() == venv_py.resolve():

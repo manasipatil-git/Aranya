@@ -296,7 +296,7 @@ def run_stage3_observation_engine(ghost_out_dir: Path, raw_dir: Path) -> dict[st
     part_df = pd.read_csv(ghost_out_dir / "site_partition_manifest.csv")
     cal_sites = set(part_df[part_df["partition"] == "CAL"]["site_id"])
     blind_sites = set(part_df[part_df["partition"] == "BLIND"]["site_id"])
-    assert len(cal_sites) == 60 and len(blind_sites) == 60 and not (cal_sites & blind_sites)
+    assert len(cal_sites) > 0 and len(blind_sites) > 0 and not (cal_sites & blind_sites)
 
     sites = pd.read_csv(raw_dir / "sites.csv")
     sites["site_id"] = sites["site_id"].str.strip().str.upper()
