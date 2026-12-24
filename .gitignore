@@ -42,6 +42,7 @@ data/images/raw/
 data/images/crops/
 data/v2/image_raw/
 data/v2/image_crops/
+data/ghost/
 
 # OS junk
 .DS_Store

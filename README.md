@@ -102,3 +102,16 @@ python scripts/verify_image_outputs.py
 ## Next Step for Person 3
 
 Follow [`docs/person3_setup_guide.md`](docs/person3_setup_guide.md) on the second laptop to install BioCLIP 2 (`imageomics/bioclip-2`), embed the `20` verified animal crops, and push `outputs/images/bioclip_embeddings.npy`, `outputs/images/image_embedding_index.csv`, `outputs/images/image_embedding_smoke_test.md`, and `scripts/verify_image_embeddings.py`.
+
+---
+
+## Mission 12 — The Ghost Population (Branch `m12/ghost-intelligence`)
+
+Mission 12 adds an isolated, offline-first ecological intelligence suite (`src/ghost/`, `outputs/ghost/`, `scripts/run_ghost_*.py`) covering forensic cleaning, `CAL`/`BLIND` 60/60 partition isolation, false-positive-aware 4-wave dynamic occupancy HMM, `B=200` bootstrap uncertainty ledger, exact `2^K` Sensor Shadow Index (`SSI`), non-causal monitoring sensitivity analysis, exact HiGHS `30`-unit expedition planner, and an integrated 6-section Streamlit + Plotly offline dashboard.
+
+- **Pinned Mission 12 dependencies:** [`requirements-mission12.txt`](requirements-mission12.txt)
+- **Full setup, execution, assumptions & troubleshooting guide:** [`docs/mission12_reproducibility.md`](docs/mission12_reproducibility.md)
+- **Offline dashboard launch:**
+  ```powershell
+  .\.venv\Scripts\streamlit.exe run scripts\run_ghost_dashboard.py --browser.gatherUsageStats false
+  ```

@@ -1,0 +1,14 @@
+# Exact pinned dependencies for ARANYA Mission 12 (The Ghost Population)
+# Verified on Windows 11 (10.0.26300-SP0) with Python 3.13.4 (64-bit).
+# Install cleanly into a virtual environment:
+#   python -m venv .venv
+#   .\.venv\Scripts\pip.exe install -r requirements-mission12.txt
+
+numpy==2.5.4
+pandas==2.3.0
+scipy==1.16.0
+scikit-learn==1.7.0
+matplotlib==3.11.2
+streamlit==1.45.1
+plotly==6.2.0
+pytest==9.2.0
