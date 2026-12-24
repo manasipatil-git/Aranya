@@ -117,3 +117,43 @@ def test_saved_phase5_1_outputs_and_honest_bioclip2_blocker() -> None:
     assert blocker["fabricated_metrics"] is False
     assert (REPO / blocker["ready_colab_runner"]).is_file()
     assert (REPO / blocker["ready_colab_guide"]).is_file()
+
+
+def test_integrated_colab_bioclip2_degradation_deliverables() -> None:
+    import hashlib
+
+    colab_dir = P5_1_DIR / "bioclip2_colab"
+    if not (colab_dir / "bioclip2_degradation_SHA256.txt").is_file():
+        pytest.skip("Colab BioCLIP 2 deliverables not integrated.")
+
+    # Verify all 3 deliverable hashes against manifest
+    manifest_lines = [
+        ln.strip() for ln in (colab_dir / "bioclip2_degradation_SHA256.txt").read_text(encoding="utf-8").splitlines() if ln.strip()
+    ]
+    assert len(manifest_lines) == 3
+    for ln in manifest_lines:
+        exp_h, fn = ln.split()
+        act_h = hashlib.sha256((colab_dir / fn).read_bytes()).hexdigest().lower()
+        assert act_h == exp_h.lower(), f"SHA-256 mismatch for {fn}"
+
+    metrics = json.loads((colab_dir / "bioclip2_degradation_metrics.json").read_text(encoding="utf-8"))
+    assert metrics["environment"]["gpu_name"] == "Tesla T4"
+    assert metrics["model_revision"] == "2957b322090f9cb17ae72c71981c7218a28d81e0"
+    assert metrics["bank_overlap_verified_zero"] is True
+    assert metrics["frozen_thresholds"]["phase2_val_q10_proto_sim"] == 0.85655
+    assert metrics["frozen_thresholds"]["phase3_youden_loso_nn_sim"] == 0.921625
+
+    dc = metrics["dataset_counts"]
+    assert dc["n_manifest_test_known"] == 240
+    assert dc["n_manifest_held_out_unknown"] == 240
+    assert dc["n_detected_known"] + dc["n_detected_unknown"] == 394
+    assert dc["n_no_det_known"] + dc["n_no_det_unknown"] == 86
+
+    preds = pd.read_csv(colab_dir / "bioclip2_degradation_predictions.csv")
+    assert len(preds) == 394 * 13
+    assert (preds[preds["degradation_type"] == "clean_control"]["is_synthetic"] == False).all()  # noqa: E712
+    assert (preds[preds["degradation_type"] != "clean_control"]["is_synthetic"] == True).all()  # noqa: E712
+
+    bank = np.load(REPO / "outputs" / "v2" / "banks" / "image_species_bank.npz", allow_pickle=False)
+    bank_ids = {str(x) for x in bank["bank_obs_ids"]}
+    assert len(set(preds["observation_id"].astype(str)) & bank_ids) == 0
