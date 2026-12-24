@@ -1,10 +1,22 @@
 import { ShieldCheck, Trees } from "lucide-react";
 import { Link, useLocation } from "react-router-dom";
-import { NAV_ITEMS } from "../../theme/tokens";
+import { MISSION02_NAV, MISSION12_NAV } from "../../theme/tokens";
+
+type FooterMode = "live" | "mission02" | "mission12";
+
+function resolveFooterMode(pathname: string): FooterMode {
+  if (pathname === "/lab") return "live";
+  if (pathname === "/mission02" || pathname.startsWith("/mission02/")) return "mission02";
+  return "mission12";
+}
 
 export function Footer() {
-  // The Evidence Lab runs real models; every other disclosure here describes synthetic Mission 12 data.
-  const live = useLocation().pathname === "/lab";
+  const mode = resolveFooterMode(useLocation().pathname);
+  const navItems = mode === "mission12" ? MISSION12_NAV : MISSION02_NAV;
+  const crossLink =
+    mode === "mission12"
+      ? { to: "/mission02", label: "Mission 02 · Beyond the Canopy" }
+      : { to: "/", label: "Mission 12 · The Ghost Population (synthetic)" };
 
   return (
     <footer className="mt-20 border-t border-sage-border bg-forest text-ivory">
@@ -29,13 +41,18 @@ export function Footer() {
               Explore
             </p>
             <ul className="mt-4 grid grid-cols-1 gap-2 text-sm text-sage/90 sm:grid-cols-2 md:grid-cols-1">
-              {NAV_ITEMS.map((item) => (
+              {navItems.map((item) => (
                 <li key={item.path}>
                   <Link to={item.path} className="transition-colors hover:text-white hover:underline">
                     {item.label}
                   </Link>
                 </li>
               ))}
+              <li className="pt-2 border-t border-white/10">
+                <Link to={crossLink.to} className="text-amber/90 transition-colors hover:text-white hover:underline">
+                  Switch to {crossLink.label}
+                </Link>
+              </li>
             </ul>
           </div>
 
@@ -45,14 +62,25 @@ export function Footer() {
             </p>
             <div className="mt-4 flex items-start gap-2.5 rounded-xl border border-white/15 bg-white/5 p-4 text-xs leading-relaxed text-sage/90">
               <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-amber" aria-hidden="true" />
-              {live ? (
+              {mode === "live" ? (
                 <p>
-                  Live AI Analysis: Audio results are generated using actual model inference. Species predictions are probabilistic and require scientific verification. Candidate biological patterns are not confirmed species discoveries.
+                  <strong>Live local AI inference:</strong> Audio uses BirdNET v2.4 and photos use
+                  MegaDetector V6 on this computer. Image species comparison requires BioCLIP 2 and
+                  reports explicitly when unavailable. Predictions are probabilistic, live results
+                  stay in memory only, and similarity clusters are not confirmed species discoveries.
+                </p>
+              ) : mode === "mission02" ? (
+                <p>
+                  <strong>Precomputed Mission 02 evidence:</strong> Exported from validated Phase 6
+                  conservative falsification outputs (BirdNET v2.4 audio, MegaDetector V6 and
+                  BioCLIP 2 images). Western Ghats audio and CCT20 camera-trap records stay strictly
+                  separate with zero cross-modal links and zero qualifying new-species candidates.
                 </p>
               ) : (
                 <p>
-                  Offline-compatible read-only platform. Zero hidden <strong>BLIND</strong>{" "}
-                  occupancy labels accessed. Detector outputs carry{" "}
+                  <strong>Synthetic monitoring data (Mission 12):</strong> Offline-compatible
+                  read-only platform. Zero hidden <strong>BLIND</strong> occupancy labels accessed.
+                  Detector outputs carry{" "}
                   <code className="rounded bg-white/10 px-1 py-0.5">is_synthetic = true</code>.
                   Occupancy estimates do not represent abundance or confirmed extinction.
                 </p>
@@ -62,8 +90,20 @@ export function Footer() {
         </div>
 
         <div className="mt-10 flex flex-col items-start justify-between gap-2 border-t border-white/15 pt-6 text-xs text-sage/75 sm:flex-row sm:items-center">
-          <p>{live ? "ARANYA · Mission 02: live analysis · Mission 12 pages are synthetic demonstrations" : "ARANYA · Mission 12: The Ghost Population · Branch m12/react-ui"}</p>
-          <p>{live ? "No external CDNs · No cloud APIs · Models run on this computer" : "No external CDNs · No cloud APIs · Local verified JSON exports"}</p>
+          <p>
+            {mode === "live"
+              ? "ARANYA · Mission 02: Evidence Lab · Live local inference"
+              : mode === "mission02"
+                ? "ARANYA · Mission 02: Beyond the Canopy · Precomputed Phase 6 evidence"
+                : "ARANYA · Mission 12: The Ghost Population · Synthetic monitoring data"}
+          </p>
+          <p>
+            {mode === "live"
+              ? "No external CDNs · No cloud APIs · Models run on this computer"
+              : mode === "mission02"
+                ? "No external CDNs · No cloud APIs · Local verified Phase 6 exports"
+                : "No external CDNs · No cloud APIs · Local verified JSON exports"}
+          </p>
         </div>
       </div>
     </footer>

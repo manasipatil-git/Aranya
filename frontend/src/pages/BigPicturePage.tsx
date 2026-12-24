@@ -1,6 +1,6 @@
 import { motion } from "framer-motion";
 import { AlertCircle, ArrowRight, CheckCircle2, Info, TrendingUp } from "lucide-react";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import {
   CartesianGrid,
   Legend,
@@ -36,23 +36,33 @@ export function BigPicturePage() {
   const [summary, setSummary] = useState<SummaryData | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  const requestIdRef = useRef(0);
 
   const fetchAll = (part: PartitionKey) => {
+    const reqId = ++requestIdRef.current;
     setLoading(true);
     setError(null);
     Promise.all([loadTrends(part), loadSummary()])
       .then(([tr, sm]) => {
+        if (reqId !== requestIdRef.current) return;
         setTrends(tr);
         setSummary(sm);
       })
       .catch((err: unknown) => {
+        if (reqId !== requestIdRef.current) return;
         setError(err instanceof Error ? err.message : "Failed to load regional trend data.");
       })
-      .finally(() => setLoading(false));
+      .finally(() => {
+        if (reqId !== requestIdRef.current) return;
+        setLoading(false);
+      });
   };
 
   useEffect(() => {
     fetchAll(partition);
+    return () => {
+      requestIdRef.current += 1;
+    };
   }, [partition]);
 
   const series = useMemo(

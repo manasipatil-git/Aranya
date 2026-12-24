@@ -33,7 +33,7 @@ export function Navbar() {
     <>
       <header className="sticky top-0 z-40 border-b border-sage-border bg-ivory/95 backdrop-blur-sm">
         <div className="mx-auto flex h-[3.75rem] max-w-7xl items-center justify-between gap-4 px-5 sm:px-8">
-          <Link to="/mission02" aria-label="ARANYA Mission 02 overview" className="flex shrink-0 items-center gap-2.5 rounded-sm text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-moss">
+          <Link to="/" aria-label="ARANYA home" className="flex shrink-0 items-center gap-2.5 rounded-sm text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-moss">
             <Trees className="h-[18px] w-[18px] text-moss" aria-hidden="true" />
             <span className="font-serif text-[23px] leading-none tracking-[-0.04em]">ARANYA</span>
           </Link>

@@ -1,6 +1,6 @@
 import { motion } from "framer-motion";
 import { ArrowRight, Mic, Camera, ShieldCheck, X } from "lucide-react";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import {
   Bar,
   BarChart,
@@ -61,39 +61,63 @@ export function BiodiversityPage() {
   const [ledgerLoading, setLedgerLoading] = useState(false);
   const [ledgerError, setLedgerError] = useState<string | null>(null);
   const [statusFilter, setStatusFilter] = useState<"ALL" | EcologicalStatus>("ALL");
+  const speciesReqRef = useRef(0);
+  const ledgerReqRef = useRef(0);
 
   const fetchSpecies = (part: PartitionKey) => {
+    const reqId = ++speciesReqRef.current;
+    ledgerReqRef.current += 1; // invalidate any in-flight ledger fetch from the previous partition
     setLoading(true);
     setError(null);
     setLedgerData(null);
+    setLedgerLoading(false);
     setLedgerError(null);
     setSelectedId(null);
     loadSpecies(part)
-      .then((res) => setSpeciesData(res))
+      .then((res) => {
+        if (reqId !== speciesReqRef.current) return;
+        setSpeciesData(res);
+      })
       .catch((err: unknown) => {
+        if (reqId !== speciesReqRef.current) return;
         setError(err instanceof Error ? err.message : "Failed to load species metadata.");
       })
-      .finally(() => setLoading(false));
+      .finally(() => {
+        if (reqId !== speciesReqRef.current) return;
+        setLoading(false);
+      });
   };
 
   useEffect(() => {
     fetchSpecies(partition);
+    return () => {
+      speciesReqRef.current += 1;
+      ledgerReqRef.current += 1;
+    };
   }, [partition]);
 
   const handleSelectSpecies = (speciesId: string) => {
     setSelectedId(speciesId);
     setStatusFilter("ALL");
     if (!ledgerData || ledgerData.partition !== (partition === "CAL_OOF" ? "CAL" : "BLIND")) {
+      const reqId = ++ledgerReqRef.current;
       setLedgerLoading(true);
       setLedgerError(null);
       loadLedger(partition)
-        .then((res) => setLedgerData(res))
+        .then((res) => {
+          if (reqId !== ledgerReqRef.current) return;
+          setLedgerData(res);
+        })
         .catch((err: unknown) => {
+          if (reqId !== ledgerReqRef.current) return;
           setLedgerError(
             err instanceof Error ? err.message : "Failed to load Ghost Ledger records.",
           );
         })
-        .finally(() => setLedgerLoading(false));
+        .finally(() => {
+          if (reqId !== ledgerReqRef.current) return;
+          setLedgerLoading(false);
+        });
     }
   };
 

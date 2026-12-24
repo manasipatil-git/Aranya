@@ -81,7 +81,7 @@ export function HomePage() {
         <div className="relative mx-auto max-w-7xl px-4 py-20 sm:px-6 sm:py-28 lg:px-8 lg:py-32">
           <div className="max-w-3xl">
             <StatusBadge
-              label="OOTY HACKS 2026 · Mission 12 · Offline Platform"
+              label="OOTY HACKS 2026 · Dual-Mission Offline Platform"
               tone="amber"
             />
             <h1 className="mt-6 font-serif text-4xl font-semibold leading-[1.08] tracking-tight text-white sm:text-5xl lg:text-6xl">
@@ -90,17 +90,21 @@ export function HomePage() {
               TOWARDS ECOLOGICAL TRUTH.
             </h1>
             <p className="mt-6 max-w-2xl text-lg leading-relaxed text-sage sm:text-xl">
-              A species disappearing from our records does not always mean it disappeared
-              from nature. ARANYA investigates the difference between ecological change
-              and monitoring failure.
+              ARANYA brings together two strictly independent biodiversity missions:
+              live wildlife evidence falsification and synthetic population-monitoring
+              intelligence.
             </p>
             <p className="mt-3 text-sm font-medium tracking-wide text-amber/95">
               Discover what is truly disappearing, not merely what is no longer being detected.
             </p>
 
             <div className="mt-10 flex flex-wrap items-center gap-4">
-              <LinkButton to="/big-picture" variant="primary" className="bg-amber text-forest-deep border-amber hover:bg-[#DFB564] hover:border-[#DFB564]">
-                Explore the Discovery
+              <LinkButton to="/mission02" variant="primary" className="bg-amber text-forest-deep border-amber hover:bg-[#DFB564] hover:border-[#DFB564]">
+                Open Mission 02 (Evidence &amp; Lab)
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </LinkButton>
+              <LinkButton to="/big-picture" variant="secondary" className="border-white/35 bg-white/10 text-white hover:bg-white/20">
+                Explore Mission 12 (Synthetic)
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </LinkButton>
             </div>
@@ -108,12 +112,79 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* SECTION B — THE SCALE OF DISCOVERY */}
+      {/* TWO MISSIONS — CLEARLY SEPARATED */}
+      <section className="mx-auto max-w-7xl px-4 pt-14 sm:px-6 sm:pt-16 lg:px-8">
+        <SectionHeading
+          eyebrow="Two Independent Missions"
+          title="Real wildlife evidence and synthetic monitoring stay strictly separated"
+          subtitle="ARANYA never fuses Mission 02 field evidence with Mission 12 synthetic simulations. Choose the mission you want to inspect below."
+        />
+
+        <div className="mt-8 grid gap-6 lg:grid-cols-2">
+          <article className="flex flex-col justify-between rounded-3xl border border-moss/35 bg-white p-7 shadow-card sm:p-8">
+            <div>
+              <StatusBadge label="Mission 02 · Real evidence & live analysis" tone="forest" />
+              <h2 className="mt-4 font-serif text-3xl font-semibold text-forest">
+                Beyond the Canopy
+              </h2>
+              <p className="mt-3 text-sm leading-relaxed text-ink-muted sm:text-base">
+                Live wildlife evidence analysis and Phase 6 conservative falsification checks.
+                Runs BirdNET v2.4 audio inference and MegaDetector V6 image detection locally,
+                while keeping Western Ghats audio and CCT20 camera-trap records strictly separate.
+              </p>
+              <p className="mt-3 text-xs leading-relaxed text-ink-muted">
+                Similarity clusters are never claimed as confirmed new species. When BioCLIP 2 is
+                unavailable locally, image detection still runs and the missing encoder is reported
+                explicitly.
+              </p>
+            </div>
+            <div className="mt-6 flex flex-wrap gap-3">
+              <LinkButton to="/mission02" variant="primary">
+                Mission 02 Overview
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </LinkButton>
+              <LinkButton to="/lab" variant="secondary">
+                Open Live Evidence Lab
+              </LinkButton>
+            </div>
+          </article>
+
+          <article className="flex flex-col justify-between rounded-3xl border border-amber/45 bg-amber-soft/35 p-7 shadow-card sm:p-8">
+            <div>
+              <StatusBadge label="Mission 12 · Synthetic monitoring (is_synthetic = true)" tone="amber" />
+              <h2 className="mt-4 font-serif text-3xl font-semibold text-forest">
+                The Ghost Population
+              </h2>
+              <p className="mt-3 text-sm leading-relaxed text-ink-muted sm:text-base">
+                Synthetic monitoring and biodiversity intelligence: 4-wave dynamic occupancy
+                modelling, exact Sensor Shadow Index, and a resource-constrained 30-unit
+                field-verification plan separating detection failure from ecological change.
+              </p>
+              <p className="mt-3 text-xs leading-relaxed text-ink-muted">
+                Detector outputs carry <code>is_synthetic = true</code>. Validation (<code>CAL</code>)
+                and blind estimation (<code>BLIND</code>) remain strictly disjoint with zero hidden
+                ground-truth access.
+              </p>
+            </div>
+            <div className="mt-6 flex flex-wrap gap-3">
+              <LinkButton to="/big-picture" variant="primary">
+                The Big Picture
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </LinkButton>
+              <LinkButton to="/investigate" variant="secondary">
+                Expedition Plan
+              </LinkButton>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      {/* SECTION B — THE SCALE OF DISCOVERY (MISSION 12) */}
       <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-20 lg:px-8">
         <SectionHeading
-          eyebrow="The Scale of Discovery"
+          eyebrow="Mission 12 · The Scale of Discovery (Synthetic)"
           title="One landscape, examined with scientific discipline"
-          subtitle="ARANYA analyses repeated acoustic and camera-trap surveys across three distinct ecological regions while keeping validation and blind evaluation strictly separate."
+          subtitle="ARANYA analyses repeated synthetic acoustic and camera-trap surveys across three distinct ecological regions while keeping validation and blind evaluation strictly separate."
         />
 
         <div className="mt-10">

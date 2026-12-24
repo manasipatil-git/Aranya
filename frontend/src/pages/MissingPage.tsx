@@ -1,6 +1,6 @@
 import { motion } from "framer-motion";
 import { ArrowRight, EyeOff } from "lucide-react";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import {
   Bar,
   CartesianGrid,
@@ -40,23 +40,33 @@ export function MissingPage() {
   const [trends, setTrends] = useState<TrendsData | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  const requestIdRef = useRef(0);
 
   const fetchAll = (part: PartitionKey) => {
+    const reqId = ++requestIdRef.current;
     setLoading(true);
     setError(null);
     Promise.all([loadSsi(part), loadTrends(part)])
       .then(([sData, tData]) => {
+        if (reqId !== requestIdRef.current) return;
         setSsi(sData);
         setTrends(tData);
       })
       .catch((err: unknown) => {
+        if (reqId !== requestIdRef.current) return;
         setError(err instanceof Error ? err.message : "Failed to load monitoring blind-spot data.");
       })
-      .finally(() => setLoading(false));
+      .finally(() => {
+        if (reqId !== requestIdRef.current) return;
+        setLoading(false);
+      });
   };
 
   useEffect(() => {
     fetchAll(partition);
+    return () => {
+      requestIdRef.current += 1;
+    };
   }, [partition]);
 
   const ssiWaveSeries = useMemo(() => (ssi ? buildSsiWaveSeries(ssi.by_region_wave) : []), [ssi]);
