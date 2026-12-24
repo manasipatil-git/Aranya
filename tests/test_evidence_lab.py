@@ -99,3 +99,10 @@ def test_server_refuses_foreign_and_unsupported_requests():
         assert code("a.wav", {"X-Aranya": "lab"}) == 422
     finally:
         server.shutdown()
+
+
+@pytest.mark.parametrize("split, warned", [("bank", True), ("val", True), ("test", False), ("held_out_test", False)])
+def test_independence_warning_follows_the_split(split, warned):
+    rows = engine.pd.read_csv(engine.REPO / "data/v2/audio_manifest.csv")
+    name = rows[rows["split"] == split]["filename"].iloc[0]
+    assert bool(engine._base(b"x", name, "audio")["notes"]) is warned

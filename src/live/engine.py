@@ -77,7 +77,9 @@ def _common_names() -> dict[str, str]:
 def _manifest_filenames(modality: str) -> frozenset[str]:
     path, col = {"audio": ("data/v2/audio_manifest.csv", "filename"),
                  "image": ("data/v2/image_manifest.csv", "image_filename")}[modality]
-    return frozenset(Path(str(v)).name.lower() for v in pd.read_csv(REPO / path)[col])
+    rows = pd.read_csv(REPO / path)
+    rows = rows[rows["split"].isin(["bank", "val"])]  # test splits never built or calibrated anything
+    return frozenset(Path(str(v)).name.lower() for v in rows[col])
 
 
 # ---------------------------------------------------------------- models
@@ -230,7 +232,7 @@ def _base(data: bytes, filename: str, modality: str) -> dict[str, Any]:
     digest = hashlib.sha256(data).hexdigest()
     notes = []
     if Path(filename).name.lower() in _manifest_filenames(modality):
-        notes.append("This filename is listed in the reference/calibration manifest, so it is not an independent test.")
+        notes.append("This file was used to build or calibrate the reference bank, so it is not an independent test.")
     return {"id": f"LIVE:{modality}:{digest[:12]}", "filename": Path(filename).name, "sha256": digest,
             "modality": modality, "live": True, "notes": notes, "checks": []}
 
