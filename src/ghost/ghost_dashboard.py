@@ -266,6 +266,22 @@ def _render_executive(data: dict[str, pd.DataFrame]) -> None:
     )
 
 
+def _select_truth_engine_trends(
+    occ_trends: pd.DataFrame,
+    part_code: str,
+    region: str = "All",
+    wave: str = "All",
+) -> tuple[str, pd.DataFrame]:
+    """Return exact partition key and filtered regional occupancy trends (never silently empty)."""
+    tr_key = "CAL_OOF" if part_code == "CAL" else "BLIND_ESTIMATE_ONLY"
+    tr = occ_trends[occ_trends["partition"] == tr_key].copy()
+    if region != "All":
+        tr = tr[tr["region"] == region]
+    if wave != "All":
+        tr = tr[tr["wave"] == wave]
+    return tr_key, tr
+
+
 def _render_truth_engine(
     data: dict[str, pd.DataFrame],
     part_code: str,
@@ -276,16 +292,17 @@ def _render_truth_engine(
     st.subheader(f"B. Ecological Truth Engine — `{part_code}` Partition")
     st.markdown(
         '<div class="aranya-warn"><strong>Scientific note:</strong> Occupancy is the probability of species presence — '
-        "<strong>NOT abundance</strong>. Low estimated presence reflects suspected local loss, <strong>NEVER confirmed extinction</strong>.</div>",
+        "<strong>NOT abundance</strong>. Low estimated presence reflects suspected local loss, <strong>NEVER confirmed extinction</strong>. "
+        "<strong>Validation note:</strong> Status thresholds (<code>0.35 / 0.65</code>) are calibrated on <code>CAL_OOF</code> predictions; "
+        "<code>BLIND</code> estimates use models trained strictly on <code>CAL</code> (no hidden labels accessed).</div>",
         unsafe_allow_html=True,
     )
 
-    tr_key = "CAL_OOF" if part_code == "CAL" else "BLIND_INFERENCE"
-    tr = data["occ_trends"][data["occ_trends"]["partition"] == tr_key].copy()
-    if region != "All":
-        tr = tr[tr["region"] == region]
-    if wave != "All":
-        tr = tr[tr["wave"] == wave]
+    tr_key, tr = _select_truth_engine_trends(data["occ_trends"], part_code, region, wave)
+    if tr.empty:
+        st.error(f"No regional occupancy trend rows found for partition key `{tr_key}`.")
+        return
+    st.caption(f"Displaying `{len(tr)}` regional wave rows (`partition = {tr_key}`).")
 
     fig = go.Figure()
     for reg in sorted(tr["region"].unique()):
@@ -379,10 +396,25 @@ def _render_ghost_ledger(
     )
     st.plotly_chart(_style_fig(fig_st, 280), use_container_width=True)
 
-    st.caption(
-        "Note: `monitoring_information` represents **log_likelihood_evidence_contrast** (NOT KL divergence). "
-        "`is_synthetic = True` across all detector-derived records."
+    st.markdown(
+        '<div class="aranya-warn"><strong>Metric &amp; Uncertainty Disclosures (Stage 9 Audit):</strong>'
+        "<ul style='margin:0.3rem 0 0 1.1rem;padding:0;'>"
+        "<li><strong><code>monitoring_information</code>:</strong> A <em>realised</em> <code>log_likelihood_evidence_contrast</code> "
+        "(<code>|log L(z=1|y) − log L(z=0|y)|</code>), <strong>NOT</strong> expected information gain or KL divergence. "
+        "False-positive observations can produce large contrasts (<code>CAL</code> mean <code>4.102</code> for <code>ghost_report_suspect</code> "
+        "vs <code>2.717</code> for <code>likely_local_loss</code>). Use <strong>Stage 6 exact SSI and MIG</strong> for monitoring-design informativeness.</li>"
+        "<li><strong>In-sample vs OOF fit:</strong> <code>CAL</code> observation-model quantities (<code>miss_risk</code>, <code>false_report_risk</code>, "
+        "<code>monitoring_information</code>) use <strong>full-CAL fitted models</strong>; <code>BLIND</code> quantities use models trained strictly on <code>CAL</code>.</li>"
+        "<li><strong>Bootstrap asymmetry:</strong> <code>CAL</code> bootstrap sites average <strong>~74 OOB draws</strong> (range <code>53–93</code> of <code>B=200</code>); "
+        "<code>BLIND</code> estimates use all <strong>200 bootstrap draws</strong>.</li>"
+        "<li><strong>Collinearity:</strong> <code>state_uncertainty</code>, <code>parameter_uncertainty</code>, and <code>model_sensitivity</code> are "
+        "<strong>strongly correlated</strong> (<code>CAL</code> Spearman <code>ρ = 0.86–0.98</code>; all peak near <code>p ≈ 0.5</code>).</li>"
+        "<li><strong>Thresholds &amp; status error:</strong> Classification thresholds (<code>0.35 / 0.65</code>) are calibrated on <code>CAL_OOF</code> predictions (not doubly nested); "
+        "<code>ghost_report_suspect</code> retains <strong>~9.5% actual presence</strong> in the <code>CAL</code> reference evaluation — treat as suspects, not confirmed false alarms.</li>"
+        "</ul></div>",
+        unsafe_allow_html=True,
     )
+    st.caption("All detector-derived records carry `is_synthetic = True`.")
     show_cols = [
         "site_id", "region", "species_id", "wave", "ecological_status", "p_present",
         "parameter_uncertainty", "bootstrap_interval_lower", "bootstrap_interval_upper",
@@ -456,7 +488,9 @@ def _render_sensitivity(
     st.markdown(
         '<div class="aranya-warn"><strong>Non-Causal & Frozen Occupancy:</strong> Scenarios A–D evaluate '
         "<strong>model-implied detection-rate sensitivity</strong> holding Stage 4 occupancy posteriors <strong>frozen</strong> "
-        "(<code>posterior_recomputed = False</code>, <code>is_causal_estimate = False</code>). Firmware, wave, region, and time of day "
+        "(<code>posterior_recomputed = False</code>, <code>is_causal_estimate = False</code>). "
+        "<code>CAL</code> sensitivity curves use <strong>full-CAL fitted</strong> Stage 3 observation models (in-sample for <code>CAL</code>, out-of-sample for <code>BLIND</code>). "
+        "Firmware, wave, region, and time of day "
         "remain confounded. Scenario C adjusts continuous <code>effort_ratio</code> on <strong>already-valid visits only</strong> — it does NOT restore zero-effort surveys.</div>",
         unsafe_allow_html=True,
     )

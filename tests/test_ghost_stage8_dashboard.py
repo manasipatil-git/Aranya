@@ -7,7 +7,7 @@ from pathlib import Path
 import pytest
 from streamlit.testing.v1 import AppTest
 
-from src.ghost.ghost_dashboard import GHOST_OUT, SECTIONS, load_ghost_platform_data
+from src.ghost.ghost_dashboard import GHOST_OUT, SECTIONS, _select_truth_engine_trends, load_ghost_platform_data
 
 REPO = Path(__file__).resolve().parent.parent
 
@@ -72,3 +72,59 @@ def test_all_six_sections_and_filters_render_without_exception() -> None:
     exp_text = " ".join(m.value for m in at.markdown)
     assert "30/30" in exp_text
     assert "NEVER Combined into 60 Units" in exp_text
+
+
+def test_truth_engine_both_partitions_non_empty_and_no_stale_key() -> None:
+    d = load_ghost_platform_data(GHOST_OUT)
+    dash_src = (REPO / "src" / "ghost" / "ghost_dashboard.py").read_text(encoding="utf-8")
+    assert "BLIND_INFERENCE" not in dash_src
+
+    for part_code, expected_key in (("CAL", "CAL_OOF"), ("BLIND", "BLIND_ESTIMATE_ONLY")):
+        key, tr = _select_truth_engine_trends(d["occ_trends"], part_code, "All", "All")
+        assert key == expected_key
+        assert len(tr) == 12
+        assert set(tr["region"]) == {"CENTRAL", "NORTH", "SOUTH"}
+        assert set(tr["wave"]) == {"W0", "W1", "W2", "W3"}
+        assert tr["dynamic_fp_p_present"].notna().all()
+
+        # Also verify single-region filter remains non-empty
+        for reg in ("CENTRAL", "NORTH", "SOUTH"):
+            _, tr_r = _select_truth_engine_trends(d["occ_trends"], part_code, reg, "All")
+            assert len(tr_r) == 4
+
+
+def test_dashboard_truth_engine_and_ledger_disclosures_render_non_empty() -> None:
+    app_path = str(REPO / "scripts" / "run_ghost_dashboard.py")
+    at = AppTest.from_file(app_path, default_timeout=20)
+    at.run()
+    assert len(at.exception) == 0
+
+    # Section B: verify BOTH BLIND and CAL produce non-empty regional trend rows & zero st.error
+    at.sidebar.radio[0].set_value(SECTIONS[1]).run()
+    for choice, expected_key in (
+        ("BLIND (Operational)", "BLIND_ESTIMATE_ONLY"),
+        ("CAL (Validation)", "CAL_OOF"),
+    ):
+        at.sidebar.selectbox[0].set_value(choice).run()
+        assert len(at.exception) == 0
+        assert len(at.error) == 0
+        cap_text = " ".join(c.value for c in at.caption)
+        assert expected_key in cap_text
+        assert "`12`" in cap_text
+
+    # Section C: verify Stage 9 H2, H3, and M1-M3 scientific disclosures are visible
+    at.sidebar.radio[0].set_value(SECTIONS[2]).run()
+    assert len(at.exception) == 0
+    md_text = " ".join(m.value for m in at.markdown)
+    for token in (
+        "log_likelihood_evidence_contrast",
+        "realised",
+        "Stage 6 exact SSI and MIG",
+        "full-CAL fitted models",
+        "~74 OOB draws",
+        "200 bootstrap draws",
+        "strongly correlated",
+        "CAL_OOF",
+        "~9.5% actual presence",
+    ):
+        assert token in md_text, f"Missing disclosure token: {token}"
