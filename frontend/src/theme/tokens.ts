@@ -32,6 +32,7 @@ export interface NavItem {
 export const MISSION02_NAV: readonly NavItem[] = [
   { label: "Overview", shortLabel: "Overview", path: "/mission02", description: "Current Mission 02 findings and system status." },
   { label: "Falsification engine", shortLabel: "Falsification", path: "/mission02/falsification", description: "Evidence checks and current verdicts." },
+  { label: "Evidence Lab · live", shortLabel: "Lab", path: "/lab", description: "Analyse a new recording or photo on this computer." },
 ] as const;
 
 export const MISSION12_NAV: readonly NavItem[] = [
