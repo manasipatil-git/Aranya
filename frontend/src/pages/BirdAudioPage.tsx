@@ -322,6 +322,15 @@ export function BirdAudioPage() {
           card), then <strong>Analyse sample</strong> to run live BirdNET recognition.
         </p>
 
+        {!offline && samples.length === 0 ? (
+          <div className="mt-6 rounded-2xl border border-amber/50 bg-amber-soft px-5 py-4 text-sm text-[#5B4112]">
+            Curated sample recordings are not installed in <code>data/v2/audio_files/</code> on this
+            computer (excluded from Git under BirdCLEF 2024 rules). You can still upload your own{" "}
+            <strong>WAV, FLAC, OGG, or MP3</strong> recording below, or explore the precomputed{" "}
+            <strong>Mission 02 archive</strong>.
+          </div>
+        ) : null}
+
         <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {samples.map((s) => {
             const badge = SAMPLE_BADGE[s.id] ?? { label: "Sample", cls: "bg-sage text-forest border-sage-border" };

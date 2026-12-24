@@ -264,6 +264,15 @@ export function WildlifePhotoPage() {
           </div>
         ) : null}
 
+        {!offline && samples.length === 0 ? (
+          <div className="mt-6 rounded-2xl border border-amber/50 bg-amber-soft px-5 py-4 text-sm text-[#5B4112]">
+            Curated CCT20 sample photographs are not installed in <code>data/images/raw/</code> on
+            this computer. Follow <code>README.md</code> to download them, upload your own{" "}
+            <strong>JPG or PNG</strong> photograph below, or view the precomputed{" "}
+            <strong>Mission 02 archive</strong>.
+          </div>
+        ) : null}
+
         <div className="mt-8 grid gap-6 md:grid-cols-3">
           {samples.map((s) => {
             const meta = PHOTO_META[s.id] ?? {
