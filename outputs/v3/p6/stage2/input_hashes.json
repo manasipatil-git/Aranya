@@ -1,0 +1,13 @@
+{
+  "data/v2/audio_manifest.csv": "255d0de3138af11e332e209a3eab22ca776ac43211ba4331cc4bf67f2d4a4a20",
+  "data/v2/image_manifest.csv": "1bd80b5190d8c7a05c74260983cbfd722209a769630a4a404d1ad14e02d76222",
+  "outputs/v2/banks/image_embeddings_v2.npz": "973c455020eeddf58460fe601e358e17b1cd73a7ac2ad7fd49fffd6529ea0e98",
+  "outputs/v2/open_set/audio_open_set_verdicts.csv": "9dcd598b373050ce9b5929f5f4a93e56b6e57aefc30274c7ac64e300fb6bb6d3",
+  "outputs/v2/open_set/calibration_thresholds.json": "d02e04c40c9969718e13ddc5d4a6b27a1c49b53b17f80322b487031c62ad3aa7",
+  "outputs/v2/open_set/image_open_set_verdicts.csv": "470eb7ff37cc96d650ab529fc900461105bb3c78dc0c51614f5e38ca9e03e1f7",
+  "outputs/v3/p4/audio_discovery_clusters.csv": "9865ed7b0eb0fe30b0d868c1a55020d8fab5ef4821e28c24c6541c5c5f828013",
+  "outputs/v3/p4/cluster_falsification_report.json": "40f5c92919944252e22a73b199bc8284604f019968283d4bc034b1651695fa07",
+  "outputs/v3/p4/image_discovery_clusters.csv": "26421acfc79add213a3b2b01e94b8310b48a4f37dc72d2569a37d9dc08959d39",
+  "outputs/v3/p5/image_quality_v3.csv": "500b2e85bc5a62cb9d456d9654325479daad15c6cc26cd2287483e7075d3bb0a",
+  "outputs/v3/p5_1/audio_quality_v5_1.csv": "ad59a5a876918ec56afe9382a465292db189a02ce91d34b6394d41a112dadedd"
+}
