@@ -25,6 +25,11 @@ PROJECT_ROOT = Path(__file__).resolve().parent.parent.parent
 if str(PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT))
 
+from src.dashboard.phase6_view import (  # noqa: E402
+    LEGACY_WARNING_TEXT,
+    load_phase6_data as _load_p6_data_raw,
+    render_phase6_section10,
+)
 from src.falsification_engine.pipeline import run_falsification_pipeline  # noqa: E402
 
 FALS_DIR = PROJECT_ROOT / "outputs" / "falsification"
@@ -65,10 +70,19 @@ SECTIONS = [
 
 
 @st.cache_data(show_spinner=False)
+def load_phase6_data() -> dict:
+    """Read-only loader for Phase 6 Stage 2 & Stage 3 evidence outputs."""
+    return _load_p6_data_raw(PROJECT_ROOT)
+
+
+@st.cache_data(show_spinner=False)
 def load_dashboard_data() -> dict:
-    """Load real outputs (auto-running the lightweight engine if outputs/falsification/ is missing)."""
+    """Load real outputs read-only (never overwrites protected outputs/falsification/)."""
     if not (FALS_DIR / "evidence_records.json").exists():
-        run_falsification_pipeline(PROJECT_ROOT, FALS_DIR)
+        raise FileNotFoundError(
+            f"Protected legacy baseline missing at {FALS_DIR / 'evidence_records.json'}. "
+            "Auto-regeneration is disabled to prevent overwriting protected outputs."
+        )
 
     bundle = json.loads((FALS_DIR / "evidence_records.json").read_text(encoding="utf-8"))
     system_status = json.loads((FALS_DIR / "system_status.json").read_text(encoding="utf-8"))
@@ -867,23 +881,36 @@ def main() -> None:
         f"**BioCLIP 2:** {'Connected' if data['system_status']['bioclip_status'].get('available') else 'Pending (Person 3)'}\n\n"
         f"**Cross-modal links:** {data['system_status']['cross_modal_links']} (independent)"
     )
-    if st.sidebar.button("Refresh Engine Outputs"):
-        run_falsification_pipeline(PROJECT_ROOT, FALS_DIR)
+    if st.sidebar.button("Reload Cached Outputs (Read-Only)"):
         load_dashboard_data.clear()
+        load_phase6_data.clear()
         st.rerun()
+    st.sidebar.caption("Protected `outputs/falsification/` is never overwritten by the dashboard.")
 
-    handlers = {
-        SECTIONS[0]: render_overview,
-        SECTIONS[1]: render_audio_observations,
-        SECTIONS[2]: render_camera_trap_observations,
-        SECTIONS[3]: render_similarity_and_clustering,
-        SECTIONS[4]: render_falsification_results,
-        SECTIONS[5]: render_evidence_ledger,
-        SECTIONS[6]: render_investigation_queue,
-        SECTIONS[7]: render_verdict_explorer,
-        SECTIONS[8]: render_system_status,
-    }
-    handlers[section](data)
+    p6_data = load_phase6_data()
+    tab_p6, tab_legacy = st.tabs(
+        [
+            "10. Phase 6 — Unified Evidence (Primary)",
+            "Legacy Baseline View (Sections 1–9)",
+        ]
+    )
+    with tab_p6:
+        render_phase6_section10(p6_data)
+
+    with tab_legacy:
+        st.warning(LEGACY_WARNING_TEXT)
+        handlers = {
+            SECTIONS[0]: render_overview,
+            SECTIONS[1]: render_audio_observations,
+            SECTIONS[2]: render_camera_trap_observations,
+            SECTIONS[3]: render_similarity_and_clustering,
+            SECTIONS[4]: render_falsification_results,
+            SECTIONS[5]: render_evidence_ledger,
+            SECTIONS[6]: render_investigation_queue,
+            SECTIONS[7]: render_verdict_explorer,
+            SECTIONS[8]: render_system_status,
+        }
+        handlers[section](data)
 
 
 if __name__ == "__main__":
