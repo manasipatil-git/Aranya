@@ -7,7 +7,14 @@ from pathlib import Path
 import pytest
 from streamlit.testing.v1 import AppTest
 
-from src.ghost.ghost_dashboard import GHOST_OUT, SECTIONS, _select_truth_engine_trends, load_ghost_platform_data
+from src.ghost.ghost_dashboard import (
+    GHOST_OUT,
+    SECTIONS,
+    SENSITIVITY_Y_RANGE,
+    STRATEGY_DISPLAY_LABELS,
+    _select_truth_engine_trends,
+    load_ghost_platform_data,
+)
 
 REPO = Path(__file__).resolve().parent.parent
 
@@ -128,3 +135,43 @@ def test_dashboard_truth_engine_and_ledger_disclosures_render_non_empty() -> Non
         "~9.5% actual presence",
     ):
         assert token in md_text, f"Missing disclosure token: {token}"
+
+
+def test_stage11_1_presentation_polish_and_empty_search() -> None:
+    d = load_ghost_platform_data(GHOST_OUT)
+    dash_src = (REPO / "src" / "ghost" / "ghost_dashboard.py").read_text(encoding="utf-8")
+
+    # 1. No literal markdown backticks inside Section F raw HTML banner
+    sec_f = dash_src.split("def _render_expedition(", 1)[1].split("tab_bl, tab_cal", 1)[0]
+    assert "`" not in sec_f.split('unsafe_allow_html=True', 1)[0].split("Official Budget Rule", 1)[1]
+    assert "<code>20</code> sites" in sec_f
+    assert "<code>30/30</code> units" in sec_f
+    assert "<code>CENTRAL: 5, NORTH: 8, SOUTH: 7</code>" in sec_f
+    assert "<code>18</code> sites" in sec_f
+
+    # 2. Consistent Section E y-axis range [0.0, 0.65] covers all actual values without clipping
+    assert SENSITIVITY_Y_RANGE == (0.0, 0.65)
+    for key in ("replay_cal", "replay_blind"):
+        df = d[key]
+        for col in ("observed_raw_report_rate", "frozen_stage4_occ_mean", "model_implied_det_rate"):
+            assert float(df[col].min()) >= SENSITIVITY_Y_RANGE[0]
+            assert float(df[col].max()) <= SENSITIVITY_Y_RANGE[1]
+
+    # 3. Presentation-friendly baseline labels cover every strategy key
+    assert set(STRATEGY_DISPLAY_LABELS.values()) == {
+        "Random (500)",
+        "Cheapest First",
+        "Highest Uncertainty",
+        "MILP Optimised",
+    }
+    assert set(d["exp_comp"]["strategy"].unique()).issubset(STRATEGY_DISPLAY_LABELS.keys())
+
+    # 4. Section F empty-search message renders cleanly without crashing
+    app_path = str(REPO / "scripts" / "run_ghost_dashboard.py")
+    at = AppTest.from_file(app_path, default_timeout=20)
+    at.run()
+    at.sidebar.radio[0].set_value(SECTIONS[5]).run()
+    at.sidebar.text_input[0].set_value("NO-SUCH-SITE-999").run()
+    assert len(at.exception) == 0
+    info_texts = [i.value for i in at.info]
+    assert any("No expedition sites match the current filters." in t for t in info_texts)

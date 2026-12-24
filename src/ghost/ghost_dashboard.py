@@ -42,6 +42,15 @@ PALETTE = {
 }
 
 REGION_COLORS = {"CENTRAL": "#3D6E70", "NORTH": "#1F4E3D", "SOUTH": "#B86B1A"}
+STRATEGY_DISPLAY_LABELS: dict[str, str] = {
+    "A_random_feasible_mean_500_trials_seed42": "Random (500)",
+    "B_cheapest_first": "Cheapest First",
+    "C_highest_uncertainty_first": "Highest Uncertainty",
+    "D_ghost_expedition_milp_optimised": "MILP Optimised",
+}
+
+SENSITIVITY_Y_RANGE = (0.0, 0.65)
+
 STATUS_LABELS = {
     "likely_persisting": "Likely persisting",
     "likely_local_loss": "Likely local loss (unconfirmed)",
@@ -525,7 +534,11 @@ def _render_sensitivity(
         ):
             sc = sub[sub["scenario_code"] == code].sort_values("wave")
             fig.add_trace(go.Scatter(x=sc["wave"], y=sc["model_implied_det_rate"], name=lbl, mode="lines+markers", line=dict(color=col, width=2.0)))
-        fig.update_layout(title=f"{reg} — Raw Reports vs Frozen Occupancy vs Model-Implied Detection Rates", yaxis_title="Rate / Probability")
+        fig.update_layout(
+            title=f"{reg} — Raw Reports vs Frozen Occupancy vs Model-Implied Detection Rates",
+            yaxis_title="Rate / Probability",
+            yaxis_range=list(SENSITIVITY_Y_RANGE),
+        )
         st.plotly_chart(_style_fig(fig, 310), use_container_width=True)
 
     show_cols = [
@@ -540,8 +553,8 @@ def _render_expedition(data: dict[str, pd.DataFrame], region: str, site_query: s
     st.subheader("F. Ghost Expedition Planner — `30`-Unit Field-Verification Optimisation")
     st.markdown(
         '<div class="aranya-warn"><strong>Official Budget Rule (Alternative Plans — NEVER Combined into 60 Units):</strong> '
-        "<strong><code>BLIND</code> (`20` sites, `30/30` units, `CENTRAL: 5, NORTH: 8, SOUTH: 7`)</strong> is the "
-        "<strong>operational expedition candidate</strong>. <strong><code>CAL</code> (`18` sites, `30/30` units)</strong> is retained strictly "
+        "<strong><code>BLIND</code> (<code>20</code> sites, <code>30/30</code> units, <code>CENTRAL: 5, NORTH: 8, SOUTH: 7</code>)</strong> is the "
+        "<strong>operational expedition candidate</strong>. <strong><code>CAL</code> (<code>18</code> sites, <code>30/30</code> units)</strong> is retained strictly "
         "for development/validation comparison. <code>audit_cost</code> (1–5) represents abstract units assuming a single concurrent multi-species visit. "
         "Field accuracy (<code>p_det=0.85, p_fp=0.02, V=3</code>) is an <strong>assumption</strong>, not measured fact.</div>",
         unsafe_allow_html=True,
@@ -553,7 +566,8 @@ def _render_expedition(data: dict[str, pd.DataFrame], region: str, site_query: s
             plan = _filter_df(data["exp_plan"][data["exp_plan"]["partition"] == part], region, "All", "All", site_query)
             full_plan = data["exp_plan"][data["exp_plan"]["partition"] == part]
             scores = _filter_df(data["exp_scores"][data["exp_scores"]["partition"] == part], region, "All", "All", site_query)
-            comp = data["exp_comp"][data["exp_comp"]["partition"] == part]
+            comp = data["exp_comp"][data["exp_comp"]["partition"] == part].copy()
+            comp["strategy_label"] = comp["strategy"].map(lambda s: STRATEGY_DISPLAY_LABELS.get(str(s), str(s)))
             sens = data["exp_sens"][data["exp_sens"]["partition"] == part]
 
             reg_c = full_plan["region"].value_counts().to_dict()
@@ -566,20 +580,23 @@ def _render_expedition(data: dict[str, pd.DataFrame], region: str, site_query: s
             cl, cr = st.columns(2)
             with cl:
                 fig_b = px.bar(
-                    comp, x="strategy", y="total_eig_current_bits", color_discrete_sequence=[PALETTE["forest"]],
+                    comp, x="strategy_label", y="total_eig_current_bits", color_discrete_sequence=[PALETTE["forest"]],
                     title=f"{part} — Baseline Comparison (Identical 30-Unit Constraints)",
-                    labels={"total_eig_current_bits": "Total Direct W3 EIG (bits)", "strategy": "Strategy"},
+                    labels={"total_eig_current_bits": "Total Direct W3 EIG (bits)", "strategy_label": "Strategy"},
                 )
                 st.plotly_chart(_style_fig(fig_b, 310), use_container_width=True)
             with cr:
-                fig_s = px.scatter(
-                    scores, x="audit_cost", y="site_eig_current_bits",
-                    color="selected_in_baseline_plan", symbol="region",
-                    color_discrete_map={True: PALETTE["forest"], False: "#A9B5AE"},
-                    hover_data=["site_id", "eig_per_cost_unit", "robustness_tier", "mean_ssi_w3"],
-                    title=f"{part} — Site Cost vs Direct W3 EIG",
-                )
-                st.plotly_chart(_style_fig(fig_s, 310), use_container_width=True)
+                if len(scores) == 0:
+                    st.info("No expedition sites match the current filters.")
+                else:
+                    fig_s = px.scatter(
+                        scores, x="audit_cost", y="site_eig_current_bits",
+                        color="selected_in_baseline_plan", symbol="region",
+                        color_discrete_map={True: PALETTE["forest"], False: "#A9B5AE"},
+                        hover_data=["site_id", "eig_per_cost_unit", "robustness_tier", "mean_ssi_w3"],
+                        title=f"{part} — Site Cost vs Direct W3 EIG",
+                    )
+                    st.plotly_chart(_style_fig(fig_s, 310), use_container_width=True)
 
             st.caption(
                 "`robust_candidate` reflects selection stability and cost-to-information efficiency across 10 tested scenarios — "
@@ -591,7 +608,10 @@ def _render_expedition(data: dict[str, pd.DataFrame], region: str, site_query: s
                 "site_indirect_loss_ev_bits", "mean_ssi_w3", "robustness_tier",
                 "sensitivity_selection_rate", "main_species_of_interest", "explanation",
             ]
-            st.dataframe(plan[p_cols], use_container_width=True, hide_index=True)
+            if len(plan) == 0:
+                st.info("No expedition sites match the current filters.")
+            else:
+                st.dataframe(plan[p_cols], use_container_width=True, hide_index=True)
 
             with st.expander(f"View 10-Scenario Sensitivity Table ({part})"):
                 st.dataframe(
