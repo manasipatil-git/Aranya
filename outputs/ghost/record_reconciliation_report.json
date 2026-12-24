@@ -1,0 +1,69 @@
+{
+  "actual_cleaned_counts": {
+    "detector_outputs": 57600,
+    "habitat_by_wave": 480,
+    "regions": 3,
+    "sites": 120,
+    "species": 10,
+    "surveys": 5760,
+    "waves": 4
+  },
+  "all_targets_match": true,
+  "cal_blind_labels_accessed": false,
+  "cal_blind_partition_note": "No partition/split column exists in sites.csv, surveys.csv, habitat_by_wave.csv, or detector_outputs.csv. CAL/BLIND partition boundaries likely reside in reference_occupancy.csv, which was strictly quarantined and NOT opened in Stage 1.",
+  "cleaning_audit_row_count": 2359,
+  "conflicting_duplicates_after_std": {
+    "detector_outputs": 0,
+    "habitat_by_wave": 0,
+    "surveys": 0
+  },
+  "detector_score_format_counts": {
+    "decimal": 52067,
+    "decimal_error_code": 195,
+    "missing": 5078,
+    "percent_converted": 260
+  },
+  "detector_score_status_counts": {
+    "invalid_error_code_1.14": 85,
+    "invalid_error_code_neg_0.12": 110,
+    "missing": 5078,
+    "valid": 52327
+  },
+  "event_count_status_counts": {
+    "invalid_negative_sentinel": 135,
+    "missing": 4695,
+    "valid": 52770
+  },
+  "exact_duplicates_removed": {
+    "detector_outputs": 1037,
+    "habitat_by_wave": 12,
+    "surveys": 104
+  },
+  "expected_counts": {
+    "detector_outputs": 57600,
+    "habitat_by_wave": 480,
+    "regions": 3,
+    "sites": 120,
+    "species": 10,
+    "surveys": 5760,
+    "waves": 4
+  },
+  "orphaned_detector_survey_ids": 0,
+  "raw_counts": {
+    "detector_outputs": 58637,
+    "habitat_by_wave": 492,
+    "surveys": 5864
+  },
+  "reported_detection_status_counts": {
+    "missing": 4702,
+    "valid_binary": 52687,
+    "valid_boolean_converted": 211
+  },
+  "survey_effort_status_counts": {
+    "excessive_duration_gt_scheduled": 15,
+    "invalid_negative_effort": 19,
+    "missing_effort_unknown": 57,
+    "valid": 5226,
+    "zero_effort_no_information": 443
+  }
+}

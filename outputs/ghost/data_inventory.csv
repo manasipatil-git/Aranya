@@ -1,0 +1,7 @@
+filename,size_bytes,sha256,raw_row_count,column_count,inspection_status,notes
+detector_outputs.csv,1885176,7cded8799249d8c6f3e91d7465a6abc9f460c066aed07a138a3755788ed5571b,58637,5,inspected_read_only,Original file preserved unchanged.
+habitat_by_wave.csv,17832,99fccdd016e7fe5a5de703b2ad709f90e67bdda6a861b4efb64e1e825b48db32,492,6,inspected_read_only,Original file preserved unchanged.
+reference_occupancy.csv,48034,93fcb9fc67d123f4667a9e9eb2506577b3841f2d72dbf3e8b5c46972290c69a9,NOT_OPENED_STAGE1,NOT_OPENED_STAGE1,quarantined_stage1_not_opened,"CAL/BLIND reference labels quarantined — NOT opened, parsed, or inspected in Stage 1."
+sites.csv,4296,c497d83131fd2ae5bf79d35074fb2ff6ada4882632979d21d5dc4d6728f78b88,120,6,inspected_read_only,Original file preserved unchanged.
+species.csv,410,20cc16b07183065cd8cef8ed7df0b6967784555c6f6ff7e0dd1dc664dc01796a,10,5,inspected_read_only,Original file preserved unchanged.
+surveys.csv,411060,bf04dc22fd0f18dd545d3288f7c13ece713a0204d5f86f5252f60b65d0ccb911,5864,12,inspected_read_only,Original file preserved unchanged.
