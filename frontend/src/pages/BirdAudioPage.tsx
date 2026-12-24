@@ -336,16 +336,32 @@ export function BirdAudioPage() {
                 className="flex flex-col justify-between overflow-hidden rounded-2xl border border-sage-border bg-white shadow-card transition hover:border-moss/50"
               >
                 <div>
-                  <div className="relative h-28 overflow-hidden bg-forest">
-                    <img
-                      src="/art/card_audio.jpg"
-                      alt=""
+                  <div className="relative flex h-28 flex-col justify-between overflow-hidden bg-gradient-to-br from-forest-deep via-forest to-[#2F4635] px-4 py-3">
+                    {/* Neutral acoustic waveform graphic — never displays one species photo as another */}
+                    <svg
                       aria-hidden="true"
-                      className="h-full w-full object-cover opacity-55"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-forest/85 via-forest/30 to-transparent" />
-                    <span className={`absolute left-4 top-3 rounded-full border px-2.5 py-0.5 text-[11px] font-semibold shadow-sm ${badge.cls}`}>
+                      viewBox="0 0 320 64"
+                      preserveAspectRatio="none"
+                      className="pointer-events-none absolute inset-x-0 bottom-0 h-16 w-full opacity-35"
+                    >
+                      <path
+                        d="M0 32 Q12 18 24 32 T48 32 T72 18 T96 46 T120 12 T144 50 T168 20 T192 42 T216 26 T240 38 T264 22 T288 40 T320 32"
+                        fill="none"
+                        stroke="#D3D2C7"
+                        strokeWidth="2"
+                      />
+                      <path
+                        d="M0 32 Q16 24 32 32 T64 32 T96 22 T128 44 T160 16 T192 46 T224 24 T256 36 T288 28 T320 32"
+                        fill="none"
+                        stroke="#B98A42"
+                        strokeWidth="1.5"
+                      />
+                    </svg>
+                    <span className={`relative z-10 w-fit rounded-full border px-2.5 py-0.5 text-[11px] font-semibold shadow-sm ${badge.cls}`}>
                       {badge.label}
+                    </span>
+                    <span className="relative z-10 font-mono text-[10px] uppercase tracking-[0.1em] text-sage/85">
+                      Audio recording · no species photo
                     </span>
                   </div>
                   <div className="p-5">

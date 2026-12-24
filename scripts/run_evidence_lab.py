@@ -236,6 +236,11 @@ class Handler(SimpleHTTPRequestHandler):
         return self._json(200, report)
 
 
+class ExclusiveHTTPServer(ThreadingHTTPServer):
+    """Prevent Windows SO_REUSEADDR from stacking duplicate servers behind an old process."""
+    allow_reuse_address = False
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--port", type=int, default=8000)
@@ -243,6 +248,13 @@ def main() -> None:
     mimetypes.add_type("application/javascript", ".js")  # some Windows registries get this wrong
     if not (DIST / "index.html").is_file():
         sys.exit("Web app not built. Run:  cd frontend && npm ci && npm run build")
+    try:
+        server = ExclusiveHTTPServer(("127.0.0.1", args.port), Handler)
+    except OSError as exc:
+        sys.exit(
+            f"Port {args.port} is already in use ({exc}). Close any older ARANYA server window "
+            f"or run with --port {args.port + 1}."
+        )
     print(f"ARANYA platform ready: http://127.0.0.1:{args.port}/")
     print(f"  Bird Audio:     http://127.0.0.1:{args.port}/#/audio")
     print(f"  Wildlife Photo: http://127.0.0.1:{args.port}/#/photo")
@@ -250,13 +262,6 @@ def main() -> None:
     print(f"  Python env:     {sys.executable}")
     for key, value in engine.model_status().items():
         print(f"  {value['model']:<22} {'ready' if value['ready'] else 'NOT INSTALLED'}")
-    try:
-        server = ThreadingHTTPServer(("127.0.0.1", args.port), Handler)
-    except OSError as exc:
-        sys.exit(
-            f"Port {args.port} is already in use ({exc}). Close any older ARANYA server window "
-            f"or run with --port {args.port + 1}."
-        )
     server.serve_forever()
 
 

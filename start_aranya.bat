@@ -20,6 +20,19 @@ if not exist "%~dp0frontend\dist\index.html" (
 echo.
 echo ============================================================
 echo   ARANYA - Wildlife Discovery ^& Conservation Intelligence
+echo   Checking port 8000 for stale server processes...
+echo ============================================================
+powershell -NoProfile -Command "try { $c = New-Object Net.Sockets.TcpClient('127.0.0.1', 8000); $c.Close(); exit 1 } catch { exit 0 }"
+if errorlevel 1 (
+  echo.
+  echo WARNING: Port 8000 is already in use by an existing process!
+  echo Please close any old ARANYA terminal window first, then run start_aranya.bat again.
+  echo.
+  powershell -NoProfile -Command "netstat -ano | Select-String ':8000.*LISTENING'"
+  pause
+  exit /b 1
+)
+
 echo   Starting local server at http://127.0.0.1:8000/
 echo   Using verified project environment: .venv
 echo   Close this window or press Ctrl+C to stop.
