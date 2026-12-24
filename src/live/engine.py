@@ -7,6 +7,7 @@ investigation-queue ranking. Nothing here tunes a threshold or writes to outputs
 
 from __future__ import annotations
 
+import atexit
 import base64
 import hashlib
 import importlib.util
@@ -103,10 +104,57 @@ def _pool_function():
     return module.pool_embeddings_for_file
 
 
-def run_audio_model(path: Path) -> tuple[list[dict[str, Any]], np.ndarray, int]:
+_AUDIO_SESSIONS: tuple[Any, Any, str] | None = None
+
+
+def _close_audio_sessions() -> None:
+    global _AUDIO_SESSIONS
+    if _AUDIO_SESSIONS is None:
+        return
+    ps, es, _ = _AUDIO_SESSIONS
+    _AUDIO_SESSIONS = None
+    for sess in (ps, es):
+        try:
+            sess.__exit__(None, None, None)
+        except Exception:
+            pass
+
+
+atexit.register(_close_audio_sessions)
+
+
+def _get_audio_sessions() -> tuple[Any, Any]:
+    """Reuse persistent BirdNET worker sessions across uploads (3.5x faster, bit-exact)."""
+    global _AUDIO_SESSIONS
+    prec = _precision()
+    if _AUDIO_SESSIONS is not None and _AUDIO_SESSIONS[2] == prec:
+        return _AUDIO_SESSIONS[0], _AUDIO_SESSIONS[1]
+    _close_audio_sessions()
     model = _birdnet()
     opts = dict(n_producers=1, n_workers=1, batch_size=1, device="CPU")
-    frame = model.predict([path], top_k=5, default_confidence_threshold=0.05, **opts).to_dataframe()
+    ps = model.predict_session(top_k=5, default_confidence_threshold=0.05, **opts)
+    ps.__enter__()
+    try:
+        es = model.encode_session(**opts)
+        es.__enter__()
+    except Exception:
+        ps.__exit__(None, None, None)
+        raise
+    _AUDIO_SESSIONS = (ps, es, prec)
+    return ps, es
+
+
+def run_audio_model(path: Path) -> tuple[list[dict[str, Any]], np.ndarray, int]:
+    try:
+        ps, es = _get_audio_sessions()
+        frame = ps.run([path]).to_dataframe()
+        encoded = es.run([path])
+    except Exception:
+        _close_audio_sessions()
+        model = _birdnet()
+        opts = dict(n_producers=1, n_workers=1, batch_size=1, device="CPU")
+        frame = model.predict([path], top_k=5, default_confidence_threshold=0.05, **opts).to_dataframe()
+        encoded = model.encode([path], **opts)
     detections = [
         {
             "start": float(r.start_time),
@@ -117,7 +165,7 @@ def run_audio_model(path: Path) -> tuple[list[dict[str, Any]], np.ndarray, int]:
         }
         for r in frame.itertuples()
     ]
-    vector, n_segments, _ = _pool_function()(model.encode([path], **opts), 0)
+    vector, n_segments, _ = _pool_function()(encoded, 0)
     return detections, vector, n_segments
 
 
@@ -170,13 +218,178 @@ def run_image_encoder(crop: Image.Image) -> np.ndarray:
 def model_status() -> dict[str, Any]:
     """Cheap presence check (no model is loaded)."""
     has = lambda name: importlib.util.find_spec(name) is not None
-    birdnet_file = Path(os.environ["BIRDNET_APP_DATA"]) / f"acoustic-models/v2.4/tf/model-{_precision()}.tflite"
+    prec = _precision()
+    birdnet_file = Path(os.environ["BIRDNET_APP_DATA"]) / f"acoustic-models/v2.4/tf/model-{prec}.tflite"
+    bioclip_ready = has("open_clip") and has("torch") and (BIOCLIP_DIR / "open_clip_model.safetensors").is_file()
     return {
-        "audio": {"model": f"BirdNET v2.4 {_precision()}", "ready": has("birdnet") and birdnet_file.is_file()},
-        "detector": {"model": "MegaDetector V6", "ready": has("ultralytics") and MD_WEIGHTS.is_file()},
-        "encoder": {"model": "BioCLIP 2", "ready": has("open_clip") and has("torch")
-                    and (BIOCLIP_DIR / "open_clip_model.safetensors").is_file()},
+        "audio": {
+            "model": f"BirdNET v2.4 {prec}",
+            "ready": has("birdnet") and birdnet_file.is_file(),
+            "role": "Detection & 1024-d fingerprint (Western Ghats bird bank)",
+            "precision": prec,
+            "note": "FP16 matches the saved reference bank bit-exactly (cosine 1.0).",
+        },
+        "detector": {
+            "model": "MegaDetector V6",
+            "ready": has("ultralytics") and MD_WEIGHTS.is_file(),
+            "role": "Animal / person / vehicle bounding boxes only (NOT species ID)",
+            "note": "Detects presence of an animal, person, or vehicle; cannot identify species.",
+        },
+        "encoder": {
+            "model": "BioCLIP 2",
+            "ready": bioclip_ready,
+            "role": "Species-bank comparison for animal crops (US CCT20 bank)",
+            "note": (
+                "Ready for crop comparison against US CCT20 classes."
+                if bioclip_ready
+                else "Deferred locally: requires >= 4 GB free RAM (3.62 GB CPU peak RSS) and 1.71 GB weights, or Colab T4 GPU."
+            ),
+        },
     }
+
+
+DEMO_AUDIO_ITEMS: tuple[dict[str, str], ...] = (
+    {
+        "id": "aud_known_ashpri1",
+        "filename": "ashpri1/XC487515.ogg",
+        "label": "Known test · Ashy Prinia",
+        "split_disclosure": "test split (not used in bank or calibration)",
+        "description": "In-bank Western Ghats species; expected to match the 25-species bank.",
+        "expected_note": "Known species match example.",
+    },
+    {
+        "id": "aud_known_rejected_bkcbul1",
+        "filename": "bkcbul1/XC619724.ogg",
+        "label": "Known test (borderline reject) · Flame-throated Bulbul",
+        "split_disclosure": "test split (not used in bank or calibration)",
+        "description": "Short 15.5 s call of an in-bank species that scores below the conservative threshold.",
+        "expected_note": "Demonstrates conservative false-rejection trade-off (13/50 test clips).",
+    },
+    {
+        "id": "aud_heldout_grejun2",
+        "filename": "grejun2/XC206400.ogg",
+        "label": "Held-out unknown · Gray Junglefowl",
+        "split_disclosure": "held_out_test (excluded from bank & calibration)",
+        "description": "Unfamiliar to ARANYA's 25-species bank; BirdNET may still recognise it globally.",
+        "expected_note": "Should be flagged ambiguous / unknown to our bank.",
+    },
+    {
+        "id": "aud_heldout_indpit1",
+        "filename": "indpit1/XC124745.ogg",
+        "label": "Held-out unknown · Indian Pitta",
+        "split_disclosure": "held_out_test (excluded from bank & calibration)",
+        "description": "Distinctive Western Ghats species excluded from the 25-species reference bank.",
+        "expected_note": "Should be flagged ambiguous / unknown to our bank.",
+    },
+    {
+        "id": "aud_heldout_false_accept_rewbul",
+        "filename": "rewbul/XC215848.ogg",
+        "label": "Documented error · Red-whiskered Bulbul (false accept)",
+        "split_disclosure": "held_out_test (excluded from bank & calibration)",
+        "description": "The 1 of 50 held-out recordings wrongly accepted into the bank (matched close relative White-browed Bulbul).",
+        "expected_note": "Known limitation: close-relative overlap shows why similarity scores need human review.",
+    },
+)
+
+DEMO_BATCH_HELDOUT_10: tuple[tuple[str, str], ...] = (
+    ("grejun2/XC206400.ogg", "grejun2:g1"),
+    ("grejun2/XC209347.ogg", "grejun2:g2"),
+    ("grejun2/XC214029.ogg", "grejun2:g3"),
+    ("grejun2/XC398932.ogg", "grejun2:g4"),
+    ("grejun2/XC465728.ogg", "grejun2:g5"),
+    ("indpit1/XC124745.ogg", "indpit1:g5"),
+    ("indpit1/XC19738.ogg", "indpit1:g6"),
+    ("indpit1/XC206396.ogg", "indpit1:g7"),
+    ("indpit1/XC214008.ogg", "indpit1:g0"),
+    ("indpit1/XC215412.ogg", "indpit1:g4"),
+)
+
+DEMO_IMAGE_ITEMS: tuple[dict[str, str], ...] = (
+    {
+        "id": "img_animal_cct20",
+        "filename": "598f756c-23d2-11e8-a6a3-ec086b02610b.jpg",
+        "label": "CCT20 animal frame (US fauna)",
+        "split_disclosure": "CCT20 sample · US California/Southwest (NOT Western Ghats)",
+        "description": "MegaDetector finds an animal box; species ID stays unrun without BioCLIP 2.",
+        "expected_note": "Detection only — never species identification.",
+    },
+    {
+        "id": "img_vehicle_cct20",
+        "filename": "59e77e70-23d2-11e8-a6a3-ec086b02610b.jpg",
+        "label": "CCT20 vehicle trigger (US fauna)",
+        "split_disclosure": "CCT20 sample · US California/Southwest (NOT Western Ghats)",
+        "description": "Non-wildlife camera-trap trigger correctly routed to noise or false trigger.",
+        "expected_note": "Shows confirmed non-wildlife filtering.",
+    },
+    {
+        "id": "img_empty_cct20",
+        "filename": "5998cc31-23d2-11e8-a6a3-ec086b02610b.jpg",
+        "label": "CCT20 no-detection frame (US fauna)",
+        "split_disclosure": "CCT20 sample · US California/Southwest (NOT Western Ghats)",
+        "description": "MegaDetector returns zero boxes; ARANYA treats that as unconfirmed, not proof of absence.",
+        "expected_note": "Detector miss ≠ empty habitat.",
+    },
+)
+
+
+def _sample_registry() -> list[dict[str, Any]]:
+    """Allowlisted real media files present on disk (display metadata never enters inference)."""
+    bank_val_audio = _manifest_filenames("audio")
+    bank_val_image = _manifest_filenames("image")
+    items: list[dict[str, Any]] = []
+    for entry in DEMO_AUDIO_ITEMS:
+        path = REPO / "data/v2/audio_files" / entry["filename"]
+        if path.is_file():
+            items.append({
+                **entry,
+                "modality": "audio",
+                "display_name": path.name,
+                "is_bank_or_val_overlap": path.name.lower() in bank_val_audio,
+                "batch_group": None,
+                "default_session": "",
+                "_path": path,
+            })
+    for idx, (rel, session) in enumerate(DEMO_BATCH_HELDOUT_10, 1):
+        path = REPO / "data/v2/audio_files" / rel
+        if path.is_file():
+            items.append({
+                "id": f"batch_ho10_{idx:02d}",
+                "filename": rel,
+                "display_name": path.name,
+                "label": f"Held-out batch #{idx} · {path.name}",
+                "modality": "audio",
+                "split_disclosure": "held_out_test (excluded from bank & calibration)",
+                "description": "Part of the 10-clip held-out discovery batch (5 Gray Junglefowl + 5 Indian Pitta).",
+                "expected_note": "For live HDBSCAN batch grouping.",
+                "is_bank_or_val_overlap": path.name.lower() in bank_val_audio,
+                "batch_group": "heldout_pair_10",
+                "default_session": session,
+                "_path": path,
+            })
+    for entry in DEMO_IMAGE_ITEMS:
+        path = REPO / "data/images/raw" / entry["filename"]
+        if path.is_file():
+            items.append({
+                **entry,
+                "modality": "image",
+                "display_name": path.name,
+                "is_bank_or_val_overlap": path.name.lower() in bank_val_image,
+                "batch_group": None,
+                "default_session": "",
+                "_path": path,
+            })
+    return items
+
+
+def list_demo_samples() -> list[dict[str, Any]]:
+    return [{k: v for k, v in item.items() if not k.startswith("_")} for item in _sample_registry()]
+
+
+def resolve_demo_sample(sample_id: str) -> tuple[Path, str]:
+    for item in _sample_registry():
+        if item["id"] == sample_id:
+            return item["_path"], item["filename"]
+    raise KeyError(f"Unknown or unavailable sample id: {sample_id}")
 
 
 # ---------------------------------------------------------------- signal pictures
@@ -237,6 +450,24 @@ def _base(data: bytes, filename: str, modality: str) -> dict[str, Any]:
             "modality": modality, "live": True, "notes": notes, "checks": []}
 
 
+def _reference_match_payload(scores: dict[str, Any], score_name: str, threshold: float,
+                             closest_label: str, bank_label: str) -> dict[str, Any]:
+    value = float(scores[score_name])
+    return {
+        "closest": closest_label,
+        "score_name": score_name,
+        "score": round(value, 4),
+        "threshold": round(float(threshold), 6),
+        "margin_vs_threshold": round(value - float(threshold), 4),
+        "top1_proto_sim": round(float(scores["top1_proto_sim"]), 4),
+        "proto_margin": round(float(scores["proto_margin"]), 4),
+        "nn_sim": round(float(scores["nn_sim"]), 4),
+        "inside_bank": bool(value >= threshold),
+        "is_probability": False,
+        "bank": bank_label,
+    }
+
+
 def analyse_audio(path: Path, data: bytes, filename: str) -> dict[str, Any]:
     started = time.perf_counter()
     result = _base(data, filename, "audio")
@@ -279,15 +510,20 @@ def analyse_audio(path: Path, data: bytes, filename: str) -> dict[str, Any]:
         scores, score_name, threshold)
     if scores is not None:
         names = _common_names()
-        result["reference_match"] = {
-            "closest": names.get(scores["top1_predicted"], scores["top1_predicted"]),
-            "score_name": score_name, "score": round(float(scores[score_name]), 4), "threshold": threshold,
-            "inside_bank": bool(scores[score_name] >= threshold),
-            "bank": f"{len(_bank('audio').class_names)} Western Ghats bird species",
-        }
+        closest = names.get(scores["top1_predicted"], scores["top1_predicted"])
+        result["reference_match"] = _reference_match_payload(
+            scores, score_name, threshold, closest, f"{len(_bank('audio').class_names)} Western Ghats bird species")
         result["checks"].append(_check(
             "Reference bank", "matched" if scores[score_name] >= threshold else "unknown to our bank",
-            f"{score_name} {scores[score_name]:.3f} against threshold {threshold:.3f}"))
+            f"{score_name} {scores[score_name]:.3f} vs threshold {threshold:.3f} (margin {scores[score_name] - threshold:+.3f}; similarity, not probability)"))
+        if scores[score_name] >= threshold:
+            margin = float(scores[score_name] - threshold)
+            strength = "close to the cutoff" if margin < 0.03 else "above the cutoff"
+            result["notes"].append(
+                f"Bank match is {strength} ({score_name} margin {margin:+.3f}). Similarity scores are not probabilities: "
+                "in held-out evaluation, 1 of 50 out-of-bank recordings still cleared this threshold due to overlap with "
+                "a close relative, so human acoustic review remains necessary."
+            )
     result["explanation"] = verdict.explanation
     top1 = result.get("reference_match", {}).get("closest", "") if verdict.bank_status == "matched_known_bank" else ""
     row = integrate_audio_row(
@@ -361,15 +597,16 @@ def analyse_image(path: Path, data: bytes, filename: str) -> dict[str, Any]:
             has_embedding=scores is not None),
         scores, score_name, threshold)
     if scores is not None:
-        result["reference_match"] = {
-            "closest": scores["top1_predicted"], "score_name": score_name,
-            "score": round(float(scores[score_name]), 4), "threshold": threshold,
-            "inside_bank": bool(scores[score_name] >= threshold),
-            "bank": f"{len(_bank('image').class_names)} California / US Southwest camera-trap classes",
-        }
+        result["reference_match"] = _reference_match_payload(
+            scores, score_name, threshold, scores["top1_predicted"],
+            f"{len(_bank('image').class_names)} California / US Southwest camera-trap classes (NOT Western Ghats)")
         result["checks"].append(_check(
             "Reference bank", "possible match" if scores[score_name] >= threshold else "unknown to our bank",
-            f"{score_name} {scores[score_name]:.3f} against threshold {threshold:.3f}"))
+            f"{score_name} {scores[score_name]:.3f} vs threshold {threshold:.3f} (margin {scores[score_name] - threshold:+.3f}; similarity, not probability)"))
+    elif best is not None:
+        result["checks"].append(_check(
+            "Species bank comparison", "unavailable",
+            "BioCLIP 2 is not running locally; MegaDetector found an animal box only, NOT a species identity."))
     result["explanation"] = verdict.explanation
     row = integrate_image_row(
         observation_id=result["id"], original_verdict=verdict.primary_verdict, bank_status=verdict.bank_status,

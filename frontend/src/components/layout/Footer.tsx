@@ -3,8 +3,9 @@ import { Link, useLocation } from "react-router-dom";
 import { NAV_ITEMS } from "../../theme/tokens";
 
 export function Footer() {
-  // The Evidence Lab runs real models; every other disclosure here describes synthetic Mission 12 data.
-  const live = useLocation().pathname === "/lab";
+  const { pathname } = useLocation();
+  const live = pathname === "/lab";
+  const m02Archive = pathname.startsWith("/mission02");
 
   return (
     <footer className="mt-20 border-t border-sage-border bg-forest text-ivory">
@@ -47,7 +48,11 @@ export function Footer() {
               <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-amber" aria-hidden="true" />
               {live ? (
                 <p>
-                  Live AI Analysis: Audio results are generated using actual model inference. Species predictions are probabilistic and require scientific verification. Candidate biological patterns are not confirmed species discoveries.
+                  Live AI Analysis: Audio uses real BirdNET v2.4 inference and photos use MegaDetector V6 detection (BioCLIP 2 deferred on low-RAM CPUs). Similarity scores are not calibrated probabilities, and candidate patterns are not confirmed species discoveries.
+                </p>
+              ) : m02Archive ? (
+                <p>
+                  Mission 02 precomputed archive: read-only Phase 6 verdicts across independent BirdCLEF 2024 (Western Ghats) audio and CCT20 (US California/Southwest) camera-trap images. Zero cross-modal links and zero confirmed new-species claims.
                 </p>
               ) : (
                 <p>
@@ -62,7 +67,7 @@ export function Footer() {
         </div>
 
         <div className="mt-10 flex flex-col items-start justify-between gap-2 border-t border-white/15 pt-6 text-xs text-sage/75 sm:flex-row sm:items-center">
-          <p>{live ? "ARANYA · Mission 02: live analysis · Mission 12 pages are synthetic demonstrations" : "ARANYA · Mission 12: The Ghost Population · Branch m12/react-ui"}</p>
+          <p>{live ? "ARANYA · Mission 02: live analysis · Mission 12 pages are synthetic demonstrations" : m02Archive ? "ARANYA · Mission 02: Beyond the Canopy · Precomputed Phase 6 archive" : "ARANYA · Mission 12: The Ghost Population · Synthetic demonstration"}</p>
           <p>{live ? "No external CDNs · No cloud APIs · Models run on this computer" : "No external CDNs · No cloud APIs · Local verified JSON exports"}</p>
         </div>
       </div>

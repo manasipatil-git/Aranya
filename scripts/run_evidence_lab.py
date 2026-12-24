@@ -55,17 +55,29 @@ class Handler(SimpleHTTPRequestHandler):
         route = urlparse(self.path).path
         if route == "/api/status":
             return self._json(200, engine.model_status())
+        if route == "/api/samples":
+            return self._json(200, {"samples": engine.list_demo_samples(), "mode": "live"})
         if route == "/api/session":
             return self._json(200, SESSION)
         return super().do_GET()
 
+    def _record(self, result: dict) -> dict:
+        RESULTS[result["id"]] = result
+        SESSION[:] = [s for s in SESSION if s["id"] != result["id"]]
+        SESSION.append({k: result[k] for k in ("id", "filename", "modality", "verdict", "priority", "next_action")}
+                       | {"at": datetime.now(timezone.utc).isoformat(timespec="seconds")})
+        return {k: v for k, v in result.items() if not k.startswith("_")}
+
     def do_POST(self):  # noqa: N802
         url = urlparse(self.path)
         # The custom header stops other websites from posting files to this server.
-        if not self._local_host() or self.headers.get("X-Aranya") != "lab" or url.path not in ("/api/analyze", "/api/cluster"):
+        allowed = ("/api/analyze", "/api/analyze-sample", "/api/cluster")
+        if not self._local_host() or self.headers.get("X-Aranya") != "lab" or url.path not in allowed:
             return self._json(403, {"error": "request refused"})
         if url.path == "/api/cluster":
             return self._cluster()
+        if url.path == "/api/analyze-sample":
+            return self._analyze_sample()
         name = Path(parse_qs(url.query).get("filename", [""])[0]).name
         suffix = Path(name).suffix.lower()
         length = int(self.headers.get("Content-Length") or 0)
@@ -84,11 +96,29 @@ class Handler(SimpleHTTPRequestHandler):
         except Exception as exc:  # unreadable or corrupt upload
             self.log_message("analysis failed: %r", exc)
             return self._json(422, {"error": f"Could not analyse this file: {exc}"})
-        RESULTS[result["id"]] = result
-        SESSION[:] = [s for s in SESSION if s["id"] != result["id"]]
-        SESSION.append({k: result[k] for k in ("id", "filename", "modality", "verdict", "priority", "next_action")}
-                       | {"at": datetime.now(timezone.utc).isoformat(timespec="seconds")})
-        return self._json(200, {k: v for k, v in result.items() if not k.startswith("_")})
+        return self._json(200, self._record(result))
+
+    def _analyze_sample(self):
+        try:
+            length = int(self.headers.get("Content-Length") or 0)
+            if not 0 < length <= 4096:
+                raise ValueError("invalid request size")
+            sample_id = str(json.loads(self.rfile.read(length))["sample_id"])
+            path, rel_name = engine.resolve_demo_sample(sample_id)
+        except KeyError as exc:
+            return self._json(404, {"error": str(exc)})
+        except (ValueError, TypeError) as exc:
+            return self._json(422, {"error": f"Invalid sample request: {exc}"})
+        try:
+            data = path.read_bytes()
+            with LOCK:
+                result = engine.analyse(path, data, Path(rel_name).name)
+        except engine.ModelUnavailable as exc:
+            return self._json(503, {"error": str(exc)})
+        except Exception as exc:
+            self.log_message("sample analysis failed: %r", exc)
+            return self._json(422, {"error": f"Could not analyse sample: {exc}"})
+        return self._json(200, self._record(result))
 
     def _cluster(self):
         try:

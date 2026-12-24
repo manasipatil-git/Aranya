@@ -143,3 +143,72 @@ def test_resubmitted_and_tiny_batches_do_not_count():
     items = _held_out(["grejun2"], per_code=2)
     report = batch.cluster_batch(items + items)
     assert not report["groups"] and len(report["excluded"]) == 2
+
+
+def test_batch_diagnostics_explain_zero_clusters_for_four_plus_four():
+    report = batch.cluster_batch(_held_out(["grejun2", "indpit1"], per_code=4))
+    assert not report["groups"]
+    diag = report["diagnostics"]
+    assert diag["min_batch"] == 4 and diag["recommended_per_pattern"] == 5 and diag["recommended_total"] == 10
+    audio_diag = diag["by_modality"]["audio"]
+    assert audio_diag["eligible"] == 8 and audio_diag["n_clusters"] == 0 and audio_diag["n_noise"] == 8
+    assert audio_diag["similarity"]["pairs"] == 28
+    assert audio_diag["why_no_clusters"] and "NOT relaxed" in audio_diag["why_no_clusters"]
+
+
+def test_reference_match_exposes_similarity_breakdown_not_probability(tmp_path, monkeypatch):
+    bank = engine._bank("audio")
+    vector = (bank.prototypes[0] / np.linalg.norm(bank.prototypes[0])).astype(np.float32)
+    monkeypatch.setattr(engine, "run_audio_model", lambda path: ([], vector, 2))
+    result = _wav(tmp_path, _tone())
+    rm = result["reference_match"]
+    assert rm["is_probability"] is False
+    for key in ("top1_proto_sim", "proto_margin", "nn_sim", "margin_vs_threshold"):
+        assert key in rm and isinstance(rm[key], float)
+    assert any("1 of 50 out-of-bank" in n for n in result["notes"])
+    assert "xc215848" not in " ".join(result["notes"]).lower()
+
+
+def test_cluster_report_never_claims_new_species_or_unfamiliar_biology_confirmed():
+    report = batch.cluster_batch(_held_out(["grejun2", "indpit1"]))
+    joined = " ".join(report["notes"]).lower()
+    assert "never establishes unfamiliar biology or species discovery" in joined
+    assert "confirmed new species" not in joined
+
+
+def test_demo_sample_allowlist_blocks_traversal_and_reports_honest_roles():
+    samples = engine.list_demo_samples()
+    audio_ho = [s for s in samples if s["batch_group"] == "heldout_pair_10"]
+    if audio_ho:
+        assert len(audio_ho) == 10
+        assert all(not s["is_bank_or_val_overlap"] for s in audio_ho)
+    status = engine.model_status()
+    assert "NOT species ID" in status["detector"]["role"]
+    if not status["encoder"]["ready"]:
+        assert "RAM" in status["encoder"]["note"]
+
+    server = ThreadingHTTPServer(("127.0.0.1", 0), lab.Handler)
+    threading.Thread(target=server.serve_forever, daemon=True).start()
+    url = f"http://127.0.0.1:{server.server_port}/api/analyze-sample"
+    try:
+        req = urllib.request.Request(
+            url, data=b'{"sample_id":"../../data/v2/audio_manifest.csv"}',
+            headers={"X-Aranya": "lab", "Content-Type": "application/json"}, method="POST")
+        with pytest.raises(urllib.error.HTTPError) as err:
+            urllib.request.urlopen(req)
+        assert err.value.code == 404
+        with urllib.request.urlopen(f"http://127.0.0.1:{server.server_port}/api/samples") as resp:
+            assert resp.status == 200
+    finally:
+        server.shutdown()
+
+
+def test_image_without_bioclip_never_claims_species_id(tmp_path, monkeypatch):
+    def no_bioclip(crop):
+        raise engine.ModelUnavailable("BioCLIP 2 weights missing")
+    monkeypatch.setattr(engine, "run_image_encoder", no_bioclip)
+    result = _photo(tmp_path, monkeypatch, [_box("animal")])
+    assert "reference_match" not in result
+    assert result["verdict"] == "ambiguous_insufficient_evidence"
+    assert any("NOT a species identity" in c["detail"] for c in result["checks"])
+
