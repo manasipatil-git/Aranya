@@ -1,4 +1,4 @@
-import { ArrowRight, AudioLines, Pause, Play, Sparkles, Upload } from "lucide-react";
+import { AlertCircle, ArrowRight, AudioLines, CheckCircle2, Pause, Play, Sparkles, Upload } from "lucide-react";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { PlainResultView, type AnalysisResult } from "../components/analysis/PlainResultView";
@@ -11,12 +11,13 @@ interface SampleItem {
   description: string;
   expected_note?: string;
   batch_group?: string | null;
-  is_bank_or_val_overlap?: boolean;
 }
 
 interface StatusInfo {
   audio?: { model: string; ready: boolean; note?: string };
 }
+
+type RunState = "idle" | "ready" | "running" | "done" | "error";
 
 const SAMPLE_BADGE: Record<string, { label: string; cls: string }> = {
   aud_known_ashpri1: { label: "Known species", cls: "bg-[#EEF4EB] text-forest border-moss/40" },
@@ -36,21 +37,33 @@ const FRIENDLY_SUBTITLE: Record<string, string> = {
 
 const ACCEPTED_AUDIO = /\.(wav|flac|ogg|mp3)$/i;
 
+function fmtTime(sec: number): string {
+  if (!Number.isFinite(sec) || sec < 0) return "0:00";
+  const m = Math.floor(sec / 60);
+  const s = Math.floor(sec % 60);
+  return `${m}:${String(s).padStart(2, "0")}`;
+}
+
 export function BirdAudioPage() {
   const [samples, setSamples] = useState<SampleItem[]>([]);
   const [ready, setReady] = useState<boolean | null>(null);
   const [offline, setOffline] = useState(false);
 
   const [playingId, setPlayingId] = useState<string | null>(null);
+  const [playErr, setPlayErr] = useState<Record<string, string>>({});
+  const [playPos, setPlayPos] = useState<number>(0);
+  const [playDur, setPlayDur] = useState<number>(0);
   const [activeAudioUrl, setActiveAudioUrl] = useState<string>("");
+
   const [busyId, setBusyId] = useState<string | null>(null);
+  const [runState, setRunState] = useState<RunState>("idle");
   const [result, setResult] = useState<AnalysisResult | null>(null);
   const [error, setError] = useState("");
   const [uploadFile, setUploadFile] = useState<File | null>(null);
+  const [uploadUrl, setUploadUrl] = useState<string>("");
 
   const playerRef = useRef<HTMLAudioElement>(null);
   const resultRef = useRef<HTMLDivElement>(null);
-  const uploadObjectUrl = useRef<string>("");
 
   const loadMeta = useCallback(async () => {
     try {
@@ -69,30 +82,54 @@ export function BirdAudioPage() {
 
   useEffect(() => {
     void loadMeta();
-    return () => {
-      if (uploadObjectUrl.current) URL.revokeObjectURL(uploadObjectUrl.current);
-    };
   }, [loadMeta]);
 
-  const togglePlay = (sampleId: string) => {
+  useEffect(() => {
+    return () => {
+      if (uploadUrl) URL.revokeObjectURL(uploadUrl);
+    };
+  }, [uploadUrl]);
+
+  const togglePlay = async (sampleId: string) => {
     const src = `/api/sample-media?id=${encodeURIComponent(sampleId)}`;
-    if (playingId === sampleId) {
-      playerRef.current?.pause();
+    const el = playerRef.current;
+    if (!el) return;
+    setPlayErr((prev) => {
+      const next = { ...prev };
+      delete next[sampleId];
+      return next;
+    });
+    if (playingId === sampleId && !el.paused) {
+      el.pause();
       setPlayingId(null);
       return;
     }
+    const targetHref = new URL(src, window.location.href).href;
+    if (el.src !== targetHref) {
+      el.src = src;
+      el.load();
+      setPlayPos(0);
+      setPlayDur(0);
+    }
     setActiveAudioUrl(src);
     setPlayingId(sampleId);
-    setTimeout(() => {
-      if (playerRef.current) {
-        playerRef.current.src = src;
-        void playerRef.current.play().catch(() => setPlayingId(null));
-      }
-    }, 30);
+    try {
+      await el.play();
+    } catch (err) {
+      setPlayingId(null);
+      setPlayErr((prev) => ({
+        ...prev,
+        [sampleId]:
+          err instanceof Error && err.message
+            ? `Could not play recording: ${err.message}`
+            : "Could not play recording. Ensure ARANYA is running via start_aranya.bat.",
+      }));
+    }
   };
 
   const analyseSample = async (sample: SampleItem) => {
     setBusyId(sample.id);
+    setRunState("running");
     setError("");
     setResult(null);
     const mediaUrl = `/api/sample-media?id=${encodeURIComponent(sample.id)}`;
@@ -106,8 +143,10 @@ export function BirdAudioPage() {
       const body = await res.json();
       if (!res.ok) throw new Error(body.error ?? "Could not analyse this recording right now.");
       setResult(body as AnalysisResult);
+      setRunState("done");
       setTimeout(() => resultRef.current?.scrollIntoView({ behavior: "smooth", block: "start" }), 80);
     } catch (err) {
+      setRunState("error");
       setError(
         err instanceof Error
           ? err.message
@@ -121,38 +160,44 @@ export function BirdAudioPage() {
   const handleChooseFile = (next: File | null) => {
     setError("");
     setResult(null);
-    if (uploadObjectUrl.current) {
-      URL.revokeObjectURL(uploadObjectUrl.current);
-      uploadObjectUrl.current = "";
+    if (uploadUrl) {
+      URL.revokeObjectURL(uploadUrl);
+      setUploadUrl("");
     }
     if (!next) {
       setUploadFile(null);
+      setRunState("idle");
       return;
     }
     if (!ACCEPTED_AUDIO.test(next.name)) {
       setUploadFile(null);
+      setRunState("error");
       setError("Unsupported file type. Please choose a WAV, FLAC, OGG, or MP3 bird recording.");
       return;
     }
     if (next.size === 0) {
       setUploadFile(null);
+      setRunState("error");
       setError("That file appears to be empty. Please choose a valid recording.");
       return;
     }
     if (next.size > 60 * 1024 * 1024) {
       setUploadFile(null);
+      setRunState("error");
       setError("This recording is larger than 60 MB. Please trim it or choose a smaller file.");
       return;
     }
-    setUploadFile(next);
     const objUrl = URL.createObjectURL(next);
-    uploadObjectUrl.current = objUrl;
+    setUploadFile(next);
+    setUploadUrl(objUrl);
     setActiveAudioUrl(objUrl);
+    setRunState("ready");
   };
 
   const analyseUpload = async () => {
     if (!uploadFile) return;
     setBusyId("upload");
+    setRunState("running");
     setError("");
     setResult(null);
     try {
@@ -164,8 +209,10 @@ export function BirdAudioPage() {
       const body = await res.json();
       if (!res.ok) throw new Error(body.error ?? "Could not analyse this recording.");
       setResult(body as AnalysisResult);
+      setRunState("done");
       setTimeout(() => resultRef.current?.scrollIntoView({ behavior: "smooth", block: "start" }), 80);
     } catch (err) {
+      setRunState("error");
       setError(
         err instanceof Error
           ? err.message
@@ -177,18 +224,48 @@ export function BirdAudioPage() {
   };
 
   const seekAudio = (sec: number) => {
-    if (!playerRef.current || !activeAudioUrl) return;
-    if (playerRef.current.src !== new URL(activeAudioUrl, window.location.href).href) {
-      playerRef.current.src = activeAudioUrl;
+    const el = playerRef.current;
+    if (!el || !activeAudioUrl) return;
+    const targetHref = new URL(activeAudioUrl, window.location.href).href;
+    if (el.src !== targetHref) {
+      el.src = activeAudioUrl;
     }
-    playerRef.current.currentTime = sec;
-    void playerRef.current.play().catch(() => {});
+    el.currentTime = sec;
+    void el.play().catch(() => {});
   };
+
+  const uploadDisabledReason = offline
+    ? "Local analysis server is offline — launch ARANYA with start_aranya.bat."
+    : ready === false
+      ? "BirdNET audio model is unavailable — launch ARANYA with start_aranya.bat."
+      : !uploadFile
+        ? "Select a WAV, FLAC, OGG, or MP3 file first."
+        : busyId !== null
+          ? "Another analysis is currently running."
+          : "";
+  const canAnalyseUpload = !uploadDisabledReason;
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-14 lg:px-8">
-      {/* Hidden shared audio element for sample & segment playback */}
-      <audio ref={playerRef} onEnded={() => setPlayingId(null)} className="hidden" />
+      {/* Shared audio player with real duration/position tracking */}
+      <audio
+        ref={playerRef}
+        preload="metadata"
+        onTimeUpdate={(e) => setPlayPos(e.currentTarget.currentTime)}
+        onLoadedMetadata={(e) => setPlayDur(e.currentTarget.duration)}
+        onDurationChange={(e) => setPlayDur(e.currentTarget.duration)}
+        onEnded={() => setPlayingId(null)}
+        onError={() => {
+          if (playingId) {
+            setPlayErr((prev) => ({
+              ...prev,
+              [playingId]: "Audio stream failed to load from the local server.",
+            }));
+          }
+          setPlayingId(null);
+        }}
+        className="hidden"
+      />
 
       {/* HERO HEADER */}
       <section className="overflow-hidden rounded-3xl border border-forest/15 bg-forest text-ivory shadow-card">
@@ -213,7 +290,7 @@ export function BirdAudioPage() {
                 </span>
               ) : ready ? (
                 <span className="rounded-full border border-moss/60 bg-moss/30 px-3.5 py-1.5 font-semibold text-white">
-                  ● Bird sound analysis is ready (runs locally)
+                  ● Live BirdNET audio analysis is ready
                 </span>
               ) : ready === false ? (
                 <span className="rounded-full border border-amber/60 bg-amber/20 px-3.5 py-1.5 font-semibold text-[#F5DBAA]">
@@ -234,26 +311,25 @@ export function BirdAudioPage() {
 
       {/* TRY A SAMPLE */}
       <section className="mt-14">
-        <div className="flex flex-wrap items-end justify-between gap-4">
-          <div>
-            <p className="text-xs font-bold uppercase tracking-[0.16em] text-moss">
-              Step 1 · No file needed
-            </p>
-            <h2 className="mt-1 font-serif text-3xl font-semibold text-forest">
-              Try a verified sample recording
-            </h2>
-            <p className="mt-2 max-w-2xl text-sm text-ink-muted">
-              Click <strong>Play sample</strong> to listen, then <strong>Analyse sample</strong> to
-              run live recognition and see how ARANYA handles known, borderline, and unfamiliar birds.
-            </p>
-          </div>
-        </div>
+        <p className="text-xs font-bold uppercase tracking-[0.16em] text-moss">
+          Step 1 · No file needed
+        </p>
+        <h2 className="mt-1 font-serif text-3xl font-semibold text-forest">
+          Try a verified sample recording
+        </h2>
+        <p className="mt-2 max-w-2xl text-sm text-ink-muted">
+          Click <strong>Play sample</strong> to listen (duration and playback position appear on the
+          card), then <strong>Analyse sample</strong> to run live BirdNET recognition.
+        </p>
 
         <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {samples.map((s) => {
             const badge = SAMPLE_BADGE[s.id] ?? { label: "Sample", cls: "bg-sage text-forest border-sage-border" };
             const isPlaying = playingId === s.id;
             const isBusy = busyId === s.id;
+            const pct = isPlaying && playDur > 0 && Number.isFinite(playDur) ? Math.min(100, (playPos / playDur) * 100) : 0;
+            const errMsg = playErr[s.id];
+
             return (
               <article
                 key={s.id}
@@ -279,14 +355,28 @@ export function BirdAudioPage() {
                     <p className="mt-2 text-sm leading-relaxed text-ink-muted">
                       {FRIENDLY_SUBTITLE[s.id] ?? s.description}
                     </p>
+                    {isPlaying ? (
+                      <div className="mt-3 rounded-xl bg-ivory px-3 py-2">
+                        <div className="h-1.5 w-full overflow-hidden rounded-full bg-sage-border">
+                          <div className="h-full bg-moss transition-all" style={{ width: `${pct}%` }} />
+                        </div>
+                        <div className="mt-1 flex justify-between font-mono text-[11px] text-ink-muted">
+                          <span>{fmtTime(playPos)}</span>
+                          <span>{fmtTime(playDur)}</span>
+                        </div>
+                      </div>
+                    ) : null}
+                    {errMsg ? (
+                      <p role="alert" className="mt-2 text-xs text-rust">{errMsg}</p>
+                    ) : null}
                   </div>
                 </div>
                 <div className="flex flex-wrap items-center gap-2 border-t border-sage-border bg-ivory/60 px-5 py-3.5">
                   <button
                     type="button"
                     disabled={offline}
-                    onClick={() => togglePlay(s.id)}
-                    className="inline-flex items-center gap-1.5 rounded-full border border-sage-border bg-white px-3.5 py-1.5 text-xs font-semibold text-forest hover:bg-sage disabled:opacity-40"
+                    onClick={() => void togglePlay(s.id)}
+                    className="inline-flex items-center gap-1.5 rounded-full border border-forest/25 bg-white px-3.5 py-1.5 text-xs font-semibold text-forest hover:bg-sage disabled:cursor-not-allowed disabled:opacity-50"
                   >
                     {isPlaying ? <Pause className="h-3.5 w-3.5" aria-hidden="true" /> : <Play className="h-3.5 w-3.5" aria-hidden="true" />}
                     {isPlaying ? "Pause" : "Play sample"}
@@ -295,10 +385,10 @@ export function BirdAudioPage() {
                     type="button"
                     disabled={offline || !ready || busyId !== null}
                     onClick={() => void analyseSample(s)}
-                    className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-full bg-forest px-4 py-1.5 text-xs font-semibold text-white hover:bg-moss disabled:opacity-40"
+                    className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-full bg-forest px-4 py-1.5 text-xs font-semibold text-white hover:bg-moss disabled:cursor-not-allowed disabled:bg-sage-border disabled:text-ink-muted"
                   >
                     <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
-                    {isBusy ? "Listening…" : "Analyse sample"}
+                    {isBusy ? "Analysing…" : "Analyse sample"}
                   </button>
                 </div>
               </article>
@@ -324,15 +414,20 @@ export function BirdAudioPage() {
 
             <label
               htmlFor="bird-upload"
+              onDragOver={(e) => e.preventDefault()}
+              onDrop={(e) => {
+                e.preventDefault();
+                handleChooseFile(e.dataTransfer.files?.[0] ?? null);
+              }}
               className="mt-6 flex cursor-pointer flex-col items-center justify-center rounded-2xl border-2 border-dashed border-sage-border bg-ivory/60 px-6 py-10 text-center transition hover:border-moss hover:bg-sage/40"
             >
               <Upload className="h-8 w-8 text-moss" aria-hidden="true" />
               <span className="mt-3 text-sm font-semibold text-forest">
-                {uploadFile ? uploadFile.name : "Click to choose a bird recording"}
+                {uploadFile ? uploadFile.name : "Click or drag a bird recording here"}
               </span>
               <span className="mt-1 text-xs text-ink-muted">
                 {uploadFile
-                  ? `${(uploadFile.size / 1024).toFixed(0)} KB · ready to analyse`
+                  ? `${(uploadFile.size / 1024).toFixed(0)} KB · selected`
                   : "Best results come from clear 5–60 second outdoor recordings"}
               </span>
               <input
@@ -340,22 +435,48 @@ export function BirdAudioPage() {
                 type="file"
                 accept=".wav,.flac,.ogg,.mp3"
                 className="sr-only"
-                onChange={(e) => handleChooseFile(e.target.files?.[0] ?? null)}
+                onChange={(e) => {
+                  handleChooseFile(e.target.files?.[0] ?? null);
+                  e.currentTarget.value = "";
+                }}
               />
             </label>
 
-            <div className="mt-5 flex flex-wrap items-center gap-3">
+            {uploadUrl ? (
+              <audio controls src={uploadUrl} className="mt-4 w-full" />
+            ) : null}
+
+            <div className="mt-5 flex flex-wrap items-center gap-4">
               <button
                 type="button"
-                disabled={!uploadFile || offline || !ready || busyId !== null}
+                disabled={!canAnalyseUpload}
                 onClick={() => void analyseUpload()}
-                className="inline-flex items-center gap-2 rounded-full bg-forest px-6 py-2.5 text-sm font-semibold text-white hover:bg-moss disabled:opacity-40"
+                className={`inline-flex items-center gap-2 rounded-full px-6 py-2.5 text-sm font-semibold transition ${
+                  canAnalyseUpload
+                    ? "bg-forest text-white shadow-sm hover:bg-moss"
+                    : "cursor-not-allowed bg-sage text-ink-muted border border-sage-border"
+                }`}
               >
                 <Sparkles className="h-4 w-4" aria-hidden="true" />
-                {busyId === "upload" ? "Analysing recording…" : "Analyse my recording"}
+                {busyId === "upload" ? "Analysing…" : "Analyse my recording"}
               </button>
-              {activeAudioUrl && uploadFile ? (
-                <audio controls src={activeAudioUrl} className="h-10 max-w-full" />
+
+              {busyId === "upload" ? (
+                <span className="text-xs font-semibold text-moss" role="status">
+                  Analysing with BirdNET on this computer…
+                </span>
+              ) : runState === "done" && uploadFile ? (
+                <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-forest">
+                  <CheckCircle2 className="h-4 w-4 text-moss" aria-hidden="true" />
+                  Analysis completed
+                </span>
+              ) : canAnalyseUpload ? (
+                <span className="text-xs font-semibold text-forest">● Ready to analyse</span>
+              ) : uploadDisabledReason ? (
+                <span className="inline-flex items-center gap-1.5 text-xs text-ink-muted">
+                  <AlertCircle className="h-3.5 w-3.5 shrink-0 text-amber" aria-hidden="true" />
+                  {uploadDisabledReason}
+                </span>
               ) : null}
             </div>
           </div>
@@ -393,7 +514,7 @@ export function BirdAudioPage() {
           Want to inspect a camera-trap photograph or compare multiple recordings at once?
         </p>
         <div className="flex flex-wrap gap-3">
-          <Link to="/photo" className="inline-flex items-center gap-1.5 rounded-full bg-white px-4 py-2 text-xs font-semibold text-forest border border-sage-border hover:bg-sage">
+          <Link to="/photo" className="inline-flex items-center gap-1.5 rounded-full border border-sage-border bg-white px-4 py-2 text-xs font-semibold text-forest hover:bg-sage">
             Analyse a photo <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
           </Link>
           <Link to="/lab" className="inline-flex items-center gap-1.5 rounded-full bg-forest px-4 py-2 text-xs font-semibold text-white hover:bg-moss">

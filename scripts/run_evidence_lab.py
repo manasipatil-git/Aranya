@@ -128,9 +128,35 @@ class Handler(SimpleHTTPRequestHandler):
         }
         ctype = mime_map.get(path.suffix.lower(), "application/octet-stream")
         body = path.read_bytes()
+        total = len(body)
+        range_hdr = self.headers.get("Range")
+        if range_hdr and range_hdr.startswith("bytes="):
+            spec = range_hdr[6:].split(",")[0].strip()
+            start_s, _, end_s = spec.partition("-")
+            try:
+                start = int(start_s) if start_s else 0
+                end = int(end_s) if end_s else total - 1
+            except ValueError:
+                self.send_response(416)
+                self.send_header("Content-Range", f"bytes */{total}")
+                self.end_headers()
+                return
+            start = max(0, min(start, total - 1))
+            end = max(start, min(end, total - 1))
+            chunk = body[start:end + 1]
+            self.send_response(206)
+            self.send_header("Content-Type", ctype)
+            self.send_header("Accept-Ranges", "bytes")
+            self.send_header("Content-Range", f"bytes {start}-{end}/{total}")
+            self.send_header("Content-Length", str(len(chunk)))
+            self.send_header("Cache-Control", "private, max-age=300")
+            self.end_headers()
+            self.wfile.write(chunk)
+            return
         self.send_response(200)
         self.send_header("Content-Type", ctype)
-        self.send_header("Content-Length", str(len(body)))
+        self.send_header("Accept-Ranges", "bytes")
+        self.send_header("Content-Length", str(total))
         self.send_header("Cache-Control", "private, max-age=300")
         self.end_headers()
         self.wfile.write(body)
@@ -224,7 +250,14 @@ def main() -> None:
     print(f"  Python env:     {sys.executable}")
     for key, value in engine.model_status().items():
         print(f"  {value['model']:<22} {'ready' if value['ready'] else 'NOT INSTALLED'}")
-    ThreadingHTTPServer(("127.0.0.1", args.port), Handler).serve_forever()
+    try:
+        server = ThreadingHTTPServer(("127.0.0.1", args.port), Handler)
+    except OSError as exc:
+        sys.exit(
+            f"Port {args.port} is already in use ({exc}). Close any older ARANYA server window "
+            f"or run with --port {args.port + 1}."
+        )
+    server.serve_forever()
 
 
 if __name__ == "__main__":

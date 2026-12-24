@@ -1,4 +1,4 @@
-import { ArrowRight, Camera, Info, Sparkles, Upload } from "lucide-react";
+import { AlertCircle, ArrowRight, Camera, CheckCircle2, Info, Sparkles, Upload } from "lucide-react";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { PlainResultView, type AnalysisResult } from "../components/analysis/PlainResultView";
@@ -16,11 +16,13 @@ interface StatusInfo {
   encoder?: { model: string; ready: boolean; note?: string };
 }
 
+type RunState = "idle" | "ready" | "running" | "done" | "error";
+
 const PHOTO_META: Record<string, { title: string; badge: string; badgeCls: string; explains: string }> = {
   img_animal_cct20: {
     title: "Animal detection example",
     badge: "Wildlife box",
-    badgeCls: "bg-moss/15 text-forest border-moss/35",
+    badgeCls: "bg-[#EEF4EB] text-forest border-moss/40",
     explains: "A real camera-trap frame containing wildlife. Demonstrates how MegaDetector draws a box around the animal without claiming to know its exact species.",
   },
   img_vehicle_cct20: {
@@ -44,8 +46,10 @@ export function WildlifePhotoPage() {
   const [detectorReady, setDetectorReady] = useState<boolean | null>(null);
   const [speciesReady, setSpeciesReady] = useState<boolean>(false);
   const [offline, setOffline] = useState(false);
+  const [imgErrors, setImgErrors] = useState<Record<string, boolean>>({});
 
   const [busyId, setBusyId] = useState<string | null>(null);
+  const [runState, setRunState] = useState<RunState>("idle");
   const [result, setResult] = useState<AnalysisResult | null>(null);
   const [error, setError] = useState("");
   const [uploadFile, setUploadFile] = useState<File | null>(null);
@@ -81,6 +85,7 @@ export function WildlifePhotoPage() {
 
   const analyseSample = async (sample: SampleItem) => {
     setBusyId(sample.id);
+    setRunState("running");
     setError("");
     setResult(null);
     try {
@@ -92,8 +97,10 @@ export function WildlifePhotoPage() {
       const body = await res.json();
       if (!res.ok) throw new Error(body.error ?? "Could not analyse this photograph.");
       setResult(body as AnalysisResult);
+      setRunState("done");
       setTimeout(() => resultRef.current?.scrollIntoView({ behavior: "smooth", block: "start" }), 80);
     } catch (err) {
+      setRunState("error");
       setError(
         err instanceof Error
           ? err.message
@@ -113,30 +120,36 @@ export function WildlifePhotoPage() {
     }
     if (!next) {
       setUploadFile(null);
+      setRunState("idle");
       return;
     }
     if (!ACCEPTED_IMAGE.test(next.name)) {
       setUploadFile(null);
+      setRunState("error");
       setError("Unsupported file type. Please choose a JPG or PNG camera-trap photograph.");
       return;
     }
     if (next.size === 0) {
       setUploadFile(null);
+      setRunState("error");
       setError("That file appears to be empty. Please choose a valid photograph.");
       return;
     }
     if (next.size > 60 * 1024 * 1024) {
       setUploadFile(null);
+      setRunState("error");
       setError("This photograph is larger than 60 MB. Please choose a smaller image.");
       return;
     }
     setUploadFile(next);
     setPreviewUrl(URL.createObjectURL(next));
+    setRunState("ready");
   };
 
   const analyseUpload = async () => {
     if (!uploadFile) return;
     setBusyId("upload");
+    setRunState("running");
     setError("");
     setResult(null);
     try {
@@ -148,8 +161,10 @@ export function WildlifePhotoPage() {
       const body = await res.json();
       if (!res.ok) throw new Error(body.error ?? "Could not analyse this photograph.");
       setResult(body as AnalysisResult);
+      setRunState("done");
       setTimeout(() => resultRef.current?.scrollIntoView({ behavior: "smooth", block: "start" }), 80);
     } catch (err) {
+      setRunState("error");
       setError(
         err instanceof Error
           ? err.message
@@ -159,6 +174,17 @@ export function WildlifePhotoPage() {
       setBusyId(null);
     }
   };
+
+  const uploadDisabledReason = offline
+    ? "Local analysis server is offline — launch ARANYA with start_aranya.bat."
+    : detectorReady === false
+      ? "MegaDetector is unavailable — launch ARANYA with start_aranya.bat."
+      : !uploadFile
+        ? "Select a JPG or PNG photograph first."
+        : busyId !== null
+          ? "Another analysis is currently running."
+          : "";
+  const canAnalyseUpload = !uploadDisabledReason;
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-14 lg:px-8">
@@ -231,6 +257,13 @@ export function WildlifePhotoPage() {
           Southwest fauna). Click <strong>Analyse photograph</strong> to run live detection.
         </p>
 
+        {offline ? (
+          <div className="mt-6 rounded-2xl border border-rust/40 bg-rust-soft px-5 py-4 text-sm text-rust">
+            Sample photographs require the local ARANYA server. Double-click{" "}
+            <strong>start_aranya.bat</strong> and open <code>http://127.0.0.1:8000/#/photo</code>.
+          </div>
+        ) : null}
+
         <div className="mt-8 grid gap-6 md:grid-cols-3">
           {samples.map((s) => {
             const meta = PHOTO_META[s.id] ?? {
@@ -240,6 +273,7 @@ export function WildlifePhotoPage() {
               explains: s.description,
             };
             const isBusy = busyId === s.id;
+            const imgBroken = Boolean(imgErrors[s.id]);
             return (
               <article
                 key={s.id}
@@ -247,12 +281,21 @@ export function WildlifePhotoPage() {
               >
                 <div>
                   <div className="relative h-52 overflow-hidden bg-forest-deep">
-                    <img
-                      src={`/api/sample-media?id=${encodeURIComponent(s.id)}`}
-                      alt={meta.title}
-                      className="h-full w-full object-cover"
-                    />
-                    <span className={`absolute left-3 top-3 rounded-full border bg-white/95 px-2.5 py-0.5 text-[11px] font-semibold ${meta.badgeCls}`}>
+                    {imgBroken ? (
+                      <div className="flex h-full flex-col items-center justify-center px-4 text-center text-xs text-sage/85">
+                        <AlertCircle className="mb-2 h-6 w-6 text-amber" aria-hidden="true" />
+                        <span>Could not load sample image from local server.</span>
+                        <span className="mt-1 text-[11px] text-sage/65">Start with start_aranya.bat</span>
+                      </div>
+                    ) : (
+                      <img
+                        src={`/api/sample-media?id=${encodeURIComponent(s.id)}`}
+                        alt={meta.title}
+                        onError={() => setImgErrors((prev) => ({ ...prev, [s.id]: true }))}
+                        className="h-full w-full object-cover"
+                      />
+                    )}
+                    <span className={`absolute left-3 top-3 rounded-full border px-2.5 py-0.5 text-[11px] font-semibold shadow-sm ${meta.badgeCls}`}>
                       {meta.badge}
                     </span>
                   </div>
@@ -266,10 +309,10 @@ export function WildlifePhotoPage() {
                     type="button"
                     disabled={offline || !detectorReady || busyId !== null}
                     onClick={() => void analyseSample(s)}
-                    className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-forest px-4 py-2 text-xs font-semibold text-white hover:bg-moss disabled:opacity-40"
+                    className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-forest px-4 py-2 text-xs font-semibold text-white hover:bg-moss disabled:cursor-not-allowed disabled:bg-sage-border disabled:text-ink-muted"
                   >
                     <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
-                    {isBusy ? "Scanning photo…" : "Analyse photograph"}
+                    {isBusy ? "Analysing…" : "Analyse photograph"}
                   </button>
                 </div>
               </article>
@@ -295,19 +338,24 @@ export function WildlifePhotoPage() {
 
             <label
               htmlFor="photo-upload"
+              onDragOver={(e) => e.preventDefault()}
+              onDrop={(e) => {
+                e.preventDefault();
+                handleChooseFile(e.dataTransfer.files?.[0] ?? null);
+              }}
               className="mt-6 flex cursor-pointer flex-col items-center justify-center rounded-2xl border-2 border-dashed border-sage-border bg-ivory/60 px-6 py-10 text-center transition hover:border-moss hover:bg-sage/40"
             >
               {previewUrl ? (
-                <img src={previewUrl} alt="Selected photograph preview" className="mb-3 max-h-40 rounded-xl object-contain" />
+                <img src={previewUrl} alt="Selected photograph preview" className="mb-3 max-h-48 rounded-xl border border-sage-border object-contain" />
               ) : (
                 <Upload className="h-8 w-8 text-moss" aria-hidden="true" />
               )}
               <span className="text-sm font-semibold text-forest">
-                {uploadFile ? uploadFile.name : "Click to choose a wildlife or camera-trap photograph"}
+                {uploadFile ? uploadFile.name : "Click or drag a wildlife or camera-trap photograph here"}
               </span>
               <span className="mt-1 text-xs text-ink-muted">
                 {uploadFile
-                  ? `${(uploadFile.size / 1024).toFixed(0)} KB · ready to scan`
+                  ? `${(uploadFile.size / 1024).toFixed(0)} KB · selected`
                   : "Daylight and infrared trail-camera photographs both work"}
               </span>
               <input
@@ -315,19 +363,46 @@ export function WildlifePhotoPage() {
                 type="file"
                 accept=".jpg,.jpeg,.png"
                 className="sr-only"
-                onChange={(e) => handleChooseFile(e.target.files?.[0] ?? null)}
+                onChange={(e) => {
+                  handleChooseFile(e.target.files?.[0] ?? null);
+                  e.currentTarget.value = "";
+                }}
               />
             </label>
 
-            <button
-              type="button"
-              disabled={!uploadFile || offline || !detectorReady || busyId !== null}
-              onClick={() => void analyseUpload()}
-              className="mt-5 inline-flex items-center gap-2 rounded-full bg-forest px-6 py-2.5 text-sm font-semibold text-white hover:bg-moss disabled:opacity-40"
-            >
-              <Sparkles className="h-4 w-4" aria-hidden="true" />
-              {busyId === "upload" ? "Scanning photograph…" : "Analyse my photograph"}
-            </button>
+            <div className="mt-5 flex flex-wrap items-center gap-4">
+              <button
+                type="button"
+                disabled={!canAnalyseUpload}
+                onClick={() => void analyseUpload()}
+                className={`inline-flex items-center gap-2 rounded-full px-6 py-2.5 text-sm font-semibold transition ${
+                  canAnalyseUpload
+                    ? "bg-forest text-white shadow-sm hover:bg-moss"
+                    : "cursor-not-allowed border border-sage-border bg-sage text-ink-muted"
+                }`}
+              >
+                <Sparkles className="h-4 w-4" aria-hidden="true" />
+                {busyId === "upload" ? "Analysing…" : "Analyse my photograph"}
+              </button>
+
+              {busyId === "upload" ? (
+                <span className="text-xs font-semibold text-moss" role="status">
+                  Scanning with MegaDetector on this computer…
+                </span>
+              ) : runState === "done" && uploadFile ? (
+                <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-forest">
+                  <CheckCircle2 className="h-4 w-4 text-moss" aria-hidden="true" />
+                  Analysis completed
+                </span>
+              ) : canAnalyseUpload ? (
+                <span className="text-xs font-semibold text-forest">● Ready to analyse</span>
+              ) : uploadDisabledReason ? (
+                <span className="inline-flex items-center gap-1.5 text-xs text-ink-muted">
+                  <AlertCircle className="h-3.5 w-3.5 shrink-0 text-amber" aria-hidden="true" />
+                  {uploadDisabledReason}
+                </span>
+              ) : null}
+            </div>
           </div>
 
           <div className="rounded-2xl border border-sage-border bg-ivory/70 p-6 lg:col-span-5">
