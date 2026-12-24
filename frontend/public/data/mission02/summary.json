@@ -1,0 +1,42 @@
+{
+  "phase": "Phase 6 · final Stage 2 verdicts",
+  "totalRecords": 596,
+  "observations": {
+    "audio": 100,
+    "image": 480
+  },
+  "clusters": 16,
+  "verdictCounts": {
+    "audio": {
+      "known_species": 38,
+      "ambiguous_insufficient_evidence": 60,
+      "noise_or_artefact": 2
+    },
+    "image": {
+      "ambiguous_insufficient_evidence": 480
+    },
+    "clusters": {
+      "ambiguous_insufficient_evidence": 16
+    }
+  },
+  "qualifyingCandidates": 0,
+  "crossModalLinks": 0,
+  "queueCount": 596,
+  "queuePriorities": {
+    "critical": 6,
+    "high": 72,
+    "medium": 478,
+    "low": 40
+  },
+  "audioQuality": {
+    "available": 100
+  },
+  "imageQuality": {
+    "not_available": 475,
+    "available": 5
+  },
+  "audioGeography": "Western Ghats, India",
+  "imageGeography": "CCT20: California and the US Southwest",
+  "datasetLabelsUsedInDecisionLogic": false,
+  "linksAreIndependent": true
+}

@@ -7,13 +7,17 @@ import { MissingPage } from "./pages/MissingPage";
 import { PlaceholderPage } from "./pages/PlaceholderPage";
 import { Mission02Page } from "./pages/Mission02Page";
 import { MISSION02_NAV } from "./theme/tokens";
+import { Mission02OverviewPage } from "./pages/Mission02OverviewPage";
+import { FalsificationPage } from "./pages/FalsificationPage";
 
 export default function App() {
   return (
     <HashRouter>
       <PageShell>
         <Routes>
-          {MISSION02_NAV.map((item) => (
+          <Route path="/mission02" element={<Mission02OverviewPage />} />
+          <Route path="/mission02/falsification" element={<FalsificationPage />} />
+          {MISSION02_NAV.filter((item) => item.path !== "/mission02" && item.path !== "/mission02/falsification").map((item) => (
             <Route key={item.path} path={item.path} element={<Mission02Page path={item.path} />} />
           ))}
           <Route path="/" element={<HomePage />} />
