@@ -5,12 +5,17 @@ import { BiodiversityPage } from "./pages/BiodiversityPage";
 import { HomePage } from "./pages/HomePage";
 import { MissingPage } from "./pages/MissingPage";
 import { PlaceholderPage } from "./pages/PlaceholderPage";
+import { Mission02Page } from "./pages/Mission02Page";
+import { MISSION02_NAV } from "./theme/tokens";
 
 export default function App() {
   return (
     <HashRouter>
       <PageShell>
         <Routes>
+          {MISSION02_NAV.map((item) => (
+            <Route key={item.path} path={item.path} element={<Mission02Page path={item.path} />} />
+          ))}
           <Route path="/" element={<HomePage />} />
           <Route path="/big-picture" element={<BigPicturePage />} />
           <Route path="/missing" element={<MissingPage />} />

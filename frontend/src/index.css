@@ -3,6 +3,12 @@
 @tailwind utilities;
 
 @layer base {
+  :root {
+    color-scheme: light;
+    font-synthesis: none;
+    text-rendering: optimizeLegibility;
+  }
+
   html {
     scroll-behavior: smooth;
     font-size: 16px;
@@ -13,7 +19,11 @@
   }
 
   h1, h2, h3, h4 {
-    @apply font-serif tracking-tight text-forest;
+    @apply font-serif font-normal tracking-tight text-forest;
+  }
+
+  h1 {
+    letter-spacing: -0.035em;
   }
 
   :focus-visible {
@@ -25,12 +35,12 @@
   font-variant-numeric: tabular-nums;
 }
 
-/* Subtle topographic contour motif for hero surface (100% local CSS, zero external assets) */
+/* Quiet, locally rendered canopy surface for the existing Mission 12 hero. */
 .hero-canopy {
-  background-color: #173D31;
+  background-color: #26382A;
   background-image:
-    radial-gradient(ellipse 90% 70% at 82% 24%, rgba(49, 92, 70, 0.55) 0%, rgba(23, 61, 49, 0) 68%),
-    radial-gradient(ellipse 75% 60% at 15% 88%, rgba(211, 163, 74, 0.14) 0%, rgba(23, 61, 49, 0) 62%);
+    radial-gradient(ellipse 90% 70% at 82% 24%, rgba(92, 107, 47, 0.32) 0%, rgba(38, 56, 42, 0) 68%),
+    linear-gradient(115deg, #1A1B17 0%, #26382A 62%, #37452D 100%);
 }
 
 @media (prefers-reduced-motion: reduce) {

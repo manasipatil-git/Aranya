@@ -17,8 +17,7 @@ export function Footer() {
               </span>
             </div>
             <p className="mt-4 max-w-xs text-sm leading-relaxed text-sage/85">
-              Beyond detection. Towards ecological truth. Separating genuine wildlife
-              change from monitoring blind spots for OOTY HACKS 2026.
+              Research interface for biodiversity observation, transparent evidence checks, and careful investigation.
             </p>
           </div>
 
