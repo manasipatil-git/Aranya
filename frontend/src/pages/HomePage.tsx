@@ -103,9 +103,6 @@ export function HomePage() {
                 Explore the Discovery
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </LinkButton>
-              <LinkButton to="/evidence" variant="outline-light">
-                Understand the Mission
-              </LinkButton>
             </div>
           </div>
         </div>
@@ -283,16 +280,6 @@ export function HomePage() {
                 No GPS coordinates are fabricated. The upcoming interactive planner presents
                 an honest schematic regional view derived strictly from supplied site attributes.
               </p>
-              <div className="mt-8">
-                <LinkButton
-                  to="/investigate"
-                  variant="primary"
-                  className="bg-amber text-forest-deep border-amber hover:bg-[#DFB564] hover:border-[#DFB564]"
-                >
-                  Preview Expedition Planning
-                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                </LinkButton>
-              </div>
             </div>
 
             <div className="lg:col-span-5">
@@ -405,12 +392,6 @@ export function HomePage() {
             </DisclosurePanel>
           ) : null}
 
-          <div className="pt-2">
-            <LinkButton to="/evidence" variant="secondary">
-              Explore Scientific Evidence
-              <ArrowRight className="h-4 w-4" aria-hidden="true" />
-            </LinkButton>
-          </div>
         </div>
       </section>
     </div>
