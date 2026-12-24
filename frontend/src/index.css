@@ -1,0 +1,45 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-size: 16px;
+  }
+
+  body {
+    @apply bg-ivory text-ink font-sans leading-relaxed overflow-x-hidden;
+  }
+
+  h1, h2, h3, h4 {
+    @apply font-serif tracking-tight text-forest;
+  }
+
+  :focus-visible {
+    @apply outline-none ring-2 ring-amber ring-offset-2 ring-offset-ivory;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Subtle topographic contour motif for hero surface (100% local CSS, zero external assets) */
+.hero-canopy {
+  background-color: #173D31;
+  background-image:
+    radial-gradient(ellipse 90% 70% at 82% 24%, rgba(49, 92, 70, 0.55) 0%, rgba(23, 61, 49, 0) 68%),
+    radial-gradient(ellipse 75% 60% at 15% 88%, rgba(211, 163, 74, 0.14) 0%, rgba(23, 61, 49, 0) 62%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
