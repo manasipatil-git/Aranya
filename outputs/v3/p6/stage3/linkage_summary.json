@@ -1,0 +1,27 @@
+{
+  "allowed_relationships": [
+    "independent",
+    "related",
+    "corroboration",
+    "co_occurrence",
+    "conflict",
+    "insufficient"
+  ],
+  "audio_with_capture_date": 0,
+  "image_with_capture_timestamp": 480,
+  "n_audio_real_observations": 100,
+  "n_image_real_observations": 480,
+  "real_cross_modal_links_created": 0,
+  "relationship_counts": {
+    "co_occurrence": 0,
+    "conflict": 0,
+    "corroboration": 0,
+    "independent": 1,
+    "insufficient": 0,
+    "related": 0
+  },
+  "shared_verified_stations": [],
+  "stage1_and_stage2_modified": false,
+  "synthetic_records_included": 0,
+  "verdicts_promoted": false
+}

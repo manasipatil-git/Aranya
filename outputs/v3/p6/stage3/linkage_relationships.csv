@@ -1,0 +1,2 @@
+obs_a_id,obs_b_id,modality_a,modality_b,source_dataset_a,source_dataset_b,relationship,is_cross_modal_link,reason,time_delta_seconds,window_seconds,is_synthetic
+DATASET:birdclef-2024:audio,DATASET:cct20:image,audio,image,birdclef-2024,cct20,independent,False,independent_datasets_no_shared_station_or_event_timestamps,,300.0,False

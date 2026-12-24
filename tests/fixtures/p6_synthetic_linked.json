@@ -1,0 +1,298 @@
+{
+  "fixture_purpose": "TEST ONLY — synthetic cross-modal linkage fixtures for Phase 6 Stage 3 unit tests. NEVER enter the real evidence ledger.",
+  "is_synthetic": true,
+  "window_seconds": 300,
+  "cases": [
+    {
+      "case_name": "corroboration_same_species_verified_event",
+      "expected_relationship": "corroboration",
+      "is_synthetic": true,
+      "obs_a": {
+        "observation_id": "AUD:syn:stn1:001",
+        "modality": "audio",
+        "source_dataset": "synthetic_test",
+        "station_id": "SYN-STN-01",
+        "timestamp": "2026-05-10T06:15:00Z",
+        "timestamp_verified": true,
+        "quality_status": "available",
+        "quality_tier": "clean",
+        "quality_technical_status": "ok",
+        "event_confirmed": true,
+        "same_animal_verified": true,
+        "species_evidence": "cervus_elaphus",
+        "is_synthetic": true
+      },
+      "obs_b": {
+        "observation_id": "IMG:syn:stn1:001",
+        "modality": "image",
+        "source_dataset": "synthetic_test",
+        "station_id": "SYN-STN-01",
+        "timestamp": "2026-05-10T06:17:30Z",
+        "timestamp_verified": true,
+        "quality_status": "available",
+        "quality_tier": "good",
+        "quality_technical_status": "ok",
+        "event_confirmed": true,
+        "same_animal_verified": true,
+        "species_evidence": "cervus_elaphus",
+        "is_synthetic": true
+      }
+    },
+    {
+      "case_name": "co_occurrence_bird_and_deer_not_conflict",
+      "expected_relationship": "co_occurrence",
+      "is_synthetic": true,
+      "obs_a": {
+        "observation_id": "AUD:syn:stn1:002",
+        "modality": "audio",
+        "source_dataset": "synthetic_test",
+        "station_id": "SYN-STN-01",
+        "timestamp": "2026-05-10T07:00:00Z",
+        "timestamp_verified": true,
+        "quality_status": "available",
+        "quality_tier": "clean",
+        "quality_technical_status": "ok",
+        "event_confirmed": true,
+        "same_animal_verified": false,
+        "species_evidence": "prinia_socialis",
+        "is_synthetic": true
+      },
+      "obs_b": {
+        "observation_id": "IMG:syn:stn1:002",
+        "modality": "image",
+        "source_dataset": "synthetic_test",
+        "station_id": "SYN-STN-01",
+        "timestamp": "2026-05-10T07:01:20Z",
+        "timestamp_verified": true,
+        "quality_status": "available",
+        "quality_tier": "good",
+        "quality_technical_status": "ok",
+        "event_confirmed": true,
+        "same_animal_verified": false,
+        "species_evidence": "odocoileus_hemionus",
+        "is_synthetic": true
+      }
+    },
+    {
+      "case_name": "conflict_same_animal_verified_different_species",
+      "expected_relationship": "conflict",
+      "is_synthetic": true,
+      "obs_a": {
+        "observation_id": "AUD:syn:stn2:003",
+        "modality": "audio",
+        "source_dataset": "synthetic_test",
+        "station_id": "SYN-STN-02",
+        "timestamp": "2026-05-10T08:00:00Z",
+        "timestamp_verified": true,
+        "quality_status": "available",
+        "quality_tier": "clean",
+        "quality_technical_status": "ok",
+        "event_confirmed": true,
+        "same_animal_verified": true,
+        "species_evidence": "canis_latrans",
+        "is_synthetic": true
+      },
+      "obs_b": {
+        "observation_id": "IMG:syn:stn2:003",
+        "modality": "image",
+        "source_dataset": "synthetic_test",
+        "station_id": "SYN-STN-02",
+        "timestamp": "2026-05-10T08:00:10Z",
+        "timestamp_verified": true,
+        "quality_status": "available",
+        "quality_tier": "good",
+        "quality_technical_status": "ok",
+        "event_confirmed": true,
+        "same_animal_verified": true,
+        "species_evidence": "lynx_rufus",
+        "is_synthetic": true
+      }
+    },
+    {
+      "case_name": "related_unconfirmed_event_same_window",
+      "expected_relationship": "related",
+      "is_synthetic": true,
+      "obs_a": {
+        "observation_id": "AUD:syn:stn3:004",
+        "modality": "audio",
+        "source_dataset": "synthetic_test",
+        "station_id": "SYN-STN-03",
+        "timestamp": "2026-05-10T09:00:00Z",
+        "timestamp_verified": true,
+        "quality_status": "available",
+        "quality_tier": "clean",
+        "quality_technical_status": "ok",
+        "event_confirmed": false,
+        "species_evidence": "bird_a",
+        "is_synthetic": true
+      },
+      "obs_b": {
+        "observation_id": "IMG:syn:stn3:004",
+        "modality": "image",
+        "source_dataset": "synthetic_test",
+        "station_id": "SYN-STN-03",
+        "timestamp": "2026-05-10T09:02:00Z",
+        "timestamp_verified": true,
+        "quality_status": "available",
+        "quality_tier": "good",
+        "quality_technical_status": "ok",
+        "event_confirmed": false,
+        "species_evidence": "bird_a",
+        "is_synthetic": true
+      }
+    },
+    {
+      "case_name": "boundary_exact_300s_inside_window",
+      "expected_relationship": "corroboration",
+      "is_synthetic": true,
+      "obs_a": {
+        "observation_id": "AUD:syn:stn4:005",
+        "modality": "audio",
+        "source_dataset": "synthetic_test",
+        "station_id": "SYN-STN-04",
+        "timestamp": "2026-05-10T10:00:00Z",
+        "timestamp_verified": true,
+        "quality_status": "available",
+        "quality_tier": "clean",
+        "quality_technical_status": "ok",
+        "event_confirmed": true,
+        "species_evidence": "species_x",
+        "is_synthetic": true
+      },
+      "obs_b": {
+        "observation_id": "IMG:syn:stn4:005",
+        "modality": "image",
+        "source_dataset": "synthetic_test",
+        "station_id": "SYN-STN-04",
+        "timestamp": "2026-05-10T10:05:00Z",
+        "timestamp_verified": true,
+        "quality_status": "available",
+        "quality_tier": "good",
+        "quality_technical_status": "ok",
+        "event_confirmed": true,
+        "species_evidence": "species_x",
+        "is_synthetic": true
+      }
+    },
+    {
+      "case_name": "boundary_301s_outside_window_independent",
+      "expected_relationship": "independent",
+      "is_synthetic": true,
+      "obs_a": {
+        "observation_id": "AUD:syn:stn4:006",
+        "modality": "audio",
+        "source_dataset": "synthetic_test",
+        "station_id": "SYN-STN-04",
+        "timestamp": "2026-05-10T10:00:00Z",
+        "timestamp_verified": true,
+        "quality_status": "available",
+        "quality_tier": "clean",
+        "quality_technical_status": "ok",
+        "event_confirmed": true,
+        "species_evidence": "species_x",
+        "is_synthetic": true
+      },
+      "obs_b": {
+        "observation_id": "IMG:syn:stn4:006",
+        "modality": "image",
+        "source_dataset": "synthetic_test",
+        "station_id": "SYN-STN-04",
+        "timestamp": "2026-05-10T10:05:01Z",
+        "timestamp_verified": true,
+        "quality_status": "available",
+        "quality_tier": "good",
+        "quality_technical_status": "ok",
+        "event_confirmed": true,
+        "species_evidence": "species_x",
+        "is_synthetic": true
+      }
+    },
+    {
+      "case_name": "insufficient_missing_station_id",
+      "expected_relationship": "insufficient",
+      "is_synthetic": true,
+      "obs_a": {
+        "observation_id": "AUD:syn:nostn:007",
+        "modality": "audio",
+        "source_dataset": "synthetic_test",
+        "station_id": "",
+        "timestamp": "2026-05-10T11:00:00Z",
+        "timestamp_verified": true,
+        "quality_status": "available",
+        "quality_tier": "clean",
+        "quality_technical_status": "ok",
+        "is_synthetic": true
+      },
+      "obs_b": {
+        "observation_id": "IMG:syn:nostn:007",
+        "modality": "image",
+        "source_dataset": "synthetic_test",
+        "station_id": "",
+        "timestamp": "2026-05-10T11:01:00Z",
+        "timestamp_verified": true,
+        "quality_status": "available",
+        "quality_tier": "good",
+        "quality_technical_status": "ok",
+        "is_synthetic": true
+      }
+    },
+    {
+      "case_name": "insufficient_missing_timestamp",
+      "expected_relationship": "insufficient",
+      "is_synthetic": true,
+      "obs_a": {
+        "observation_id": "AUD:syn:nots:008",
+        "modality": "audio",
+        "source_dataset": "synthetic_test",
+        "station_id": "SYN-STN-05",
+        "timestamp": "",
+        "timestamp_verified": false,
+        "quality_status": "available",
+        "quality_tier": "clean",
+        "quality_technical_status": "ok",
+        "is_synthetic": true
+      },
+      "obs_b": {
+        "observation_id": "IMG:syn:nots:008",
+        "modality": "image",
+        "source_dataset": "synthetic_test",
+        "station_id": "SYN-STN-05",
+        "timestamp": "2026-05-10T12:01:00Z",
+        "timestamp_verified": true,
+        "quality_status": "available",
+        "quality_tier": "good",
+        "quality_technical_status": "ok",
+        "is_synthetic": true
+      }
+    },
+    {
+      "case_name": "insufficient_unverified_timestamp",
+      "expected_relationship": "insufficient",
+      "is_synthetic": true,
+      "obs_a": {
+        "observation_id": "AUD:syn:unvts:009",
+        "modality": "audio",
+        "source_dataset": "synthetic_test",
+        "station_id": "SYN-STN-06",
+        "timestamp": "2026-05-10T13:00:00Z",
+        "timestamp_verified": false,
+        "quality_status": "available",
+        "quality_tier": "clean",
+        "quality_technical_status": "ok",
+        "is_synthetic": true
+      },
+      "obs_b": {
+        "observation_id": "IMG:syn:unvts:009",
+        "modality": "image",
+        "source_dataset": "synthetic_test",
+        "station_id": "SYN-STN-06",
+        "timestamp": "2026-05-10T13:00:30Z",
+        "timestamp_verified": true,
+        "quality_status": "available",
+        "quality_tier": "good",
+        "quality_technical_status": "ok",
+        "is_synthetic": true
+      }
+    }
+  ]
+}
