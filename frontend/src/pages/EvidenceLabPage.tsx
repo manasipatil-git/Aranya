@@ -185,7 +185,7 @@ export function EvidenceLabPage() {
 
       {offline ? (
         <p role="alert" className="mt-6 border border-rust/40 bg-rust-soft p-4 text-sm text-rust">
-          The analysis server isn't running. Start it with <code>python scripts/run_evidence_lab.py</code> and open the address it prints.
+          The analysis server isn't running. Close any old window and double-click <code>start_aranya.bat</code> (or run <code>.venv\Scripts\python.exe scripts\run_evidence_lab.py</code>).
         </p>
       ) : status ? (
         <div className="mt-5 grid gap-3 md:grid-cols-3">

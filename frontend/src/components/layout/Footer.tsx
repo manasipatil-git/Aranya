@@ -5,7 +5,7 @@ import { MISSION02_NAV, MISSION12_NAV } from "../../theme/tokens";
 type FooterMode = "live" | "mission02" | "mission12";
 
 function resolveFooterMode(pathname: string): FooterMode {
-  if (pathname === "/lab") return "live";
+  if (pathname === "/lab" || pathname === "/audio" || pathname === "/photo") return "live";
   if (pathname === "/mission02" || pathname.startsWith("/mission02/")) return "mission02";
   return "mission12";
 }

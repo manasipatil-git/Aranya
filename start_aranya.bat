@@ -1,0 +1,31 @@
+@echo off
+setlocal
+cd /d "%~dp0"
+
+set "VENV_PY=%~dp0.venv\Scripts\python.exe"
+if not exist "%VENV_PY%" (
+  echo ARANYA could not find its local Python environment at .venv\Scripts\python.exe
+  echo Please follow the setup instructions in README.md to create .venv first.
+  pause
+  exit /b 1
+)
+
+if not exist "%~dp0frontend\dist\index.html" (
+  echo The web interface has not been built yet. Building frontend now...
+  pushd "%~dp0frontend"
+  call npm run build
+  popd
+)
+
+echo.
+echo ============================================================
+echo   ARANYA - Wildlife Discovery ^& Conservation Intelligence
+echo   Starting local server at http://127.0.0.1:8000/
+echo   Using verified project environment: .venv
+echo   Close this window or press Ctrl+C to stop.
+echo ============================================================
+echo.
+
+start "" "http://127.0.0.1:8000/"
+"%VENV_PY%" "%~dp0scripts\run_evidence_lab.py" --port 8000
+pause

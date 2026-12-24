@@ -35,6 +35,12 @@ const Mission02Page = lazy(() =>
 const EvidenceLabPage = lazy(() =>
   import("./pages/EvidenceLabPage").then((m) => ({ default: m.EvidenceLabPage })),
 );
+const BirdAudioPage = lazy(() =>
+  import("./pages/BirdAudioPage").then((m) => ({ default: m.BirdAudioPage })),
+);
+const WildlifePhotoPage = lazy(() =>
+  import("./pages/WildlifePhotoPage").then((m) => ({ default: m.WildlifePhotoPage })),
+);
 
 function RouteFallback() {
   return (
@@ -50,6 +56,8 @@ export default function App() {
       <PageShell>
         <Suspense fallback={<RouteFallback />}>
           <Routes>
+            <Route path="/audio" element={<BirdAudioPage />} />
+            <Route path="/photo" element={<WildlifePhotoPage />} />
             <Route path="/lab" element={<EvidenceLabPage />} />
             <Route path="/mission02" element={<Mission02OverviewPage />} />
             <Route path="/mission02/falsification" element={<FalsificationPage />} />

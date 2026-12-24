@@ -30,9 +30,11 @@ export interface NavItem {
 }
 
 export const MISSION02_NAV: readonly NavItem[] = [
-  { label: "Overview", shortLabel: "Overview", path: "/mission02", description: "Current Mission 02 findings and system status." },
-  { label: "Falsification engine", shortLabel: "Falsification", path: "/mission02/falsification", description: "Evidence checks and current verdicts." },
-  { label: "Evidence Lab · live", shortLabel: "Lab", path: "/lab", description: "Analyse a new recording or photo on this computer." },
+  { label: "Bird Audio Check", shortLabel: "Bird Audio", path: "/audio", description: "Listen to samples or upload a bird recording." },
+  { label: "Wildlife Photo Check", shortLabel: "Photos", path: "/photo", description: "Spot animals, people, or vehicles in camera-trap photos." },
+  { label: "Overview & Archive", shortLabel: "Archive", path: "/mission02", description: "Saved Mission 02 findings and system status." },
+  { label: "Falsification Engine", shortLabel: "Falsification", path: "/mission02/falsification", description: "Ordered evidence checks and verdicts." },
+  { label: "Full Evidence Lab", shortLabel: "Lab", path: "/lab", description: "Advanced lab with batch discovery." },
 ] as const;
 
 export const MISSION12_NAV: readonly NavItem[] = [

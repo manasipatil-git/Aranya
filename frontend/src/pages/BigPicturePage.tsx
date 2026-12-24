@@ -93,13 +93,16 @@ export function BigPicturePage() {
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.35 }}
       >
-        <StatusBadge label="Section B · Regional Biodiversity Trends" tone="sage" />
+        <StatusBadge label="Mission 12 · Wildlife Population Investigation" tone="amber" />
+        <div className="mt-4 rounded-2xl border border-amber/55 bg-amber-soft px-5 py-3.5 text-xs font-semibold uppercase tracking-[0.08em] text-[#5B4112] sm:text-sm">
+          SYNTHETIC DEMONSTRATION DATA — NOT REAL FIELD OBSERVATIONS.
+        </div>
         <h1 className="mt-5 font-serif text-4xl font-semibold leading-tight text-forest sm:text-5xl">
-          WHAT IS REALLY HAPPENING IN OUR FORESTS?
+          Has wildlife disappeared, or have we stopped detecting it properly?
         </h1>
         <p className="mt-4 max-w-3xl text-lg leading-relaxed text-ink-muted">
-          Monitoring records tell us what was detected. They do not always tell us what
-          remains in nature.
+          Monitoring records tell us what was detected — not always what remains in nature. Compare
+          apparent reports, habitat/monitoring shifts, and ARANYA&apos;s adjusted estimates below.
         </p>
       </motion.div>
 

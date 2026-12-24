@@ -1,14 +1,17 @@
 """Serve the ARANYA web app and its live-analysis API on this computer only.
 
-    cd frontend && npm ci && npm run build && cd ..
-    python scripts/run_evidence_lab.py        ->  http://127.0.0.1:8000/#/lab
+    Windows (recommended):  start_aranya.bat
+    Command line:           .venv\\Scripts\\python.exe scripts\\run_evidence_lab.py
 """
 
 from __future__ import annotations
 
 import argparse
+import importlib.util
 import json
 import mimetypes
+import os
+import subprocess
 import sys
 import tempfile
 import threading
@@ -20,6 +23,32 @@ from urllib.parse import parse_qs, urlparse
 REPO = Path(__file__).resolve().parents[1]
 if str(REPO) not in sys.path:
     sys.path.insert(0, str(REPO))
+
+
+def _maybe_reexec_venv() -> None:
+    """If launched with system Python lacking birdnet/ultralytics, hand off to .venv."""
+    if os.environ.get("ARANYA_NO_REEXEC") == "1":
+        return
+    missing = [p for p in ("birdnet", "ultralytics") if importlib.util.find_spec(p) is None]
+    if not missing:
+        return
+    venv_py = REPO / ".venv" / "Scripts" / "python.exe"
+    if not venv_py.is_file():
+        return
+    try:
+        if Path(sys.executable).resolve() == venv_py.resolve():
+            return
+    except OSError:
+        return
+    print("ARANYA noticed you started with system Python (missing:", ", ".join(missing) + ").")
+    print("Automatically switching to the verified project environment (.venv)...")
+    env = os.environ.copy()
+    env["ARANYA_NO_REEXEC"] = "1"
+    raise SystemExit(subprocess.call([str(venv_py), str(Path(__file__).resolve()), *sys.argv[1:]], env=env))
+
+
+if __name__ == "__main__":
+    _maybe_reexec_venv()
 
 from src.live import batch, engine  # noqa: E402
 
@@ -49,17 +78,62 @@ class Handler(SimpleHTTPRequestHandler):
     def _local_host(self) -> bool:
         return self.headers.get("Host", "").split(":")[0] in ("127.0.0.1", "localhost")
 
+    def _friendly_error(self, exc: Exception) -> str:
+        text = str(exc)
+        low = text.lower()
+        if "no module named" in low or "could not be loaded" in low:
+            return (
+                "The required wildlife model is not available in the current Python environment. "
+                "Please close this server and launch ARANYA with start_aranya.bat (or .venv\\Scripts\\python.exe)."
+            )
+        if "bioclip" in low or "ram" in low or "memory" in low:
+            return (
+                "Photo species matching requires more free memory than this computer currently has available. "
+                "Wildlife detection (finding animals, people, or vehicles) still works live."
+            )
+        if "limit is" in low or "megapixels" in low:
+            return text
+        return "ARANYA could not read this file. Please choose a valid WAV, FLAC, OGG, MP3 recording or JPG/PNG photograph."
+
     def do_GET(self):  # noqa: N802
         if not self._local_host():
             return self._json(403, {"error": "local access only"})
-        route = urlparse(self.path).path
+        url = urlparse(self.path)
+        route = url.path
         if route == "/api/status":
             return self._json(200, engine.model_status())
         if route == "/api/samples":
             return self._json(200, {"samples": engine.list_demo_samples(), "mode": "live"})
+        if route == "/api/sample-media":
+            return self._serve_sample_media(parse_qs(url.query).get("id", [""])[0])
         if route == "/api/session":
             return self._json(200, SESSION)
         return super().do_GET()
+
+    def _serve_sample_media(self, sample_id: str) -> None:
+        if not sample_id:
+            return self._json(400, {"error": "Missing sample id."})
+        try:
+            path, _ = engine.resolve_demo_sample(sample_id)
+        except KeyError:
+            return self._json(404, {"error": "Sample not found."})
+        mime_map = {
+            ".ogg": "audio/ogg",
+            ".wav": "audio/wav",
+            ".flac": "audio/flac",
+            ".mp3": "audio/mpeg",
+            ".jpg": "image/jpeg",
+            ".jpeg": "image/jpeg",
+            ".png": "image/png",
+        }
+        ctype = mime_map.get(path.suffix.lower(), "application/octet-stream")
+        body = path.read_bytes()
+        self.send_response(200)
+        self.send_header("Content-Type", ctype)
+        self.send_header("Content-Length", str(len(body)))
+        self.send_header("Cache-Control", "private, max-age=300")
+        self.end_headers()
+        self.wfile.write(body)
 
     def _record(self, result: dict) -> dict:
         RESULTS[result["id"]] = result
@@ -92,10 +166,11 @@ class Handler(SimpleHTTPRequestHandler):
                 path.write_bytes(data)
                 result = engine.analyse(path, data, name)
         except engine.ModelUnavailable as exc:
-            return self._json(503, {"error": str(exc)})
+            self.log_message("model unavailable: %r", exc)
+            return self._json(503, {"error": self._friendly_error(exc)})
         except Exception as exc:  # unreadable or corrupt upload
             self.log_message("analysis failed: %r", exc)
-            return self._json(422, {"error": f"Could not analyse this file: {exc}"})
+            return self._json(422, {"error": self._friendly_error(exc)})
         return self._json(200, self._record(result))
 
     def _analyze_sample(self):
@@ -114,10 +189,11 @@ class Handler(SimpleHTTPRequestHandler):
             with LOCK:
                 result = engine.analyse(path, data, Path(rel_name).name)
         except engine.ModelUnavailable as exc:
-            return self._json(503, {"error": str(exc)})
+            self.log_message("sample model unavailable: %r", exc)
+            return self._json(503, {"error": self._friendly_error(exc)})
         except Exception as exc:
             self.log_message("sample analysis failed: %r", exc)
-            return self._json(422, {"error": f"Could not analyse sample: {exc}"})
+            return self._json(422, {"error": self._friendly_error(exc)})
         return self._json(200, self._record(result))
 
     def _cluster(self):
@@ -141,7 +217,11 @@ def main() -> None:
     mimetypes.add_type("application/javascript", ".js")  # some Windows registries get this wrong
     if not (DIST / "index.html").is_file():
         sys.exit("Web app not built. Run:  cd frontend && npm ci && npm run build")
-    print(f"ARANYA Evidence Lab: http://127.0.0.1:{args.port}/#/lab")
+    print(f"ARANYA platform ready: http://127.0.0.1:{args.port}/")
+    print(f"  Bird Audio:     http://127.0.0.1:{args.port}/#/audio")
+    print(f"  Wildlife Photo: http://127.0.0.1:{args.port}/#/photo")
+    print(f"  Full Lab:       http://127.0.0.1:{args.port}/#/lab")
+    print(f"  Python env:     {sys.executable}")
     for key, value in engine.model_status().items():
         print(f"  {value['model']:<22} {'ready' if value['ready'] else 'NOT INSTALLED'}")
     ThreadingHTTPServer(("127.0.0.1", args.port), Handler).serve_forever()

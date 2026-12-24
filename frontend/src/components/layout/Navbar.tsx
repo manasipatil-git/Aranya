@@ -40,15 +40,27 @@ export function Navbar() {
 
           <nav aria-label="Primary navigation" className="hidden items-center gap-1 lg:flex">
             <NavLink
-              to="/lab"
-              className={({ isActive }) => `mr-2 rounded-full border px-3 py-1 font-mono text-[11px] uppercase tracking-[0.1em] ${isActive ? "border-forest bg-forest text-white" : "border-moss/50 bg-moss/10 text-forest hover:bg-moss/20"}`}
+              to="/audio"
+              className={({ isActive }) => `rounded-full px-3.5 py-1.5 text-xs font-semibold transition ${isActive ? "bg-forest text-white" : "text-forest hover:bg-sage"}`}
             >
-              Evidence Lab · Live
+              Bird Audio
+            </NavLink>
+            <NavLink
+              to="/photo"
+              className={({ isActive }) => `rounded-full px-3.5 py-1.5 text-xs font-semibold transition ${isActive ? "bg-forest text-white" : "text-forest hover:bg-sage"}`}
+            >
+              Photos
+            </NavLink>
+            <NavLink
+              to="/big-picture"
+              className={({ isActive }) => `mr-2 rounded-full border px-3.5 py-1.5 text-xs font-semibold transition ${isActive ? "border-amber bg-amber text-forest-deep" : "border-amber/50 bg-amber-soft/70 text-[#5B4112] hover:bg-amber-soft"}`}
+            >
+              Population · Synthetic
             </NavLink>
             <span className="mx-1 h-1 w-1 rounded-full bg-moss" aria-hidden="true" />
-            <NavigationGroup label="Mission 02" items={MISSION02_NAV} />
-            <span className="mx-2 h-1 w-1 rounded-full bg-ink-muted/55" aria-hidden="true" />
-            <NavigationGroup label="Mission 12 · synthetic" items={MISSION12_NAV} />
+            <NavigationGroup label="Archive & Lab" items={MISSION02_NAV} />
+            <span className="mx-1 h-1 w-1 rounded-full bg-ink-muted/55" aria-hidden="true" />
+            <NavigationGroup label="Mission 12" items={MISSION12_NAV} />
           </nav>
 
           <button
