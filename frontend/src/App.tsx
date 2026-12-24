@@ -9,6 +9,7 @@ import { Mission02Page } from "./pages/Mission02Page";
 import { MISSION02_NAV } from "./theme/tokens";
 import { Mission02OverviewPage } from "./pages/Mission02OverviewPage";
 import { FalsificationPage } from "./pages/FalsificationPage";
+import { InvestigatePage } from "./pages/InvestigatePage";
 import { EvidenceLabPage } from "./pages/EvidenceLabPage";
 
 export default function App() {
@@ -26,23 +27,7 @@ export default function App() {
           <Route path="/big-picture" element={<BigPicturePage />} />
           <Route path="/missing" element={<MissingPage />} />
           <Route path="/biodiversity" element={<BiodiversityPage />} />
-          <Route
-            path="/investigate"
-            element={
-              <PlaceholderPage
-                eyebrow="Section E · Field-Verification Planning"
-                title="Where Should We Investigate?"
-                purpose="Present the resource-constrained 30-unit field-verification plan with an honest schematic regional layout and plain-language site priorities."
-                plannedFeatures={[
-                  "Separate operational BLIND and validation CAL tabs",
-                  "Schematic regional layout (no fabricated GPS map)",
-                  "Site-level priority, cost, and rationale panel",
-                  "Baseline strategy comparison & robustness checks",
-                ]}
-                scientificNote="GPS coordinates are not supplied in the dataset. BLIND and CAL are alternative 30-unit plans and will never be combined into 60 units."
-              />
-            }
-          />
+          <Route path="/investigate" element={<InvestigatePage />} />
           <Route
             path="/evidence"
             element={

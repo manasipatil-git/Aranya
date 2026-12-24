@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from "react";
+import { BatchPanel } from "../components/lab/BatchPanel";
 
 type Check = { name: string; status: string; detail: string };
 type Detection = { category?: string; label?: string; scientific?: string; confidence: number; start?: number; end?: number; box?: [number, number, number, number] };
@@ -186,6 +187,8 @@ export function EvidenceLabPage() {
           </div>
         </div>
       ) : null}
+
+      <BatchPanel onDone={refresh} />
 
       {queue.length ? (
         <section className={`mt-6 ${panel}`}>

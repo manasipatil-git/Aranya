@@ -40,6 +40,7 @@ export const MISSION12_NAV: readonly NavItem[] = [
   { label: "The Big Picture", shortLabel: "Big Picture", path: "/big-picture", description: "Regional biodiversity and true vs naive trends." },
   { label: "What Are We Missing?", shortLabel: "Missing?", path: "/missing", description: "Missed detections, blind spots, and monitoring sensitivity." },
   { label: "Hidden Biodiversity", shortLabel: "Species", path: "/biodiversity", description: "Species-level exploration and the Ghost Ledger." },
+  { label: "Where To Investigate", shortLabel: "Expedition", path: "/investigate", description: "The 30-unit field-verification plan." },
 ] as const;
 
 /** Kept for existing Mission 12 page consumers. */

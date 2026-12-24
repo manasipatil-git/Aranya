@@ -261,6 +261,7 @@ def analyse_audio(path: Path, data: bytes, filename: str) -> dict[str, Any]:
         detections, vector, n_segments = run_audio_model(path)
         if n_segments:
             scores = score_queries_label_free(vector[None, :], _bank("audio"))[0]
+            result["_vector"] = vector
         top = max(detections, key=lambda d: d["confidence"], default=None)
         result["checks"].append(_check(
             "BirdNET classifier", "detections" if top else "nothing above 0.05",
@@ -297,6 +298,19 @@ def analyse_audio(path: Path, data: bytes, filename: str) -> dict[str, Any]:
     return _finalise(result, row)
 
 
+def best_animal(detections: list[dict[str, Any]], width: int, height: int) -> dict[str, Any] | None:
+    """Clamp boxes in place and pick the crop exactly as the reference bank was built."""
+    for d in detections:
+        x1, y1, x2, y2 = d.pop("xyxy")
+        x1, x2 = (max(0, min(width, int(round(v)))) for v in (x1, x2))
+        y1, y2 = (max(0, min(height, int(round(v)))) for v in (y1, y2))
+        d["pixels"] = [x1, y1, x2, y2]
+        d["box"] = [x1 / width, y1 / height, (x2 - x1) / width, (y2 - y1) / height]
+    animals = [d for d in detections if d["category"] == "animal"
+               and d["pixels"][2] - d["pixels"][0] >= MIN_CROP_PX and d["pixels"][3] - d["pixels"][1] >= MIN_CROP_PX]
+    return max(animals, key=lambda d: d["confidence"], default=None)
+
+
 def analyse_image(path: Path, data: bytes, filename: str) -> dict[str, Any]:
     started = time.perf_counter()
     result = _base(data, filename, "image")
@@ -311,16 +325,8 @@ def analyse_image(path: Path, data: bytes, filename: str) -> dict[str, Any]:
     result["preview_png"] = _png_b64(np.asarray(preview))
 
     detections = run_detector(image)
-    for d in detections:
-        x1, y1, x2, y2 = d.pop("xyxy")
-        x1, x2 = (max(0, min(width, int(round(v)))) for v in (x1, x2))
-        y1, y2 = (max(0, min(height, int(round(v)))) for v in (y1, y2))
-        d["pixels"] = [x1, y1, x2, y2]
-        d["box"] = [x1 / width, y1 / height, (x2 - x1) / width, (y2 - y1) / height]
+    best = best_animal(detections, width, height)
     result["detections"] = detections
-    animals = [d for d in detections if d["category"] == "animal"
-               and d["pixels"][2] - d["pixels"][0] >= MIN_CROP_PX and d["pixels"][3] - d["pixels"][1] >= MIN_CROP_PX]
-    best = max(animals, key=lambda d: d["confidence"], default=None)
     result["checks"].append(_check(
         "MegaDetector", f"{len(detections)} box(es)",
         ", ".join(f"{d['category']} {d['confidence']:.2f}" for d in detections) or "no box above 0.20"))
@@ -339,6 +345,7 @@ def analyse_image(path: Path, data: bytes, filename: str) -> dict[str, Any]:
         try:
             vector = run_image_encoder(image.crop(best["pixels"]))
             scores = score_queries_label_free(vector[None, :], _bank("image"))[0]
+            result["_vector"] = vector
         except ModelUnavailable as exc:
             result["notes"].append(f"{exc}. Detection ran; species comparison did not.")
     tech = "ok"

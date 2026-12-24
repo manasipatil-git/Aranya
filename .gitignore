@@ -47,3 +47,6 @@ data/ghost/
 # OS junk
 .DS_Store
 Thumbs.db
+
+# Live Evidence Lab verification output
+outputs/live/

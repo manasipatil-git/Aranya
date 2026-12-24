@@ -11,7 +11,7 @@ import soundfile as sf
 from PIL import Image
 
 from scripts import run_evidence_lab as lab
-from src.live import engine
+from src.live import batch, engine
 
 
 def _wav(tmp_path, samples, name="clip.wav"):
@@ -106,3 +106,40 @@ def test_independence_warning_follows_the_split(split, warned):
     rows = engine.pd.read_csv(engine.REPO / "data/v2/audio_manifest.csv")
     name = rows[rows["split"] == split]["filename"].iloc[0]
     assert bool(engine._base(b"x", name, "audio")["notes"]) is warned
+
+
+def _held_out(codes, per_code=6):
+    """Real BirdNET fingerprints (saved by the team) of species the bank never learned."""
+    from scripts.verify_live_models import saved
+    from src.falsification_engine.open_set_v2 import score_queries_label_free
+
+    manifest = engine.pd.read_csv(engine.REPO / "data/v2/audio_manifest.csv")
+    stored, bank, (name, threshold) = saved("audio"), engine._bank("audio"), engine._threshold("audio")
+    items = []
+    for code in codes:
+        part = manifest[(manifest["split"] == "held_out_test") & (manifest["primary_label"] == code)].head(per_code)
+        for row in part.itertuples():
+            vector = stored[row.observation_id]
+            score = score_queries_label_free(vector[None, :], bank)[0]
+            items.append(({"id": row.observation_id, "filename": row.filename, "modality": "audio", "_vector": vector,
+                           "reference_match": {"inside_bank": bool(score[name] >= threshold)},
+                           "quality": {"technical_status": "ok"}}, row.session_group_id))
+    return items
+
+
+def test_unfamiliar_recordings_group_by_sound():
+    report = batch.cluster_batch(_held_out(["grejun2", "indpit1"]))
+    species = [{name.split("/")[0] for name in g["files"]} for g in report["groups"]]
+    assert sorted(map(tuple, species)) == [("grejun2",), ("indpit1",)]
+    assert {g["verdict"] for g in report["groups"]} == {"candidate_biological_pattern"}
+
+
+def test_one_recording_session_is_never_a_candidate():
+    report = batch.cluster_batch([(result, "same-morning") for result, _ in _held_out(["grejun2", "indpit1"])])
+    assert report["groups"] and {g["verdict"] for g in report["groups"]} == {"ambiguous_insufficient_evidence"}
+
+
+def test_resubmitted_and_tiny_batches_do_not_count():
+    items = _held_out(["grejun2"], per_code=2)
+    report = batch.cluster_batch(items + items)
+    assert not report["groups"] and len(report["excluded"]) == 2

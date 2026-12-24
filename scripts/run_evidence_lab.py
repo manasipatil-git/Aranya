@@ -21,12 +21,13 @@ REPO = Path(__file__).resolve().parents[1]
 if str(REPO) not in sys.path:
     sys.path.insert(0, str(REPO))
 
-from src.live import engine  # noqa: E402
+from src.live import batch, engine  # noqa: E402
 
 DIST = REPO / "frontend" / "dist"
 MAX_BYTES = 60 * 1024 * 1024
 LOCK = threading.Lock()  # one inference at a time on a laptop CPU
 SESSION: list[dict] = []  # in memory only: live results never enter the frozen evidence ledger
+RESULTS: dict[str, dict] = {}  # id -> full result incl. fingerprint, for batch clustering
 
 
 class Handler(SimpleHTTPRequestHandler):
@@ -61,8 +62,10 @@ class Handler(SimpleHTTPRequestHandler):
     def do_POST(self):  # noqa: N802
         url = urlparse(self.path)
         # The custom header stops other websites from posting files to this server.
-        if not self._local_host() or self.headers.get("X-Aranya") != "lab" or url.path != "/api/analyze":
+        if not self._local_host() or self.headers.get("X-Aranya") != "lab" or url.path not in ("/api/analyze", "/api/cluster"):
             return self._json(403, {"error": "request refused"})
+        if url.path == "/api/cluster":
+            return self._cluster()
         name = Path(parse_qs(url.query).get("filename", [""])[0]).name
         suffix = Path(name).suffix.lower()
         length = int(self.headers.get("Content-Length") or 0)
@@ -81,10 +84,24 @@ class Handler(SimpleHTTPRequestHandler):
         except Exception as exc:  # unreadable or corrupt upload
             self.log_message("analysis failed: %r", exc)
             return self._json(422, {"error": f"Could not analyse this file: {exc}"})
+        RESULTS[result["id"]] = result
         SESSION[:] = [s for s in SESSION if s["id"] != result["id"]]
         SESSION.append({k: result[k] for k in ("id", "filename", "modality", "verdict", "priority", "next_action")}
                        | {"at": datetime.now(timezone.utc).isoformat(timespec="seconds")})
-        return self._json(200, result)
+        return self._json(200, {k: v for k, v in result.items() if not k.startswith("_")})
+
+    def _cluster(self):
+        try:
+            length = int(self.headers.get("Content-Length") or 0)
+            if not 0 < length <= 200_000:
+                raise ValueError("request too large")
+            items = json.loads(self.rfile.read(length))["items"]
+            picked = [(RESULTS[i["id"]], str(i.get("session", ""))) for i in items]
+            with LOCK:
+                report = batch.cluster_batch(picked)
+        except (KeyError, ValueError, TypeError) as exc:
+            return self._json(422, {"error": f"Could not cluster this batch: {exc}"})
+        return self._json(200, report)
 
 
 def main() -> None:

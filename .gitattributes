@@ -1,2 +1,38 @@
 # Preserve exact byte-for-byte SHA-256 checksums for frozen Person 1 backup across OSes
 backups/person1_audio_completed/** -text
+
+# Recorded SHA-256 values for these files were computed from Windows (CRLF) checkouts.
+# Check them out the same way on every OS so the integrity tests compare like with like.
+data/v2/audio_manifest.csv text eol=crlf
+data/v2/image_manifest.csv text eol=crlf
+outputs/ghost/baseline_results.csv text eol=crlf
+outputs/ghost/data_inventory.csv text eol=crlf
+outputs/ghost/dynamic_model_cv_results.csv text eol=crlf
+outputs/ghost/dynamic_model_parameters.csv text eol=crlf
+outputs/ghost/false_positive_model_results.csv text eol=crlf
+outputs/ghost/firmware_confounding_analysis.csv text eol=crlf
+outputs/ghost/ghost_expedition_baseline_comparison.csv text eol=crlf
+outputs/ghost/ghost_expedition_plan.csv text eol=crlf
+outputs/ghost/ghost_expedition_sensitivity.csv text eol=crlf
+outputs/ghost/ghost_expedition_site_scores.csv text eol=crlf
+outputs/ghost/ghost_ledger_blind.csv text eol=crlf
+outputs/ghost/ghost_ledger_cal.csv text eol=crlf
+outputs/ghost/ghost_status_summary.csv text eol=crlf
+outputs/ghost/ghost_uncertainty_summary.csv text eol=crlf
+outputs/ghost/local_disappearance_estimates.csv text eol=crlf
+outputs/ghost/monitoring_effort_analysis.csv text eol=crlf
+outputs/ghost/monitoring_replay_blind.csv text eol=crlf
+outputs/ghost/monitoring_replay_cal.csv text eol=crlf
+outputs/ghost/regional_occupancy_trends.csv text eol=crlf
+outputs/ghost/sensor_shadow_blind.csv text eol=crlf
+outputs/ghost/sensor_shadow_cal.csv text eol=crlf
+outputs/ghost/site_partition_manifest.csv text eol=crlf
+outputs/ghost/true_detection_model_results.csv text eol=crlf
+outputs/v2/open_set/audio_open_set_verdicts.csv text eol=crlf
+outputs/v2/open_set/calibration_thresholds.json text eol=crlf
+outputs/v2/open_set/image_open_set_verdicts.csv text eol=crlf
+outputs/v3/p4/audio_discovery_clusters.csv text eol=crlf
+outputs/v3/p4/cluster_falsification_report.json text eol=crlf
+outputs/v3/p4/image_discovery_clusters.csv text eol=crlf
+outputs/v3/p5/image_quality_v3.csv text eol=crlf
+outputs/v3/p5_1/audio_quality_v5_1.csv text eol=crlf
