@@ -1,0 +1,6 @@
+method,n_eval,tp,fp,fn,tn,brier_score,precision,recall,false_positive_rate,ece_5bin,mean_predicted_prob,mean_true_occupancy,calibration_bias,brier_ci95_low,brier_ci95_high,zero_valid_cells_excluded,is_synthetic_detector_output,trend_w3_w0_mae,trend_w3_w0_rmse,trend_w3_w0_true_mean,trend_w3_w0_pred_mean
+baseline_a_any_report,2400,1098,516,95,691,0.25458,0.6803,0.92037,0.42751,0.25458,0.6725,0.49708,0.17542,0.2375,0.27251,0,True,0.14333,0.19279,-0.05167,-0.00167
+baseline_b_repeated_k2,2400,885,129,308,1078,0.18208,0.87278,0.74183,0.10688,0.18208,0.4225,0.49708,-0.07458,0.16457,0.20294,0,True,0.14333,0.17748,-0.05167,-0.085
+baseline_b_repeated_k3,2400,623,31,570,1176,0.25042,0.9526,0.52221,0.02568,0.25042,0.2725,0.49708,-0.22458,0.22625,0.27459,0,True,0.13667,0.18708,-0.05167,-0.11833
+baseline_b_repeated_k4,2400,375,3,818,1204,0.34208,0.99206,0.31433,0.00249,0.34208,0.1575,0.49708,-0.33958,0.31415,0.37083,0,True,0.12667,0.16482,-0.05167,-0.10833
+baseline_c_simple_occupancy_no_fp,2400,1098,516,95,691,0.24865,0.6803,0.92037,0.42751,0.23554,0.69191,0.49708,0.19483,0.23124,0.26694,0,True,0.13593,0.17884,-0.05167,0.00664
