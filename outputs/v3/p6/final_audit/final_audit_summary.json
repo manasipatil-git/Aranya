@@ -1,0 +1,26 @@
+{
+  "branch": "m2/p6-evidence-integration",
+  "overall_passed": true,
+  "qualifying_candidates": 0,
+  "real_cross_modal_links": 0,
+  "representative_traced_records": 9,
+  "total_stage2_records": 596,
+  "verdict_counts_audio_obs": {
+    "ambiguous_insufficient_evidence": 60,
+    "candidate_biological_pattern": 0,
+    "known_species": 38,
+    "noise_or_artefact": 2
+  },
+  "verdict_counts_clusters": {
+    "ambiguous_insufficient_evidence": 16,
+    "candidate_biological_pattern": 0,
+    "known_species": 0,
+    "noise_or_artefact": 0
+  },
+  "verdict_counts_image_obs": {
+    "ambiguous_insufficient_evidence": 480,
+    "candidate_biological_pattern": 0,
+    "known_species": 0,
+    "noise_or_artefact": 0
+  }
+}

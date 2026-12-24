@@ -1,0 +1,46 @@
+{
+  "cluster_count": 16,
+  "cross_modal_links_in_stage3": 0,
+  "failed_gate_summary": {
+    "bank_rejected": 14,
+    "min_independent_sources": 3,
+    "no_artefact_explanation": 1,
+    "stable_cluster": 7,
+    "sufficient_evidence": 2
+  },
+  "label_independence": {
+    "label_columns_scrambled": [
+      "common_name",
+      "dataset_species_label",
+      "eval_only_is_held_out",
+      "eval_only_true_label",
+      "primary_label",
+      "scientific_name",
+      "true_class"
+    ],
+    "mismatches": 0,
+    "passed": true,
+    "records_compared": 596
+  },
+  "missing_image_quality_count": 475,
+  "multimodal_corroboration_claimed": false,
+  "new_species_discovery_claimed": false,
+  "provenance_audit": {
+    "audio_bank_species_count": 25,
+    "audio_embedding_dim": 1024,
+    "audio_is_perch": false,
+    "audio_model": "BirdNET-v2.4-fp16-litert-fallback",
+    "image_bank_class_count": 10,
+    "image_embedding_dim": 768,
+    "image_fauna_region": "US_California_Southwest_CameraTraps (NOT Western Ghats)",
+    "image_model": "imageomics/bioclip-2",
+    "image_model_revision": "2957b322090f9cb17ae72c71981c7218a28d81e0",
+    "input_hash_count": 11,
+    "input_hash_mismatches": [],
+    "megadetector_sha256": "daa6cd5d2e3fd52754889cd9c702f73c0349a8388318952e6eaf83e0667543e4",
+    "passed": true
+  },
+  "qualifying_candidates": 0,
+  "synthetic_records_in_stage2": 0,
+  "total_image_observations": 480
+}

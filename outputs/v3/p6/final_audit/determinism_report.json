@@ -1,0 +1,22 @@
+{
+  "matches_saved_input_hashes": true,
+  "matches_saved_queue_order": true,
+  "matches_saved_stage2_records": true,
+  "passed": true,
+  "run1_records_sha256": "26fcd09b54f4180fc21491d925088d4b511a05a6aebc1e10b4cff25aaa4fa627",
+  "run2_records_sha256": "26fcd09b54f4180fc21491d925088d4b511a05a6aebc1e10b4cff25aaa4fa627",
+  "saved_stage2_file_sha256": {
+    "candidate_queue.csv": "8962ee40e9f86d7d32d31889b411c3b2762b94b1d4afd14c995d76976d464edc",
+    "changes.csv": "689628cd4e97aba3416c31744ea4db4f88070f61c3ebeac22014c81530ccc3f2",
+    "input_hashes.json": "c16672775dc752ed17e02ed8b00d6072aacd8b655a47d6155f6234f1b8ea63b4",
+    "records.json": "31e70fc60756264d3cf160da55bcc61c5e5cd3434548c5d567a5c2b4f1725e21",
+    "report.md": "9021a93d6a900ff41acb481111a753ca2f5fa70af4474fc56acd0e4deb4e95c7",
+    "verdicts.csv": "8a20ebe087e0b32b3a388389295d4e03500a89a6c95c201fbbe5bacb2e8628e6"
+  },
+  "saved_stage3_file_sha256": {
+    "linkage_audit.json": "61f36c149249d8dc400b3acf90942308e53da8bf00bd63b3cc21baf2c3787dcf",
+    "linkage_relationships.csv": "d5b194c148723782000950d20c6ebc153a2d600216f5884da3fa0736c0f1ea82",
+    "linkage_summary.json": "de089d8da64117c2730e8b272371fb0b48acbbce9095259910ab1a2a64807374",
+    "report.md": "0021b8e16a065a0c220ec0f036e58901fb545cfa3c2400358498ddedd2d4ec7a"
+  }
+}
