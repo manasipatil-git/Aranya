@@ -1,7 +1,7 @@
 # ARANYA Mission 12 — Stage 5 Ghost Ledger & Uncertainty Engine Report
 
 - **Total ledger records:** **`4,800`** (`2,400` `CAL` OOF + `2,400` `BLIND` inference only)
-- **Model version:** `ghost_dynamic_hmm_fp_v1.0` (bootstrap refits: **`B=25`** CAL site-level refits, `seed=42`)
+- **Model version:** `ghost_dynamic_hmm_fp_v1.0` (bootstrap refits: **`B=200`** CAL site-level refits, `seed=42`)
 - **CAL-calibrated classification thresholds:** `thr_low = 0.35`, `thr_high = 0.65` *(decisive coverage=92.58%, high-prob precision=0.954, low-prob NPV=0.929)*
 - **BLIND labels accessed / accuracy computed?** **`False`**
 - **Synthetic detector outputs tagged?** **`True`** (`is_synthetic = True`)
@@ -9,14 +9,14 @@
 
 ## 1. Four-Component Uncertainty Decomposition (Mean by Partition & Region)
 
-| Partition | Region | State SD | Param SD (`B=25`) | Model Sens | Miss Risk | False-Rep Risk | Mon. Info |
+| Partition | Region | State SD | Param SD (`B=200`) | Two-Spec Model Sens | Miss Risk | False-Rep Risk | Log-Lik Evid. Contrast |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| `BLIND` | `CENTRAL` | 0.1846 | 0.0288 | 0.0272 | 0.0632 | 0.4089 | 5.411 |
-| `BLIND` | `NORTH` | 0.2030 | 0.0287 | 0.0319 | 0.1145 | 0.3760 | 4.395 |
-| `BLIND` | `SOUTH` | 0.1609 | 0.0233 | 0.0210 | 0.0310 | 0.4826 | 6.279 |
-| `CAL` | `CENTRAL` | 0.1867 | 0.0291 | 0.0249 | 0.0609 | 0.3995 | 5.391 |
-| `CAL` | `NORTH` | 0.2124 | 0.0318 | 0.0341 | 0.1087 | 0.3741 | 4.405 |
-| `CAL` | `SOUTH` | 0.1812 | 0.0268 | 0.0228 | 0.0369 | 0.5034 | 5.933 |
+| `BLIND` | `CENTRAL` | 0.1846 | 0.0298 | 0.0272 | 0.0632 | 0.4089 | 5.411 |
+| `BLIND` | `NORTH` | 0.2030 | 0.0313 | 0.0319 | 0.1145 | 0.3760 | 4.395 |
+| `BLIND` | `SOUTH` | 0.1609 | 0.0260 | 0.0210 | 0.0310 | 0.4826 | 6.279 |
+| `CAL` | `CENTRAL` | 0.1867 | 0.0319 | 0.0249 | 0.0609 | 0.3995 | 5.391 |
+| `CAL` | `NORTH` | 0.2124 | 0.0345 | 0.0341 | 0.1087 | 0.3741 | 4.405 |
+| `CAL` | `SOUTH` | 0.1812 | 0.0310 | 0.0228 | 0.0369 | 0.5034 | 5.933 |
 
 ## 2. Ecological Status Distribution
 
@@ -63,5 +63,6 @@
 
 ## 4. Scientific Safeguards & Limitations
 
-- `sqrt(p*(1-p))` is reported strictly as **state uncertainty**, separated from **parameter uncertainty** (`B=25` site-level bootstrap refits — for `CAL`, out-of-bag draws only averaging ~9 draws/site; for `BLIND`, all 25 draws are strictly out-of-sample), **model uncertainty** (`|p_habitat - p_compact|`), and **observation uncertainty** (miss risk, false-report risk, KL-style monitoring information).
+- `sqrt(p*(1-p))` is reported strictly as **state uncertainty**, separated from **parameter uncertainty** (`B=200` site-level bootstrap refits — for `CAL`, out-of-bag draws only; for `BLIND`, all `200` draws are strictly out-of-sample), **two-specification model sensitivity** (`|p_habitat - p_compact|`; does not capture full structural model uncertainty), and **observation uncertainty** (miss risk, false-report risk under conditional independence, and `log_likelihood_evidence_contrast` — NOT KL divergence; stored in column `monitoring_information` for schema compatibility).
+- These four uncertainty components are **never** combined into an unsupported single total uncertainty score.
 - Suspected local losses (`likely_local_loss`) are **never** described as confirmed extinctions.

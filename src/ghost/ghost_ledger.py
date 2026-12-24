@@ -5,7 +5,9 @@ Separates four distinct uncertainty components across all 4,800 records (120 x 1
   B. Parameter uncertainty:   SD and [2.5%, 97.5%] interval across B site-level CAL bootstrap refits
   C. Model uncertainty:       |p_habitat - p_compact| sensitivity across alternative HMM specs
   D. Observation uncertainty: exact miss risk prod(1-p11), false-report risk 1-prod(1-p10),
-                              and monitoring information |log L_t(z=1) - log L_t(z=0)|
+                              and log_likelihood_evidence_contrast sum|log L_t,j(z=1) - log L_t,j(z=0)|
+                              (NOTE: NOT true Kullback-Leibler divergence; stored in column
+                              `monitoring_information` for Stage 5 schema compatibility)
 
 Classifies every record transparently into one of five statuses using thresholds
 calibrated STRICTLY on CAL out-of-fold validation (never BLIND):
@@ -26,13 +28,15 @@ from .baselines import N_FOLDS, SEED, make_region_stratified_site_folds
 from .dynamic_occupancy import (
     MODEL_VERSION,
     WAVES,
+    _build_state_model,
     _fit_ecological_models,
     _predict_fold_hmm,
     _safe_clip,
+    forward_backward_4wave,
 )
 from .observation_model import _add_interaction_features, _build_pipeline
 
-B_BOOTSTRAP_REFITS = 25
+B_BOOTSTRAP_REFITS = 200
 
 
 def _calibrate_status_thresholds_on_cal(cal_df: pd.DataFrame, ref_df: pd.DataFrame) -> dict[str, Any]:
@@ -232,47 +236,99 @@ def run_stage5_ghost_ledger(ghost_out_dir: Path, raw_dir: Path) -> dict[str, Any
     alt_blind_df = _predict_fold_hmm(blind_panel, dt_val_blind, full_a, full_b, c_p0, c_ph, c_ga, "BLIND")
     alt_blind = alt_blind_df.set_index(["site_id", "species_id", "wave"])["p_present"].to_dict()
 
-    # 2. Real CAL site-level bootstrap refits (B = 25) for parameter uncertainty & 95% intervals
+    # 2. Real CAL site-level bootstrap refits (B = 200, seed = 42) for parameter uncertainty & 95% intervals
     rng = np.random.default_rng(SEED)
     cal_key_idx = st4_cal.set_index(["site_id", "species_id", "wave"]).index
     blind_key_idx = st4_blind.set_index(["site_id", "species_id", "wave"]).index
     cal_boot_vals: dict[tuple[str, str, str], list[float]] = {k: [] for k in cal_key_idx}
     blind_boot_vals: dict[tuple[str, str, str], list[float]] = {k: [] for k in blind_key_idx}
 
+    # Precompute per-site frames and wave transitions (mathematically identical to _fit_ecological_models, much faster for B=200)
+    occ_lookup = cal_panel[["site_id", "species_id", "wave", "occupied"]].copy()
+    occ_lookup["prev_wave"] = occ_lookup["wave"].map({"W1": "W0", "W2": "W1", "W3": "W2"})
+    occ_next = occ_lookup.dropna(subset=["prev_wave"]).rename(
+        columns={"wave": "next_wave", "occupied": "cur_occ", "prev_wave": "wave"}
+    )
+    trans_base = (
+        cal_panel[cal_panel["wave"].isin(["W0", "W1", "W2"])]
+        .merge(occ_next[["site_id", "species_id", "wave", "cur_occ"]], on=["site_id", "species_id", "wave"], how="inner")
+        .rename(columns={"occupied": "prev_occ"})
+    )
+    pan_by_site = {s: cal_panel[cal_panel["site_id"] == s] for s in cal_sites}
+    tr_by_site = {s: trans_base[trans_base["site_id"] == s] for s in cal_sites}
+    obs_by_site = {s: dt_val_cal[dt_val_cal["site_id"] == s] for s in cal_sites}
+    blind_sorted = blind_panel.sort_values(["site_id", "species_id", "wave"]).reset_index(drop=True)
+
+    def _fast_predict_hmm(pan_df: pd.DataFrame, obs_df: pd.DataFrame, ma: Any, mb: Any, mp0: Any, mph: Any, mga: Any) -> tuple[pd.DataFrame, np.ndarray]:
+        o = obs_df.copy()
+        p11 = _safe_clip(ma.predict_proba(o)[:, 1], eps=1e-4)
+        p10 = _safe_clip(mb.predict_proba(o)[:, 1], eps=1e-4)
+        y = o["y"].to_numpy(dtype=np.float64)
+        o["ll1"] = y * np.log(p11) + (1.0 - y) * np.log(1.0 - p11)
+        o["ll0"] = y * np.log(p10) + (1.0 - y) * np.log(1.0 - p10)
+        ll = o.groupby(["site_id", "species_id", "wave"], as_index=False).agg(l1=("ll1", "sum"), l0=("ll0", "sum"))
+        pp = pan_df.merge(ll, on=["site_id", "species_id", "wave"], how="left")
+        pp["l1"] = pp["l1"].fillna(0.0)
+        pp["l0"] = pp["l0"].fillna(0.0)
+        pp["p0"] = mp0.predict_proba(pp)[:, 1]
+        pp["ph"] = mph.predict_proba(pp)[:, 1]
+        pp["ga"] = mga.predict_proba(pp)[:, 1]
+        pp = pp.sort_values(["site_id", "species_id", "wave"])
+        a_p0 = pp["p0"].to_numpy()
+        a_ph = pp["ph"].to_numpy()
+        a_ga = pp["ga"].to_numpy()
+        a_l0 = pp["l0"].to_numpy()
+        a_l1 = pp["l1"].to_numpy()
+        out = np.empty(len(pp), dtype=np.float64)
+        for s_i in range(0, len(pp), 4):
+            out[s_i : s_i + 4] = forward_backward_4wave(
+                float(a_p0[s_i]), a_ph[s_i : s_i + 3], a_ga[s_i : s_i + 3], a_l0[s_i : s_i + 4], a_l1[s_i : s_i + 4]
+            )
+        return pp[["site_id", "species_id", "wave"]], out
+
     for b in range(B_BOOTSTRAP_REFITS):
         sampled_sites = rng.choice(cal_sites, size=len(cal_sites), replace=True)
         oob_sites = cal_set - set(sampled_sites)
-        # Reconstruct resampled training frame (assign unique pseudo site_id per draw only for fitting)
         tr_pan_parts = []
+        tr_tr_parts = []
         tr_obs_parts = []
         for draw_i, sid in enumerate(sampled_sites):
-            sp_sub = cal_panel[cal_panel["site_id"] == sid].copy()
+            sp_sub = pan_by_site[sid].copy()
             sp_sub["site_id"] = f"{sid}__b{draw_i}"
-            so_sub = dt_val_cal[dt_val_cal["site_id"] == sid].copy()
+            tt_sub = tr_by_site[sid].copy()
+            tt_sub["site_id"] = f"{sid}__b{draw_i}"
+            so_sub = obs_by_site[sid].copy()
             so_sub["site_id"] = f"{sid}__b{draw_i}"
             tr_pan_parts.append(sp_sub)
+            tr_tr_parts.append(tt_sub)
             tr_obs_parts.append(so_sub)
         tr_pan_b = pd.concat(tr_pan_parts, ignore_index=True)
+        tr_tr_b = pd.concat(tr_tr_parts, ignore_index=True)
         tr_obs_b = pd.concat(tr_obs_parts, ignore_index=True)
 
         ba = _build_pipeline(include_interactions=True, c_reg=0.1)
         bb = _build_pipeline(include_interactions=True, c_reg=0.1)
         ba.fit(tr_obs_b[tr_obs_b["occupied"] == 1], tr_obs_b[tr_obs_b["occupied"] == 1]["y"].to_numpy(dtype=int))
         bb.fit(tr_obs_b[tr_obs_b["occupied"] == 0], tr_obs_b[tr_obs_b["occupied"] == 0]["y"].to_numpy(dtype=int))
-        bp0, bph, bga = _fit_ecological_models(tr_pan_b, use_habitat=True)
+        bp0 = _build_state_model(use_habitat=True)
+        bp0.fit(tr_pan_b[tr_pan_b["wave"] == "W0"], tr_pan_b[tr_pan_b["wave"] == "W0"]["occupied"].to_numpy(dtype=int))
+        bph = _build_state_model(use_habitat=True)
+        bph.fit(tr_tr_b[tr_tr_b["prev_occ"] == 1], tr_tr_b[tr_tr_b["prev_occ"] == 1]["cur_occ"].to_numpy(dtype=int))
+        bga = _build_state_model(use_habitat=True)
+        bga.fit(tr_tr_b[tr_tr_b["prev_occ"] == 0], tr_tr_b[tr_tr_b["prev_occ"] == 0]["cur_occ"].to_numpy(dtype=int))
 
         # Out-of-bag CAL sites only (never leaked!)
         if oob_sites:
             oob_p = cal_panel[cal_panel["site_id"].isin(oob_sites)].drop(columns=["occupied"])
             oob_o = dt_val_cal[dt_val_cal["site_id"].isin(oob_sites)]
-            pred_oob = _predict_fold_hmm(oob_p, oob_o, ba, bb, bp0, bph, bga, "CAL")
-            for r in pred_oob.itertuples():
-                cal_boot_vals[(r.site_id, r.species_id, r.wave)].append(float(r.p_present))
+            kdf, c_out = _fast_predict_hmm(oob_p, oob_o, ba, bb, bp0, bph, bga)
+            for r, val in zip(kdf.itertuples(), c_out):
+                cal_boot_vals[(r.site_id, r.species_id, r.wave)].append(float(val))
 
         # All BLIND sites (100% out-of-sample!)
-        pred_bl = _predict_fold_hmm(blind_panel, dt_val_blind, ba, bb, bp0, bph, bga, "BLIND")
-        for r in pred_bl.itertuples():
-            blind_boot_vals[(r.site_id, r.species_id, r.wave)].append(float(r.p_present))
+        bkdf, b_out = _fast_predict_hmm(blind_sorted, dt_val_blind, ba, bb, bp0, bph, bga)
+        for r, val in zip(bkdf.itertuples(), b_out):
+            blind_boot_vals[(r.site_id, r.species_id, r.wave)].append(float(val))
 
     # 3. Observation-level evidence & risk metrics (D. Observation uncertainty)
     dt_val_all = pd.concat([dt_val_cal.drop(columns=["occupied", "fold_id"]), dt_val_blind], ignore_index=True)
@@ -442,7 +498,7 @@ def run_stage5_ghost_ledger(ghost_out_dir: Path, raw_dir: Path) -> dict[str, Any
 
 ## 1. Four-Component Uncertainty Decomposition (Mean by Partition & Region)
 
-| Partition | Region | State SD | Param SD (`B=25`) | Model Sens | Miss Risk | False-Rep Risk | Mon. Info |
+| Partition | Region | State SD | Param SD (`B={B_BOOTSTRAP_REFITS}`) | Two-Spec Model Sens | Miss Risk | False-Rep Risk | Log-Lik Evid. Contrast |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 {chr(10).join(f"| `{r.partition}` | `{r.region}` | {r.mean_state_uncertainty:.4f} | {r.mean_parameter_uncertainty:.4f} | {r.mean_model_sensitivity:.4f} | {r.mean_miss_risk:.4f} | {r.mean_false_report_risk:.4f} | {r.mean_monitoring_information:.3f} |" for r in unc_sum.itertuples())}
 
@@ -458,7 +514,8 @@ def run_stage5_ghost_ledger(ghost_out_dir: Path, raw_dir: Path) -> dict[str, Any
 
 ## 4. Scientific Safeguards & Limitations
 
-- `sqrt(p*(1-p))` is reported strictly as **state uncertainty**, separated from **parameter uncertainty** (`B=25` site-level bootstrap refits — for `CAL`, out-of-bag draws only averaging ~9 draws/site; for `BLIND`, all 25 draws are strictly out-of-sample), **model uncertainty** (`|p_habitat - p_compact|`), and **observation uncertainty** (miss risk, false-report risk, KL-style monitoring information).
+- `sqrt(p*(1-p))` is reported strictly as **state uncertainty**, separated from **parameter uncertainty** (`B={B_BOOTSTRAP_REFITS}` site-level bootstrap refits — for `CAL`, out-of-bag draws only; for `BLIND`, all `{B_BOOTSTRAP_REFITS}` draws are strictly out-of-sample), **two-specification model sensitivity** (`|p_habitat - p_compact|`; does not capture full structural model uncertainty), and **observation uncertainty** (miss risk, false-report risk under conditional independence, and `log_likelihood_evidence_contrast` — NOT KL divergence; stored in column `monitoring_information` for schema compatibility).
+- These four uncertainty components are **never** combined into an unsupported single total uncertainty score.
 - Suspected local losses (`likely_local_loss`) are **never** described as confirmed extinctions.
 """
     (ghost_out_dir / "ghost_ledger_report.md").write_text(md, encoding="utf-8")
