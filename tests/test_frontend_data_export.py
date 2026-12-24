@@ -104,6 +104,8 @@ def test_source_hashes_and_synthetic_disclosures() -> None:
     for fname, meta in manifest["source_files"].items():
         if fname == "species.csv":
             p = REPO / "data" / "ghost" / "raw" / fname
+            if not p.is_file():
+                continue  # optional gitignored raw metadata absent on fresh clone
         else:
             p = GHOST_OUT / fname
         h = hashlib.sha256(p.read_bytes()).hexdigest()
