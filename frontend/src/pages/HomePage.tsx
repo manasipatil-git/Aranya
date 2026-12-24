@@ -36,6 +36,29 @@ export function HomePage() {
         </div>
       </section>
 
+      {/* EVALUATOR QUICK-START GUIDE */}
+      <section className="mx-auto max-w-7xl px-4 pt-12 sm:px-6 lg:px-8">
+        <div className="rounded-2xl border border-moss/30 bg-white p-6 shadow-card sm:p-7">
+          <p className="text-xs font-bold uppercase tracking-[0.16em] text-moss">
+            Evaluator quick-start · Test in 60 seconds
+          </p>
+          <div className="mt-4 grid gap-4 text-sm text-ink-muted md:grid-cols-3">
+            <div className="rounded-xl border border-sage-border bg-ivory/70 p-4">
+              <strong className="text-forest">1 · Bird Audio</strong>
+              <p className="mt-1">Open <Link to="/audio" className="font-semibold text-forest underline">Bird Audio</Link>, play a sample or upload WAV/OGG/MP3 (requires BirdNET weights, auto-downloaded by <code>start_aranya.bat</code>).</p>
+            </div>
+            <div className="rounded-xl border border-sage-border bg-ivory/70 p-4">
+              <strong className="text-forest">2 · Wildlife Photo</strong>
+              <p className="mt-1">Open <Link to="/photo" className="font-semibold text-forest underline">Photos</Link> to scan a camera-trap frame or upload JPG/PNG (MegaDetector finds boxes only — never species ID).</p>
+            </div>
+            <div className="rounded-xl border border-sage-border bg-ivory/70 p-4">
+              <strong className="text-forest">3 · No Downloads Needed</strong>
+              <p className="mt-1">Open <Link to="/mission02" className="font-semibold text-forest underline">Mission 02 Archive</Link> or <Link to="/big-picture" className="font-semibold text-forest underline">Population Trends</Link> (synthetic) immediately — all precomputed JSONs are included in Git.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* THREE LARGE VISUAL INVESTIGATION ENTRY POINTS */}
       <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-20 lg:px-8">
         <div className="max-w-2xl">

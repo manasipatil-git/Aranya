@@ -104,11 +104,47 @@ class Handler(SimpleHTTPRequestHandler):
             return self._json(200, engine.model_status())
         if route == "/api/samples":
             return self._json(200, {"samples": engine.list_demo_samples(), "mode": "live"})
+        if route == "/api/demo-results":
+            return self._serve_demo_results(parse_qs(url.query).get("modality", [""])[0])
         if route == "/api/sample-media":
             return self._serve_sample_media(parse_qs(url.query).get("id", [""])[0])
         if route == "/api/session":
             return self._json(200, SESSION)
         return super().do_GET()
+
+    def _serve_demo_results(self, modality: str) -> None:
+        """Serve genuine saved Phase 6 records clearly tagged as precomputed (never live)."""
+        p6 = REPO / "outputs" / "v3" / "p6" / "stage2" / "records.json"
+        if not p6.is_file():
+            return self._json(404, {"error": "Precomputed Phase 6 archive not found."})
+        data = json.loads(p6.read_text(encoding="utf-8"))
+        records = [
+            r for r in data.get("records", [])
+            if r.get("entity_type") == "observation" and (not modality or r.get("modality") == modality)
+        ]
+        # Return up to 3 honest saved examples (different verdicts where available)
+        picked = []
+        seen_verdicts = set()
+        for r in records:
+            v = r.get("final_verdict")
+            if v not in seen_verdicts:
+                picked.append({
+                    "id": r.get("entity_id"),
+                    "modality": r.get("modality"),
+                    "verdict": v,
+                    "possible_match": r.get("possible_match") or "",
+                    "technical_status": r.get("technical_status") or "",
+                    "quality_tier": r.get("quality_tier") or "not_available",
+                    "score_name": r.get("score_name") or "",
+                    "score_value": r.get("score_value"),
+                    "threshold_used": r.get("threshold_used"),
+                    "saved_demo": True,
+                    "source": "outputs/v3/p6/stage2/records.json (Phase 6 precomputed — NOT live AI)",
+                })
+                seen_verdicts.add(v)
+            if len(picked) >= 3:
+                break
+        return self._json(200, {"saved_demo": True, "records": picked})
 
     def _serve_sample_media(self, sample_id: str) -> None:
         if not sample_id:

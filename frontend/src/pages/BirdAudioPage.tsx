@@ -61,6 +61,16 @@ export function BirdAudioPage() {
   const [error, setError] = useState("");
   const [uploadFile, setUploadFile] = useState<File | null>(null);
   const [uploadUrl, setUploadUrl] = useState<string>("");
+  const [savedDemos, setSavedDemos] = useState<Array<{ id: string; verdict: string; possible_match: string; quality_tier: string; source: string }>>([]);
+
+  const loadSavedDemos = async () => {
+    try {
+      const r = await fetch("/api/demo-results?modality=audio");
+      if (!r.ok) return;
+      const body = (await r.json()) as { records: typeof savedDemos };
+      setSavedDemos(body.records);
+    } catch {}
+  };
 
   const playerRef = useRef<HTMLAudioElement>(null);
   const resultRef = useRef<HTMLDivElement>(null);
@@ -324,10 +334,35 @@ export function BirdAudioPage() {
 
         {!offline && samples.length === 0 ? (
           <div className="mt-6 rounded-2xl border border-amber/50 bg-amber-soft px-5 py-4 text-sm text-[#5B4112]">
-            Curated sample recordings are not installed in <code>data/v2/audio_files/</code> on this
-            computer (excluded from Git under BirdCLEF 2024 rules). You can still upload your own{" "}
-            <strong>WAV, FLAC, OGG, or MP3</strong> recording below, or explore the precomputed{" "}
-            <strong>Mission 02 archive</strong>.
+            <p>
+              Curated sample recordings are not installed in <code>data/v2/audio_files/</code> on this
+              computer (excluded from Git under BirdCLEF 2024 rules). You can still upload your own{" "}
+              <strong>WAV, FLAC, OGG, or MP3</strong> recording below, or inspect genuine saved Phase 6 results.
+            </p>
+            <button
+              type="button"
+              onClick={() => void loadSavedDemos()}
+              className="mt-3 rounded-full border border-forest/30 bg-white px-4 py-1.5 text-xs font-semibold text-forest hover:bg-sage"
+            >
+              View saved Phase 6 results (not live AI)
+            </button>
+          </div>
+        ) : null}
+
+        {savedDemos.length > 0 ? (
+          <div className="mt-6 rounded-2xl border border-amber/50 bg-white p-5 shadow-card">
+            <p className="text-xs font-bold uppercase tracking-[0.14em] text-[#6D4C12]">
+              Saved Phase 6 audio results — NOT live AI inference
+            </p>
+            <ul className="mt-3 divide-y divide-sage-border text-sm">
+              {savedDemos.map((d) => (
+                <li key={d.id} className="flex flex-wrap items-center justify-between gap-2 py-2">
+                  <span className="font-mono text-xs text-forest">{d.id}</span>
+                  <span className="rounded-full bg-sage px-2.5 py-0.5 text-xs font-semibold text-forest">{d.verdict}</span>
+                  <span className="text-xs text-ink-muted">quality: {d.quality_tier}</span>
+                </li>
+              ))}
+            </ul>
           </div>
         ) : null}
 

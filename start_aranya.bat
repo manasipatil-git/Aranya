@@ -5,7 +5,11 @@ cd /d "%~dp0"
 set "VENV_PY=%~dp0.venv\Scripts\python.exe"
 if not exist "%VENV_PY%" (
   echo ARANYA could not find its local Python environment at .venv\Scripts\python.exe
-  echo Please follow the setup instructions in README.md to create .venv first.
+  echo.
+  echo First-time setup:
+  echo   python -m venv .venv
+  echo   .venv\Scripts\python.exe -m pip install -r requirements.txt
+  echo.
   pause
   exit /b 1
 )
@@ -13,6 +17,7 @@ if not exist "%VENV_PY%" (
 if not exist "%~dp0frontend\dist\index.html" (
   echo The web interface has not been built yet. Building frontend now...
   pushd "%~dp0frontend"
+  call npm ci
   call npm run build
   popd
 )
@@ -33,6 +38,10 @@ if errorlevel 1 (
   exit /b 1
 )
 
+echo   Checking model weights (auto-downloads BirdNET / MegaDetector if online)...
+"%VENV_PY%" "%~dp0scripts\bootstrap_evaluator.py"
+
+echo.
 echo   Starting local server at http://127.0.0.1:8000/
 echo   Using verified project environment: .venv
 echo   Close this window or press Ctrl+C to stop.

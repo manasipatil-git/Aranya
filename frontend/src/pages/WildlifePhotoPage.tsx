@@ -54,6 +54,16 @@ export function WildlifePhotoPage() {
   const [error, setError] = useState("");
   const [uploadFile, setUploadFile] = useState<File | null>(null);
   const [previewUrl, setPreviewUrl] = useState("");
+  const [savedDemos, setSavedDemos] = useState<Array<{ id: string; verdict: string; possible_match: string; quality_tier: string; source: string }>>([]);
+
+  const loadSavedDemos = async () => {
+    try {
+      const r = await fetch("/api/demo-results?modality=image");
+      if (!r.ok) return;
+      const body = (await r.json()) as { records: typeof savedDemos };
+      setSavedDemos(body.records);
+    } catch {}
+  };
 
   const resultRef = useRef<HTMLDivElement>(null);
 
@@ -266,10 +276,35 @@ export function WildlifePhotoPage() {
 
         {!offline && samples.length === 0 ? (
           <div className="mt-6 rounded-2xl border border-amber/50 bg-amber-soft px-5 py-4 text-sm text-[#5B4112]">
-            Curated CCT20 sample photographs are not installed in <code>data/images/raw/</code> on
-            this computer. Follow <code>README.md</code> to download them, upload your own{" "}
-            <strong>JPG or PNG</strong> photograph below, or view the precomputed{" "}
-            <strong>Mission 02 archive</strong>.
+            <p>
+              Curated CCT20 sample photographs are not installed in <code>data/images/raw/</code> on
+              this computer. Follow <code>README.md</code> to download them, upload your own{" "}
+              <strong>JPG or PNG</strong> photograph below, or inspect genuine saved Phase 6 results.
+            </p>
+            <button
+              type="button"
+              onClick={() => void loadSavedDemos()}
+              className="mt-3 rounded-full border border-forest/30 bg-white px-4 py-1.5 text-xs font-semibold text-forest hover:bg-sage"
+            >
+              View saved Phase 6 results (not live AI)
+            </button>
+          </div>
+        ) : null}
+
+        {savedDemos.length > 0 ? (
+          <div className="mt-6 rounded-2xl border border-amber/50 bg-white p-5 shadow-card">
+            <p className="text-xs font-bold uppercase tracking-[0.14em] text-[#6D4C12]">
+              Saved Phase 6 image results — NOT live AI inference
+            </p>
+            <ul className="mt-3 divide-y divide-sage-border text-sm">
+              {savedDemos.map((d) => (
+                <li key={d.id} className="flex flex-wrap items-center justify-between gap-2 py-2">
+                  <span className="font-mono text-xs text-forest">{d.id}</span>
+                  <span className="rounded-full bg-sage px-2.5 py-0.5 text-xs font-semibold text-forest">{d.verdict}</span>
+                  <span className="text-xs text-ink-muted">{d.possible_match ? `possible match: ${d.possible_match}` : "no confirmed species"}</span>
+                </li>
+              ))}
+            </ul>
           </div>
         ) : null}
 
