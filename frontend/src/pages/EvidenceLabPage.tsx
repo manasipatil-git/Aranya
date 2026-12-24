@@ -295,9 +295,9 @@ export function EvidenceLabPage() {
                           <tr key={i} className="border-t border-sage-border">
                             <td className="py-1.5">
                               {url ? (
-                                <button type="button" onClick={() => seek(d.start ?? 0)} className="font-mono text-xs underline">▶ {d.start}–{d.end} s</button>
+                                <button type="button" onClick={() => seek(d.start ?? 0)} className="font-mono text-xs underline">▶ {(d.start ?? 0).toFixed(1)}–{(d.end ?? 0).toFixed(1)} s</button>
                               ) : (
-                                <span className="font-mono text-xs">{d.start}–{d.end} s</span>
+                                <span className="font-mono text-xs">{(d.start ?? 0).toFixed(1)}–{(d.end ?? 0).toFixed(1)} s</span>
                               )}
                             </td>
                             <td>{d.label}{d.scientific !== d.label ? <em className="ml-1 text-ink-muted">{d.scientific}</em> : null}</td>

@@ -25,10 +25,10 @@ import { WarningBanner } from "../components/ui/WarningBanner";
 import { loadFoundationData, type FoundationPayload } from "../data/loader";
 
 const fadeUp = {
-  initial: { opacity: 0, y: 14 },
+  initial: { opacity: 1, y: 10 },
   whileInView: { opacity: 1, y: 0 },
-  viewport: { once: true, amount: 0.2 },
-  transition: { duration: 0.45, ease: "easeOut" },
+  viewport: { once: true, amount: 0.1 },
+  transition: { duration: 0.35, ease: "easeOut" },
 } as const;
 
 export function HomePage() {
@@ -107,7 +107,7 @@ export function HomePage() {
                 Explore Mission 12 (Synthetic)
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </LinkButton>
-              <LinkButton to="/lab" variant="secondary" className="border-white/40 text-white hover:bg-white/10">
+              <LinkButton to="/lab" variant="secondary" className="border-white/40 bg-transparent text-white hover:bg-white/15">
                 Try Live Evidence Lab (Mission 02)
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </LinkButton>
