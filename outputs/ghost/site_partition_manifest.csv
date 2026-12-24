@@ -1,0 +1,121 @@
+site_id,partition,source_file,source_row_reference
+SITE-001,BLIND,sites.csv (absent_from_reference_occupancy.csv),sites.csv:line:2
+SITE-002,CAL,reference_occupancy.csv,reference_occupancy.csv:first_line:2
+SITE-003,CAL,reference_occupancy.csv,reference_occupancy.csv:first_line:42
+SITE-004,BLIND,sites.csv (absent_from_reference_occupancy.csv),sites.csv:line:5
+SITE-005,BLIND,sites.csv (absent_from_reference_occupancy.csv),sites.csv:line:6
+SITE-006,CAL,reference_occupancy.csv,reference_occupancy.csv:first_line:82
+SITE-007,BLIND,sites.csv (absent_from_reference_occupancy.csv),sites.csv:line:8
+SITE-008,CAL,reference_occupancy.csv,reference_occupancy.csv:first_line:122
+SITE-009,BLIND,sites.csv (absent_from_reference_occupancy.csv),sites.csv:line:10
+SITE-010,BLIND,sites.csv (absent_from_reference_occupancy.csv),sites.csv:line:11
+SITE-011,BLIND,sites.csv (absent_from_reference_occupancy.csv),sites.csv:line:12
+SITE-012,CAL,reference_occupancy.csv,reference_occupancy.csv:first_line:162
+SITE-013,CAL,reference_occupancy.csv,reference_occupancy.csv:first_line:202
+SITE-014,CAL,reference_occupancy.csv,reference_occupancy.csv:first_line:242
+SITE-015,BLIND,sites.csv (absent_from_reference_occupancy.csv),sites.csv:line:16
+SITE-016,CAL,reference_occupancy.csv,reference_occupancy.csv:first_line:282
+SITE-017,BLIND,sites.csv (absent_from_reference_occupancy.csv),sites.csv:line:18
+SITE-018,CAL,reference_occupancy.csv,reference_occupancy.csv:first_line:322
+SITE-019,CAL,reference_occupancy.csv,reference_occupancy.csv:first_line:362
+SITE-020,CAL,reference_occupancy.csv,reference_occupancy.csv:first_line:402
+SITE-021,BLIND,sites.csv (absent_from_reference_occupancy.csv),sites.csv:line:22
+SITE-022,BLIND,sites.csv (absent_from_reference_occupancy.csv),sites.csv:line:23
+SITE-023,CAL,reference_occupancy.csv,reference_occupancy.csv:first_line:442
+SITE-024,CAL,reference_occupancy.csv,reference_occupancy.csv:first_line:482
+SITE-025,BLIND,sites.csv (absent_from_reference_occupancy.csv),sites.csv:line:26
+SITE-026,BLIND,sites.csv (absent_from_reference_occupancy.csv),sites.csv:line:27
+SITE-027,CAL,reference_occupancy.csv,reference_occupancy.csv:first_line:522
+SITE-028,BLIND,sites.csv (absent_from_reference_occupancy.csv),sites.csv:line:29
+SITE-029,BLIND,sites.csv (absent_from_reference_occupancy.csv),sites.csv:line:30
+SITE-030,BLIND,sites.csv (absent_from_reference_occupancy.csv),sites.csv:line:31
+SITE-031,BLIND,sites.csv (absent_from_reference_occupancy.csv),sites.csv:line:32
+SITE-032,BLIND,sites.csv (absent_from_reference_occupancy.csv),sites.csv:line:33
+SITE-033,CAL,reference_occupancy.csv,reference_occupancy.csv:first_line:562
+SITE-034,BLIND,sites.csv (absent_from_reference_occupancy.csv),sites.csv:line:35
+SITE-035,CAL,reference_occupancy.csv,reference_occupancy.csv:first_line:602
+SITE-036,CAL,reference_occupancy.csv,reference_occupancy.csv:first_line:642
+SITE-037,CAL,reference_occupancy.csv,reference_occupancy.csv:first_line:682
+SITE-038,BLIND,sites.csv (absent_from_reference_occupancy.csv),sites.csv:line:39
+SITE-039,BLIND,sites.csv (absent_from_reference_occupancy.csv),sites.csv:line:40
+SITE-040,BLIND,sites.csv (absent_from_reference_occupancy.csv),sites.csv:line:41
+SITE-041,BLIND,sites.csv (absent_from_reference_occupancy.csv),sites.csv:line:42
+SITE-042,CAL,reference_occupancy.csv,reference_occupancy.csv:first_line:722
+SITE-043,BLIND,sites.csv (absent_from_reference_occupancy.csv),sites.csv:line:44
+SITE-044,BLIND,sites.csv (absent_from_reference_occupancy.csv),sites.csv:line:45
+SITE-045,CAL,reference_occupancy.csv,reference_occupancy.csv:first_line:762
+SITE-046,CAL,reference_occupancy.csv,reference_occupancy.csv:first_line:802
+SITE-047,BLIND,sites.csv (absent_from_reference_occupancy.csv),sites.csv:line:48
+SITE-048,CAL,reference_occupancy.csv,reference_occupancy.csv:first_line:842
+SITE-049,BLIND,sites.csv (absent_from_reference_occupancy.csv),sites.csv:line:50
+SITE-050,BLIND,sites.csv (absent_from_reference_occupancy.csv),sites.csv:line:51
+SITE-051,CAL,reference_occupancy.csv,reference_occupancy.csv:first_line:882
+SITE-052,CAL,reference_occupancy.csv,reference_occupancy.csv:first_line:922
+SITE-053,CAL,reference_occupancy.csv,reference_occupancy.csv:first_line:962
+SITE-054,CAL,reference_occupancy.csv,reference_occupancy.csv:first_line:1002
+SITE-055,CAL,reference_occupancy.csv,reference_occupancy.csv:first_line:1042
+SITE-056,CAL,reference_occupancy.csv,reference_occupancy.csv:first_line:1082
+SITE-057,CAL,reference_occupancy.csv,reference_occupancy.csv:first_line:1122
+SITE-058,BLIND,sites.csv (absent_from_reference_occupancy.csv),sites.csv:line:59
+SITE-059,BLIND,sites.csv (absent_from_reference_occupancy.csv),sites.csv:line:60
+SITE-060,CAL,reference_occupancy.csv,reference_occupancy.csv:first_line:1162
+SITE-061,CAL,reference_occupancy.csv,reference_occupancy.csv:first_line:1202
+SITE-062,BLIND,sites.csv (absent_from_reference_occupancy.csv),sites.csv:line:63
+SITE-063,BLIND,sites.csv (absent_from_reference_occupancy.csv),sites.csv:line:64
+SITE-064,CAL,reference_occupancy.csv,reference_occupancy.csv:first_line:1242
+SITE-065,BLIND,sites.csv (absent_from_reference_occupancy.csv),sites.csv:line:66
+SITE-066,CAL,reference_occupancy.csv,reference_occupancy.csv:first_line:1282
+SITE-067,BLIND,sites.csv (absent_from_reference_occupancy.csv),sites.csv:line:68
+SITE-068,CAL,reference_occupancy.csv,reference_occupancy.csv:first_line:1322
+SITE-069,CAL,reference_occupancy.csv,reference_occupancy.csv:first_line:1362
+SITE-070,CAL,reference_occupancy.csv,reference_occupancy.csv:first_line:1402
+SITE-071,CAL,reference_occupancy.csv,reference_occupancy.csv:first_line:1442
+SITE-072,BLIND,sites.csv (absent_from_reference_occupancy.csv),sites.csv:line:73
+SITE-073,BLIND,sites.csv (absent_from_reference_occupancy.csv),sites.csv:line:74
+SITE-074,BLIND,sites.csv (absent_from_reference_occupancy.csv),sites.csv:line:75
+SITE-075,CAL,reference_occupancy.csv,reference_occupancy.csv:first_line:1482
+SITE-076,CAL,reference_occupancy.csv,reference_occupancy.csv:first_line:1522
+SITE-077,BLIND,sites.csv (absent_from_reference_occupancy.csv),sites.csv:line:78
+SITE-078,BLIND,sites.csv (absent_from_reference_occupancy.csv),sites.csv:line:79
+SITE-079,CAL,reference_occupancy.csv,reference_occupancy.csv:first_line:1562
+SITE-080,CAL,reference_occupancy.csv,reference_occupancy.csv:first_line:1602
+SITE-081,CAL,reference_occupancy.csv,reference_occupancy.csv:first_line:1642
+SITE-082,BLIND,sites.csv (absent_from_reference_occupancy.csv),sites.csv:line:83
+SITE-083,BLIND,sites.csv (absent_from_reference_occupancy.csv),sites.csv:line:84
+SITE-084,CAL,reference_occupancy.csv,reference_occupancy.csv:first_line:1682
+SITE-085,BLIND,sites.csv (absent_from_reference_occupancy.csv),sites.csv:line:86
+SITE-086,CAL,reference_occupancy.csv,reference_occupancy.csv:first_line:1722
+SITE-087,BLIND,sites.csv (absent_from_reference_occupancy.csv),sites.csv:line:88
+SITE-088,BLIND,sites.csv (absent_from_reference_occupancy.csv),sites.csv:line:89
+SITE-089,BLIND,sites.csv (absent_from_reference_occupancy.csv),sites.csv:line:90
+SITE-090,CAL,reference_occupancy.csv,reference_occupancy.csv:first_line:1762
+SITE-091,CAL,reference_occupancy.csv,reference_occupancy.csv:first_line:1802
+SITE-092,CAL,reference_occupancy.csv,reference_occupancy.csv:first_line:1842
+SITE-093,BLIND,sites.csv (absent_from_reference_occupancy.csv),sites.csv:line:94
+SITE-094,BLIND,sites.csv (absent_from_reference_occupancy.csv),sites.csv:line:95
+SITE-095,BLIND,sites.csv (absent_from_reference_occupancy.csv),sites.csv:line:96
+SITE-096,BLIND,sites.csv (absent_from_reference_occupancy.csv),sites.csv:line:97
+SITE-097,CAL,reference_occupancy.csv,reference_occupancy.csv:first_line:1882
+SITE-098,BLIND,sites.csv (absent_from_reference_occupancy.csv),sites.csv:line:99
+SITE-099,BLIND,sites.csv (absent_from_reference_occupancy.csv),sites.csv:line:100
+SITE-100,BLIND,sites.csv (absent_from_reference_occupancy.csv),sites.csv:line:101
+SITE-101,BLIND,sites.csv (absent_from_reference_occupancy.csv),sites.csv:line:102
+SITE-102,BLIND,sites.csv (absent_from_reference_occupancy.csv),sites.csv:line:103
+SITE-103,CAL,reference_occupancy.csv,reference_occupancy.csv:first_line:1922
+SITE-104,CAL,reference_occupancy.csv,reference_occupancy.csv:first_line:1962
+SITE-105,CAL,reference_occupancy.csv,reference_occupancy.csv:first_line:2002
+SITE-106,CAL,reference_occupancy.csv,reference_occupancy.csv:first_line:2042
+SITE-107,CAL,reference_occupancy.csv,reference_occupancy.csv:first_line:2082
+SITE-108,CAL,reference_occupancy.csv,reference_occupancy.csv:first_line:2122
+SITE-109,BLIND,sites.csv (absent_from_reference_occupancy.csv),sites.csv:line:110
+SITE-110,CAL,reference_occupancy.csv,reference_occupancy.csv:first_line:2162
+SITE-111,CAL,reference_occupancy.csv,reference_occupancy.csv:first_line:2202
+SITE-112,CAL,reference_occupancy.csv,reference_occupancy.csv:first_line:2242
+SITE-113,BLIND,sites.csv (absent_from_reference_occupancy.csv),sites.csv:line:114
+SITE-114,BLIND,sites.csv (absent_from_reference_occupancy.csv),sites.csv:line:115
+SITE-115,CAL,reference_occupancy.csv,reference_occupancy.csv:first_line:2282
+SITE-116,BLIND,sites.csv (absent_from_reference_occupancy.csv),sites.csv:line:117
+SITE-117,BLIND,sites.csv (absent_from_reference_occupancy.csv),sites.csv:line:118
+SITE-118,CAL,reference_occupancy.csv,reference_occupancy.csv:first_line:2322
+SITE-119,CAL,reference_occupancy.csv,reference_occupancy.csv:first_line:2362
+SITE-120,BLIND,sites.csv (absent_from_reference_occupancy.csv),sites.csv:line:121
